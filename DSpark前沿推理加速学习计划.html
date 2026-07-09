@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSpark 前沿推理加速学习计划</title>
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    --bg: #f5f7fa;
+    --ink: #1f2937;
+    --muted: #64748b;
+    --line: #dbe3ee;
+    --panel: #ffffff;
+    --blue: #2563eb;
+    --green: #138a63;
+    --orange: #c66a1a;
+    --red: #b73848;
+    --violet: #6d5bd0;
+    --shadow: 0 10px 28px rgba(25, 40, 70, 0.08);
+  }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    min-height: 100vh;
+  }
+  header {
+    background: #172033;
+    color: #fff;
+    padding: 24px 28px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.22);
+  }
+  .topline {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  h1 { margin: 0; font-size: 24px; line-height: 1.25; letter-spacing: 0; }
+  .subtitle { margin-top: 6px; color: rgba(255,255,255,0.72); font-size: 13px; line-height: 1.6; }
+  .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  button, .link-btn {
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: #fff;
+    color: #172033;
+    font-size: 13px;
+    line-height: 1;
+    padding: 9px 12px;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  button:hover, .link-btn:hover { background: #edf2f7; }
+  .ghost { background: transparent; color: rgba(255,255,255,0.82); border-color: rgba(255,255,255,0.24); }
+  .ghost:hover { background: rgba(255,255,255,0.09); }
+  .stats {
+    max-width: 1180px;
+    margin: 18px auto 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(120px, 1fr));
+    gap: 12px;
+  }
+  .stat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 11px 12px;
+  }
+  .stat-value { display: block; font-size: 22px; font-weight: 700; }
+  .stat-label { display: block; margin-top: 3px; color: rgba(255,255,255,0.62); font-size: 11px; }
+  .progress-track {
+    max-width: 1180px;
+    margin: 14px auto 0;
+    height: 8px;
+    background: rgba(255,255,255,0.16);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #58a6ff, #35c483, #f2b84b); transition: width 0.25s ease; }
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 22px 20px 48px;
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 20px;
+  }
+  nav {
+    position: sticky;
+    top: 156px;
+    align-self: start;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .nav-title { padding: 13px 14px; font-size: 12px; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 14px;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 13px;
+    border-bottom: 1px solid #eef2f7;
+  }
+  .nav-link:last-child { border-bottom: none; }
+  .nav-link:hover { background: #f8fafc; }
+  .dot { width: 9px; height: 9px; border-radius: 999px; background: var(--blue); flex: 0 0 auto; }
+  .dot.green { background: var(--green); }
+  .dot.orange { background: var(--orange); }
+  .dot.red { background: var(--red); }
+  .dot.violet { background: var(--violet); }
+  .content { min-width: 0; }
+  .intro, .week {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  .intro { padding: 18px; }
+  .intro h2, .week h2 { margin: 0; font-size: 18px; line-height: 1.35; }
+  .intro p { margin: 10px 0 0; color: var(--muted); line-height: 1.7; font-size: 14px; }
+  .route { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    border: 1px solid var(--line);
+    background: #f8fafc;
+    border-radius: 999px;
+    padding: 7px 10px;
+    font-size: 12px;
+    color: #334155;
+  }
+  .week-head {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: center;
+  }
+  .week-meta { margin-top: 5px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+  .week-count { min-width: 72px; text-align: right; color: var(--muted); font-size: 12px; }
+  .day { border-bottom: 1px solid #edf2f7; }
+  .day:last-child { border-bottom: none; }
+  .day-row {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    padding: 13px 18px;
+    cursor: pointer;
+  }
+  .day-row:hover { background: #f8fafc; }
+  .check {
+    width: 22px;
+    height: 22px;
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    flex: 0 0 auto;
+  }
+  .day.done .check { background: var(--green); border-color: var(--green); }
+  .day.done .check::after { content: "✓"; }
+  .day-title { font-size: 14px; font-weight: 650; line-height: 1.35; }
+  .day.done .day-title { color: #94a3b8; text-decoration: line-through; }
+  .day-tag { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .day-detail { display: none; background: #fbfcfe; padding: 0 18px 16px 58px; }
+  .day.open .day-detail { display: block; }
+  .detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 260px); gap: 14px; }
+  .detail-block { border-top: 1px solid #e8eef6; padding-top: 12px; }
+  .detail-title { margin: 0 0 8px; color: #475569; font-size: 12px; font-weight: 700; }
+  ul { margin: 0; padding-left: 18px; }
+  li { margin: 5px 0; line-height: 1.55; font-size: 13px; }
+  code {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 1px 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+  }
+  .deliverable {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 11px 12px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .material-list { display: grid; gap: 8px; }
+  .material-link {
+    display: block;
+    color: #174ea6;
+    background: #fff;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    padding: 10px 11px;
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .material-link:hover { background: #eff6ff; border-color: #93c5fd; }
+  .material-link span {
+    display: block;
+    color: var(--muted);
+    margin-top: 3px;
+    font-size: 12px;
+  }
+  .resources, .makeup { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .resource {
+    display: block;
+    color: #174ea6;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .resource:hover { border-color: #93c5fd; background: #eff6ff; }
+  .makeup-item { border: 1px solid #e2e8f0; border-radius: 8px; background: #fbfcfe; padding: 12px; }
+  .makeup-item strong { display: block; font-size: 13px; margin-bottom: 6px; }
+  .makeup-item span { display: block; color: var(--muted); font-size: 13px; line-height: 1.55; }
+  footer { color: var(--muted); font-size: 12px; line-height: 1.6; margin-top: 18px; }
+  @media (max-width: 860px) {
+    header { position: static; padding: 20px 16px; }
+    .topline { display: block; }
+    .header-actions { justify-content: flex-start; margin-top: 14px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    main { grid-template-columns: 1fr; padding: 16px 12px 36px; }
+    nav { position: static; }
+    .detail-grid, .resources, .makeup { grid-template-columns: 1fr; }
+    .day-detail { padding-left: 18px; }
+    .week-head { grid-template-columns: 1fr; }
+    .week-count { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="topline">
+    <div>
+      <h1>DSpark 前沿推理加速学习计划</h1>
+      <div class="subtitle">6 周主线 · 论文两遍 · 代码验证 · 对照阅读 · 本地保存进度</div>
+    </div>
+    <div class="header-actions">
+      <a class="link-btn" href="./DSpark前沿推理加速学习计划.md">查看 Markdown</a>
+      <button class="ghost" id="expand-all">展开全部</button>
+      <button class="ghost" id="reset">重置进度</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="stat-value" id="done-days">0</span><span class="stat-label">已完成任务</span></div>
+    <div class="stat"><span class="stat-value" id="total-days">0</span><span class="stat-label">总任务数</span></div>
+    <div class="stat"><span class="stat-value" id="done-weeks">0</span><span class="stat-label">完成周数</span></div>
+    <div class="stat"><span class="stat-value" id="pct">0%</span><span class="stat-label">总进度</span></div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+</header>
+
+<main>
+  <nav>
+    <div class="nav-title">路线导航</div>
+    <a class="nav-link" href="#overview"><span class="dot"></span>总览</a>
+    <a class="nav-link" href="#week-0"><span class="dot green"></span>第 0 天</a>
+    <a class="nav-link" href="#week-1"><span class="dot orange"></span>第 1 周</a>
+    <a class="nav-link" href="#week-2"><span class="dot red"></span>第 2 周</a>
+    <a class="nav-link" href="#week-3"><span class="dot violet"></span>第 3 周</a>
+    <a class="nav-link" href="#week-4"><span class="dot"></span>第 4 周</a>
+    <a class="nav-link" href="#week-5"><span class="dot green"></span>第 5 周</a>
+    <a class="nav-link" href="#week-6"><span class="dot orange"></span>第 6 周</a>
+    <a class="nav-link" href="#makeup"><span class="dot red"></span>反向补课</a>
+  </nav>
+
+  <div class="content">
+    <section class="intro" id="overview">
+      <h2>主线思路</h2>
+      <p>先把 DSpark 论文和 DSpark 关键代码读成闭环，再用 DFlash/Eagle3 解释设计取舍，最后通过 toy scheduler 把 speculative decoding 理解成生产 serving 下的 verification 预算分配问题。</p>
+      <div class="route">
+        <span class="pill">材料准备</span>
+        <span class="pill">最小推理基础</span>
+        <span class="pill">DSpark paper 第一遍</span>
+        <span class="pill">DSpark paper 第二遍</span>
+        <span class="pill">DeepSpec DSpark 主链路</span>
+        <span class="pill">DFlash / Eagle3 对照</span>
+        <span class="pill">toy scheduler + 输出</span>
+      </div>
+      <div class="resources">
+        <a class="resource" href="https://www.ithome.com/0/969/379.htm" target="_blank">IT之家：北大与 DeepSeek 联合开源 DSpark</a>
+        <a class="resource" href="https://github.com/deepseek-ai/DeepSpec" target="_blank">DeepSpec GitHub：DSpark / DFlash / Eagle3</a>
+      </div>
+    </section>
+
+    <div id="weeks"></div>
+
+    <section class="intro" id="makeup">
+      <h2>反向补课索引</h2>
+      <p>遇到知识缺口再回原计划，不需要提前把所有基础学完。</p>
+      <div class="makeup">
+        <div class="makeup-item"><strong>Transformer 前向</strong><span>补 Week01 GPT-2 前向推理流程。</span></div>
+        <div class="makeup-item"><strong>Prefill / Decode</strong><span>补 Week01-Week02 推理阶段、KV cache、decode 串行瓶颈。</span></div>
+        <div class="makeup-item"><strong>Attention IO</strong><span>补 Week08 FlashAttention 与标准 attention IO 瓶颈。</span></div>
+        <div class="makeup-item"><strong>Batching / Serving</strong><span>补 Week12 Orca continuous batching，Week19 SGLang RadixCache / overlap scheduling。</span></div>
+        <div class="makeup-item"><strong>显存管理</strong><span>补 PagedAttention、KV cache block、prefix cache。</span></div>
+        <div class="makeup-item"><strong>量化压缩</strong><span>暂时只补 Week04 量化基础，不作为 DSpark 主线。</span></div>
+        <div class="makeup-item"><strong>Diffusion Draft</strong><span>只补 block diffusion 与 draft generation，不需要系统学习图像扩散模型。</span></div>
+        <div class="makeup-item"><strong>CUDA graph / kernel</strong><span>先理解动态 shape 为什么影响 serving pipeline，再补 ZOS 和变长 verification kernel。</span></div>
+      </div>
+      <footer>固定产出模板：每周一张图、一页笔记、一个验收问题。</footer>
+    </section>
+  </div>
+</main>
+
+<script>
+const weeks = [
+  {
+    id: "week-0",
+    title: "第 0 天：材料准备",
+    meta: "把 DSpark 相关材料收齐，先建立问题意识。",
+    deliverable: "一页笔记：DSpark 解决什么问题、对比谁、声称提升什么指标。一个术语表：draft model、target model、accepted length、verification、SLA、confidence scheduling、prefix scheduling、SPS。",
+    days: [
+      {
+        id: "w0-materials",
+        tag: "准备",
+        title: "收集 DSpark / DeepSpec 材料",
+        tasks: [
+          "阅读 IT之家 DSpark 新闻，提取生产部署、速度提升、系统瓶颈信息。",
+          "打开 DeepSpec GitHub 和本地代码库，确认 README、DSpark_paper.pdf、train.py、eval.py、config/、deepspec/。",
+          "记录 DSpark 与 DFlash、Eagle3、MTP-1 的关系。"
+        ],
+        check: "能用 5 句话说明 DSpark 为什么不是单纯的模型结构论文。"
+      }
+    ]
+  },
+  {
+    id: "week-1",
+    title: "第 1 周：推理加速最小基础",
+    meta: "只补读 DSpark 必需的基础，不陷入完整课程。",
+    deliverable: "一张图：普通 decode vs speculative decode。一页笔记：DSpark 为什么要在高并发 serving 下重新设计 speculative decoding。",
+    days: [
+      { id: "w1d1", tag: "Day 1", title: "自回归推理与 prefill/decode", tasks: ["理解为什么生成阶段逐 token 串行。", "搞清楚 prefill 和 decode 的计算/内存差异。", "回看原计划 Week01 GPT-2 前向、Week01/02 prefill-decode 相关卡片。"], check: "能解释 TTFT 和 TPOT 分别主要受什么影响。" },
+      { id: "w1d2", tag: "Day 2", title: "KV cache 与 decode memory-bound", tasks: ["理解 KV cache 为什么让 decode 变成显存带宽问题。", "画出每生成一个 token 时读哪些 KV、写哪些 KV。"], check: "能说明 decode 阶段为什么常常不是算力瓶颈。" },
+      { id: "w1d3", tag: "Day 3", title: "Batching 与 serving 指标", tasks: ["理解 latency、throughput、SLA、batch size 的冲突。", "区分单用户速度 tok/s/user 和系统总吞吐 token/s/gpu。", "回看原计划 Week12 Orca continuous batching。"], check: "能解释为什么高吞吐和单用户速度会互相牵制。" },
+      { id: "w1d4", tag: "Day 4", title: "标准 speculative decoding", tasks: ["理解小模型 draft、大模型 verify、接受连续前缀。", "重点理解 lossless、加速来源、接受率决定收益。", "写出直觉公式：每 token 延迟约等于 (T_draft + T_verify) / accepted_length。"], check: "能描述 draft 生成 5 个 token 后 target 如何验证和接受。" },
+      { id: "w1d5", tag: "Day 5", title: "验收与总结", tasks: ["写出 speculative decoding 的速度收益直觉：每次 target forward 产出多个有效 token。", "解释为什么高并发 serving 下，多验证 token 不一定更快。", "整理普通 decode 与 speculative decode 的对比图。"], check: "能不用论文原文讲清 speculative decoding 的收益和限制。" }
+    ]
+  },
+  {
+    id: "week-2",
+    title: "第 2 周：DSpark 论文第一遍",
+    meta: "建立整体心智模型，不追求细节全懂。",
+    deliverable: "一页 DSpark 总结：问题、方法、实验、限制。一张总图：算法侧、系统侧、工程侧分别解决什么问题。",
+    days: [
+      { id: "w2d1", tag: "Day 1", title: "Abstract + Introduction", tasks: ["抓住两个问题：并行 draft 后缀接受率下降；固定验证长度浪费 target 计算。", "对照新闻描述，区分候选质量问题和验证资源分配问题。"], check: "能说明 DSpark 想同时解决哪两个瓶颈。" },
+      { id: "w2d2", tag: "Day 2", title: "Background + Method 总图", tasks: ["画出 input prefix -> parallel backbone -> base logits/hidden states -> Markov/RNN head -> confidence -> prefix scheduler -> target verification。", "标注哪些部分属于 draft model，哪些属于 scheduler。"], check: "能从数据流角度复述 DSpark。" },
+      { id: "w2d3", tag: "Day 3", title: "半自回归 draft", tasks: ["区分 DFlash 式并行主干和 Eagle3 式顺序依赖。", "理解少量顺序模块为什么能提高后缀 token 接受率。", "先记住 Markov head 的核心形式：final_logits = base_logits + W1[prev_token] @ W2。"], check: "能解释 semi-autoregressive 的 semi 在哪里。" },
+      { id: "w2d4", tag: "Day 4", title: "Confidence-scheduled verification", tasks: ["理解每个候选位置的 confidence 表示条件接受概率。", "理解验证长度为什么应该随并发、置信度和硬件吞吐动态变化。"], check: "能把验证长度选择描述成资源分配问题。" },
+      { id: "w2d5", tag: "Day 5", title: "生产部署约束", tasks: ["理解 CUDA graph、异步调度、动态变长验证、token flattening。", "区分 serving 工程问题和模型结构问题。"], check: "能指出 DSpark 论文里哪些内容是系统集成难点。" }
+    ]
+  },
+  {
+    id: "week-3",
+    title: "第 3 周：DSpark 论文第二遍精读",
+    meta: "把第一遍的模糊理解变成可复述的技术细节。",
+    deliverable: "一份 2-3 页精读笔记。一张方法分解表：模型结构、训练目标、置信度、调度、系统集成、实验。",
+    days: [
+      { id: "w3d1", tag: "Day 1", title: "Speculative decoding 公式与 lossless 验证", tasks: ["理解 accepted length、bonus token、target verification 的关系。", "搞清楚为什么 draft probability 必须可计算。", "读附录 A，理解不满足非预知性会怎样破坏 lossless。"], check: "能解释为什么调度决策不能偷看未来 token。" },
+      { id: "w3d2", tag: "Day 2", title: "Markov head 与 RNN head", tasks: ["精读半自回归生成部分。", "比较 Markov head 和 RNN head 的表达能力、计算开销、部署复杂度。", "记录生产部署为什么默认选择 Markov head。"], check: "能说明 Markov head 的工程优势。" },
+      { id: "w3d3", tag: "Day 3", title: "Confidence head 与 calibration", tasks: ["理解 confidence head 预测的是每个位置的条件接受概率。", "理解 prefix survival probability 是条件概率的 cumulative product。", "理解为什么 STS calibration 对调度有用。"], check: "能解释 confidence 过高或过低的系统代价。" },
+      { id: "w3d4", tag: "Day 4", title: "Hardware-aware prefix scheduler", tasks: ["理解调度目标不是单请求最长接受，而是全局吞吐最大化。", "把验证前缀长度选择描述成资源分配问题。", "理解 Theta = expected accepted tokens * SPS(batch_size)。"], check: "能说明并发升高时为什么验证长度应缩短。" },
+      { id: "w3d5", tag: "Day 5", title: "实验与部署结果复盘", tasks: ["区分离线 accepted length、在线 per-user tok/s、aggregate throughput。", "关注 DSpark 相比 MTP-1、Eagle3、DFlash 的不同指标。", "记录论文局限：低接受率请求仍会付出固定 draft-side 成本。"], check: "能区分离线 acceptance 和在线 serving 收益。" }
+    ]
+  },
+  {
+    id: "week-4",
+    title: "第 4 周：DeepSpec 代码第一遍，只看 DSpark 主路径",
+    meta: "用代码验证论文，不追求读完整仓库，不做全量训练。",
+    deliverable: "DeepSpec DSpark 主链路代码地图。一张“论文概念 -> 代码文件/函数”的映射表。一个最小结论：DFlash 如何在同一框架中退化出来。",
+    days: [
+      { id: "w4d1", tag: "Day 1", title: "仓库结构与配置入口", tasks: ["看 README.md、train.py、eval.py、config/dspark/。", "重点看 config/dspark/dspark_qwen3_4b.py。", "记录默认配置：block_size=7、num_draft_layers=5、markov_rank=256、markov_head_type='vanilla'、confidence_head_with_markov=True。"], check: "能说清 DSpark 默认配置的关键字段。" },
+      { id: "w4d2", tag: "Day 2", title: "Markov head 实现", tasks: ["读 deepspec/modeling/dspark/markov_head.py。", "理解 VanillaMarkov：Embedding(vocab_size, rank) + Linear(rank, vocab_size, bias=False)。", "写出训练/推理两种路径下的 Markov head 伪代码。"], check: "能解释 W1[prev_token] @ W2 在代码里对应什么。" },
+      { id: "w4d3", tag: "Day 3", title: "模型 forward 与训练数据流", tasks: ["读 deepspec/modeling/dspark/qwen3/modeling.py。", "找到 prev_token_ids 如何构造：[anchor_token, target_ids[:, :, :-1]]。", "找到 apply_block_logits 如何把 Markov bias 加到 draft_logits 上。"], check: "能画出训练数据从 anchor 到 loss 的路径。" },
+      { id: "w4d4", tag: "Day 4", title: "评估 draft 逻辑", tasks: ["读 deepspec/eval/dspark/draft_ops.py。", "找到 sample_block_tokens 如何用采样出的 token 串行滚动。", "理解开源 eval 的 confidence threshold 是单请求截断，不等同于论文生产 scheduler。"], check: "能解释训练 teacher forcing 和推理滚动采样的区别。" },
+      { id: "w4d5", tag: "Day 5", title: "Loss 与 DFlash 退化关系", tasks: ["读 deepspec/modeling/dspark/loss.py。", "理解 CE loss、L1/TV distribution matching、confidence loss。", "对比 config/dflash/：markov_rank=0、confidence_head_alpha=0.0。"], check: "能说明 DFlash 如何通过配置退化出来。" }
+    ]
+  },
+  {
+    id: "week-5",
+    title: "第 5 周：DFlash / Eagle3 对照阅读",
+    meta: "不是系统掌握两篇论文，而是解释 DSpark 为什么这样设计。",
+    deliverable: "一张对照表：Eagle3、DFlash、DSpark 的强项、弱项、适用场景。一张图：DFlash 并行 draft vs Eagle3 自回归 draft vs DSpark 半自回归 draft。",
+    days: [
+      { id: "w5d1", tag: "Day 1", title: "DFlash 对照", tasks: ["读 DFlash 的 Abstract + Introduction + 方法图。", "抓住并行 draft 的价值：draft 延迟几乎不随候选长度线性增长。", "抓住短板：block 内 token 缺少前缀依赖，后缀接受率下降。"], check: "能说明 DFlash 为什么适合长候选块，又为什么后缀会弱。" },
+      { id: "w5d2", tag: "Day 2", title: "Eagle3 对照", tasks: ["读 Eagle/Eagle3 的问题设定和核心方法。", "抓住自回归 draft 的优势：后缀位置能利用已 draft token。", "抓住代价：draft latency 随候选长度增加。"], check: "能解释 Eagle3 为什么不能无限拉长候选块。" },
+      { id: "w5d3", tag: "Day 3", title: "回到 DSpark 的设计取舍", tasks: ["解释为什么 DSpark 不是简单堆更深 DFlash。", "解释为什么 DSpark 也不是直接采用 Eagle3 式完整自回归 draft。", "用 parallel backbone + lightweight sequential head 复述 DSpark 的折中。"], check: "能讲清 DSpark 的设计取舍。" },
+      { id: "w5d4", tag: "Day 4", title: "对比实验复盘", tasks: ["回看 DSpark Table 1 和 Figure 2/3/4。", "关注 position-wise conditional acceptance。", "解释为什么第一 token 容量优势和后缀 decay 会同时存在。"], check: "能解释为什么并行 drafter 可能整体赢过自回归 drafter。" },
+      { id: "w5d5", tag: "Day 5", title: "验收与对照表", tasks: ["回答：为什么五层 DFlash 可能不如两层 DSpark？", "回答：为什么 Eagle3 接受率稳定，但 DSpark 仍要保留并行主干？", "完成三方法对照表。"], check: "能用一张表解释 Eagle3、DFlash、DSpark。" }
+    ]
+  },
+  {
+    id: "week-6",
+    title: "第 6 周：系统调度 toy 实验与总结输出",
+    meta: "把 DSpark 从模型方法提升为生产 serving 调度问题来理解。",
+    deliverable: "一个 toy scheduler 脚本或伪代码。一篇可以发布的技术文章草稿。一张最终总图：DSpark 从 draft model 到 serving scheduler 的全链路。",
+    days: [
+      { id: "w6d1", tag: "Day 1", title: "Toy scheduler 设计", tasks: ["手写几个请求的 confidence 序列，例如 [0.9, 0.8, 0.5]。", "手写一个离散 SPS 表，例如 SPS(2)=100, SPS(3)=95, SPS(4)=80。", "明确 batch size、expected accepted tokens、throughput 的计算方式。"], check: "能把 verification length selection 表述成资源分配问题。" },
+      { id: "w6d2", tag: "Day 2", title: "实现简化 prefix scheduler", tasks: ["计算每个请求的 prefix survival probabilities。", "按 survival probability 排序候选 prefix extension。", "沿 greedy path 计算 Theta = tau * SPS(B)。"], check: "能跑出每个请求该验证几个 token 的结果。" },
+      { id: "w6d3", tag: "Day 3", title: "分析负载变化", tasks: ["改变 SPS 表模拟低负载和高负载。", "观察 scheduler 如何从多验证变成少验证。", "写出为什么固定 confidence threshold 不够。"], check: "能解释低负载和高负载下验证预算为什么不同。" },
+      { id: "w6d4", tag: "Day 4", title: "整理知乎/技术笔记", tasks: ["组织文章结构：speculative decoding 瓶颈、suffix decay、Markov head、confidence scheduling、生产调度、DeepSpec 代码对应。", "把第 2-5 周的图和表整合进文章。"], check: "能形成一篇可发布的技术文章草稿。" },
+      { id: "w6d5", tag: "Day 5", title: "总验收", tasks: ["不看论文，讲清楚 DSpark 的算法侧价值。", "不看论文，讲清楚 DSpark 的系统侧价值。", "不看论文，讲清楚异步调度、capacity profiling、variable-length verification kernel 为什么是落地关键。"], check: "能完整讲清 DSpark 的三层价值：算法、系统、工程。" }
+    ]
+  }
+];
+
+
+const materialsById = {
+  "w0-materials": [
+    { label: "IT之家：北大与 DeepSeek 联合开源 DSpark", note: "先读新闻，提取发布背景、在线 serving 指标和工程关键词。", href: "https://www.ithome.com/0/969/379.htm" },
+    { label: "DeepSpec GitHub README", note: "看仓库支持的 DSpark / DFlash / Eagle3、训练和评估入口。", href: "https://github.com/deepseek-ai/DeepSpec" },
+    { label: "本地 DSpark 论文 PDF", note: "只确认目录、标题、图表位置，不开始精读。", href: "../../papers/DSpark_paper.pdf" }
+  ],
+  "w1d1": [
+    { label: "原计划卡片：GPT-2 前向推理流程", note: "读完整卡片，重点看 input_token 到 output_token 的路径。", href: "./每日卡片（新）/Week01-入门/W01-Tue.md" },
+    { label: "Jay Alammar: The Illustrated GPT-2", note: "读到 The Output 部分即可。", href: "https://jalammar.github.io/illustrated-gpt2/" },
+    { label: "Hugging Face LLM inference optimization", note: "看 prefill/decode、KV cache 的基本解释。", href: "https://huggingface.co/docs/transformers/llm_tutorial_optimization" }
+  ],
+  "w1d2": [
+    { label: "原计划卡片：Prefill vs Decode 两阶段", note: "重点看 TTFT/TPOT 和 KV cache。", href: "./每日卡片（新）/Week01-入门/W01-Wed.md" },
+    { label: "vLLM paper: PagedAttention", note: "只读 Abstract + Introduction，知道 KV cache 为什么是 serving 核心资源。", href: "https://arxiv.org/abs/2309.06180" },
+    { label: "vLLM PagedAttention 文档", note: "辅助理解 block-based KV cache。", href: "https://docs.vllm.ai/en/latest/design/paged_attention.html" }
+  ],
+  "w1d3": [
+    { label: "原计划卡片：Orca continuous batching", note: "读 Week12 周一，重点看 iteration-level scheduling。", href: "./每日卡片（新）/Week12-专家/W12-Mon.md" },
+    { label: "Orca OSDI 2022 页面", note: "只读摘要和系统设计动机。", href: "https://www.usenix.org/conference/osdi22/presentation/yu" },
+    { label: "SGLang RadixAttention blog", note: "扫读 serving 中 cache/scheduling 的工程背景。", href: "https://lmsys.org/blog/2024-01-17-sglang/" }
+  ],
+  "w1d4": [
+    { label: "Fast Inference from Transformers via Speculative Decoding", note: "读 Abstract + Section 2，理解 draft/verify/rejection sampling。", href: "https://arxiv.org/abs/2211.17192" },
+    { label: "Speculative Sampling", note: "可选对照，理解 DeepMind 的并行验证表述。", href: "https://arxiv.org/abs/2302.01318" },
+    { label: "Speculative decoding survey", note: "只用来查术语，不要沉迷综述。", href: "https://arxiv.org/abs/2401.07851" }
+  ],
+  "w1d5": [
+    { label: "本地 DSpark 论文 PDF：Introduction 前半", note: "带着 speculative decoding 背景重读 DSpark 的动机。", href: "../../papers/DSpark_paper.pdf" },
+    { label: "Speculative Decoding: Performance or Illusion?", note: "只读 Abstract + Introduction，提醒自己关注真实 serving batch size。", href: "https://arxiv.org/abs/2601.11580" }
+  ],
+  "w2d1": [
+    { label: "本地 DSpark 论文 PDF：Abstract + Introduction", note: "第一遍只抓 problem/claim，不抠公式。", href: "../../papers/DSpark_paper.pdf" },
+    { label: "IT之家 DSpark 新闻", note: "对照生产指标和开源背景。", href: "https://www.ithome.com/0/969/379.htm" }
+  ],
+  "w2d2": [
+    { label: "本地 DSpark 论文 PDF：Background + Method overview", note: "重点看方法总图和符号定义。", href: "../../papers/DSpark_paper.pdf" },
+    { label: "DeepSpec GitHub README", note: "看 DSpark、DFlash、Eagle3 在同一框架里的位置。", href: "https://github.com/deepseek-ai/DeepSpec" }
+  ],
+  "w2d3": [
+    { label: "本地 DSpark 论文 PDF：Semi-autoregressive drafter", note: "重点看 Markov head / RNN head 小节。", href: "../../papers/DSpark_paper.pdf" },
+    { label: "本地 DFlash 论文 PDF", note: "只翻方法图，对照完全并行 draft。", href: "../../papers/DFlash_2602.06036.pdf" },
+    { label: "EAGLE-3 paper", note: "只看摘要，知道自回归 draft 的对照对象。", href: "https://arxiv.org/abs/2503.01840" }
+  ],
+  "w2d4": [
+    { label: "本地 DSpark 论文 PDF：Confidence scheduling / prefix scheduler", note: "重点看 confidence、prefix survival probability、scheduler 目标。", href: "../../papers/DSpark_paper.pdf" },
+    { label: "Speculative Decoding: Performance or Illusion?", note: "对照真实 serving 下 acceptance 和 batch size 的关系。", href: "https://arxiv.org/abs/2601.11580" }
+  ],
+  "w2d5": [
+    { label: "本地 DSpark 论文 PDF：System / deployment sections", note: "只抓 CUDA graph、异步调度、variable-length verification。", href: "../../papers/DSpark_paper.pdf" },
+    { label: "SGLang 文档", note: "看 production serving 概念，辅助理解系统约束。", href: "https://docs.sglang.ai/" }
+  ],
+  "w3d1": [
+    { label: "本地 DSpark 论文 PDF：speculative decoding background + Appendix A", note: "重点看 lossless 条件和非预知性。", href: "../../papers/DSpark_paper.pdf" },
+    { label: "Speculative decoding 原始论文", note: "回查 rejection sampling 公式。", href: "https://arxiv.org/abs/2211.17192" }
+  ],
+  "w3d2": [
+    { label: "本地 DSpark 论文 PDF：Markov head / RNN head", note: "重点比较公式、参数量、并行性。", href: "../../papers/DSpark_paper.pdf" },
+    { label: "DeepSpec GitHub：DSpark modeling", note: "先在网页上浏览文件名，代码精读放到第 4 周。", href: "https://github.com/deepseek-ai/DeepSpec/tree/main/deepspec/modeling/dspark" }
+  ],
+  "w3d3": [
+    { label: "本地 DSpark 论文 PDF：confidence head / calibration", note: "重点看 confidence 的定义、训练目标和校准方式。", href: "../../papers/DSpark_paper.pdf" },
+    { label: "SGLang speculative decoding docs", note: "辅助理解实际框架中 draft acceptance 的指标。", href: "https://docs.sglang.ai/backend/speculative_decoding.html" }
+  ],
+  "w3d4": [
+    { label: "本地 DSpark 论文 PDF：hardware-aware prefix scheduling", note: "重点看 SPS 表、Theta 目标和 greedy 选择。", href: "../../papers/DSpark_paper.pdf" },
+    { label: "Orca OSDI 2022", note: "对照 continuous batching 中的系统吞吐思路。", href: "https://www.usenix.org/conference/osdi22/presentation/yu" }
+  ],
+  "w3d5": [
+    { label: "本地 DSpark 论文 PDF：Experiments", note: "重点看 Table 1、Figure 2/3/4 和在线 serving 指标。", href: "../../papers/DSpark_paper.pdf" },
+    { label: "本地 MiMo-V2-Flash PDF：Section 5 MTP Speedup", note: "对照 MTP 的 acceptance length / speedup 汇报方式。", href: "../../papers/MiMo_V2_Flash_2601.02780.pdf" }
+  ],
+  "w4d1": [
+    { label: "DeepSpec GitHub：仓库首页", note: "读 README 的 install、training、evaluation。", href: "https://github.com/deepseek-ai/DeepSpec" },
+    { label: "DeepSpec config/dspark", note: "重点看 dspark_qwen3_4b.py。", href: "https://github.com/deepseek-ai/DeepSpec/tree/main/config/dspark" }
+  ],
+  "w4d2": [
+    { label: "DeepSpec: markov_head.py", note: "直接读源码，标出 VanillaMarkov/RNNMarkov 的输入输出。", href: "https://github.com/deepseek-ai/DeepSpec/blob/main/deepspec/modeling/dspark/markov_head.py" },
+    { label: "本地 DSpark 论文 PDF：Markov head 小节", note: "代码和公式来回对照。", href: "../../papers/DSpark_paper.pdf" }
+  ],
+  "w4d3": [
+    { label: "DeepSpec: DSpark Qwen3 modeling.py", note: "搜索 prev_token_ids、apply_block_logits、draft_logits。", href: "https://github.com/deepseek-ai/DeepSpec/blob/main/deepspec/modeling/dspark/qwen3/modeling.py" },
+    { label: "DeepSpec: DSpark loss.py", note: "同步看 logits 最后如何进入 loss。", href: "https://github.com/deepseek-ai/DeepSpec/blob/main/deepspec/modeling/dspark/loss.py" }
+  ],
+  "w4d4": [
+    { label: "DeepSpec: draft_ops.py", note: "搜索 sample_block_tokens、confidence_threshold、acceptance。", href: "https://github.com/deepseek-ai/DeepSpec/blob/main/deepspec/eval/dspark/draft_ops.py" },
+    { label: "DeepSpec: eval 目录", note: "看 DSpark 评估入口和指标计算位置。", href: "https://github.com/deepseek-ai/DeepSpec/tree/main/deepspec/eval" }
+  ],
+  "w4d5": [
+    { label: "DeepSpec: DSpark loss.py", note: "重点看 CE、distribution matching、confidence loss。", href: "https://github.com/deepseek-ai/DeepSpec/blob/main/deepspec/modeling/dspark/loss.py" },
+    { label: "DeepSpec config/dflash", note: "对比 DFlash 配置如何关掉 Markov/confidence。", href: "https://github.com/deepseek-ai/DeepSpec/tree/main/config/dflash" },
+    { label: "本地 DFlash 论文 PDF", note: "回看并行 draft 的原始方法。", href: "../../papers/DFlash_2602.06036.pdf" }
+  ],
+  "w5d1": [
+    { label: "本地 DFlash 论文 PDF", note: "读 Abstract、Introduction、Method 图和主要实验。", href: "../../papers/DFlash_2602.06036.pdf" },
+    { label: "DFlash arXiv 页面", note: "用于查 bib、版本和摘要。", href: "https://arxiv.org/abs/2602.06036" }
+  ],
+  "w5d2": [
+    { label: "EAGLE-3 paper", note: "读 Abstract、Introduction、method overview，重点看 direct token prediction 和 multi-layer feature fusion。", href: "https://arxiv.org/abs/2503.01840" },
+    { label: "EAGLE GitHub", note: "扫 README，知道 EAGLE-3 与框架集成方式。", href: "https://github.com/SafeAILab/EAGLE" }
+  ],
+  "w5d3": [
+    { label: "本地 DSpark 论文 PDF：ablation / method comparison", note: "对照 DSpark 与 DFlash、Eagle3 的设计差异。", href: "../../papers/DSpark_paper.pdf" },
+    { label: "DeepSpec GitHub：同仓库三种方法", note: "看 DSpark、DFlash、Eagle3 在代码组织上的并列关系。", href: "https://github.com/deepseek-ai/DeepSpec" }
+  ],
+  "w5d4": [
+    { label: "本地 DSpark 论文 PDF：Table 1 + Figure 2/3/4", note: "只看对比实验，不回头重读全部方法。", href: "../../papers/DSpark_paper.pdf" },
+    { label: "本地 MiMo-V2-Flash PDF：MTP Speedup", note: "对照另一种 MTP/draft 汇报方式。", href: "../../papers/MiMo_V2_Flash_2601.02780.pdf" }
+  ],
+  "w5d5": [
+    { label: "本地 DSpark 论文 PDF", note: "用作最终事实来源。", href: "../../papers/DSpark_paper.pdf" },
+    { label: "本地 DFlash 论文 PDF", note: "补 DFlash 对照列。", href: "../../papers/DFlash_2602.06036.pdf" },
+    { label: "EAGLE-3 paper", note: "补 Eagle3 对照列。", href: "https://arxiv.org/abs/2503.01840" }
+  ],
+  "w6d1": [
+    { label: "本地 DSpark 论文 PDF：scheduler algorithm", note: "用论文中的调度目标设计 toy 版本。", href: "../../papers/DSpark_paper.pdf" },
+    { label: "Python itertools 文档", note: "如果写脚本，可用来枚举小规模候选。", href: "https://docs.python.org/3/library/itertools.html" }
+  ],
+  "w6d2": [
+    { label: "本地 DSpark 论文 PDF：prefix survival probability", note: "严格对齐论文里的概率定义。", href: "../../papers/DSpark_paper.pdf" },
+    { label: "DeepSpec eval 目录", note: "对照开源 eval 里 confidence threshold 的简化逻辑。", href: "https://github.com/deepseek-ai/DeepSpec/tree/main/deepspec/eval" }
+  ],
+  "w6d3": [
+    { label: "本地 DSpark 论文 PDF：capacity profiling / online serving", note: "重点看 batch size 与 SPS 的关系。", href: "../../papers/DSpark_paper.pdf" },
+    { label: "Orca OSDI 2022", note: "复习高负载 serving 下 batching 和吞吐的关系。", href: "https://www.usenix.org/conference/osdi22/presentation/yu" }
+  ],
+  "w6d4": [
+    { label: "本地 DSpark 论文 PDF", note: "所有技术说法以论文为准。", href: "../../papers/DSpark_paper.pdf" },
+    { label: "DeepSpec GitHub", note: "代码对应关系以仓库为准。", href: "https://github.com/deepseek-ai/DeepSpec" },
+    { label: "本地 DFlash 论文 PDF", note: "用作对照方法来源。", href: "../../papers/DFlash_2602.06036.pdf" }
+  ],
+  "w6d5": [
+    { label: "本地 DSpark 论文 PDF", note: "最后只用来核对事实，不再重读。", href: "../../papers/DSpark_paper.pdf" },
+    { label: "你的 DSpark 学习计划 Markdown", note: "把 6 周产出整理成一个最终版本。", href: "./DSpark前沿推理加速学习计划.md" }
+  ]
+};
+
+const storageKey = "dspark-learning-plan-progress-v2";
+let done = JSON.parse(localStorage.getItem(storageKey) || "{}");
+let allExpanded = false;
+
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[ch]));
+}
+
+
+function renderMaterials(materials) {
+  if (!materials || !materials.length) return "";
+  return `
+    <div class="detail-block">
+      <div class="detail-title">学习资料</div>
+      <div class="material-list">
+        ${materials.map(item => `
+          <a class="material-link" href="${escapeHtml(item.href)}" target="_blank" rel="noreferrer" onclick="event.stopPropagation()">
+            ${escapeHtml(item.label)}
+            <span>${escapeHtml(item.note || "")}</span>
+          </a>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function render() {
+  const root = document.getElementById("weeks");
+  root.innerHTML = weeks.map(week => `
+    <section class="week" id="${week.id}">
+      <div class="week-head">
+        <div>
+          <h2>${escapeHtml(week.title)}</h2>
+          <div class="week-meta">${escapeHtml(week.meta)}</div>
+        </div>
+        <div class="week-count" id="${week.id}-count">0 / ${week.days.length}</div>
+      </div>
+      ${week.days.map(day => `
+        <div class="day" id="${day.id}">
+          <div class="day-row" onclick="toggleDay('${day.id}')">
+            <div class="check" onclick="toggleDone(event, '${day.id}')"></div>
+            <div><div class="day-title">${escapeHtml(day.title)}</div></div>
+            <div class="day-tag">${escapeHtml(day.tag)}</div>
+          </div>
+          <div class="day-detail">
+            ${renderMaterials(materialsById[day.id])}
+            <div class="detail-grid">
+              <div class="detail-block">
+                <div class="detail-title">任务</div>
+                <ul>${day.tasks.map(task => `<li>${escapeHtml(task)}</li>`).join("")}</ul>
+              </div>
+              <div class="detail-block">
+                <div class="detail-title">验收问题</div>
+                <div class="deliverable">${escapeHtml(day.check)}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("")}
+      <div class="day-detail" style="display:block; padding-top:16px;">
+        <div class="detail-block">
+          <div class="detail-title">本周产出</div>
+          <div class="deliverable">${escapeHtml(week.deliverable)}</div>
+        </div>
+      </div>
+    </section>
+  `).join("");
+  updateProgress();
+}
+
+function totalDays() {
+  return weeks.reduce((sum, week) => sum + week.days.length, 0);
+}
+
+function updateProgress() {
+  let complete = 0;
+  let completeWeeks = 0;
+  weeks.forEach(week => {
+    let weekDone = 0;
+    week.days.forEach(day => {
+      const el = document.getElementById(day.id);
+      if (!el) return;
+      if (done[day.id]) {
+        el.classList.add("done");
+        weekDone++;
+        complete++;
+      } else {
+        el.classList.remove("done");
+      }
+    });
+    if (weekDone === week.days.length) completeWeeks++;
+    const count = document.getElementById(`${week.id}-count`);
+    if (count) count.textContent = `${weekDone} / ${week.days.length}`;
+  });
+  const total = totalDays();
+  const pct = total ? Math.round((complete / total) * 100) : 0;
+  document.getElementById("done-days").textContent = complete;
+  document.getElementById("total-days").textContent = total;
+  document.getElementById("done-weeks").textContent = completeWeeks;
+  document.getElementById("pct").textContent = `${pct}%`;
+  document.getElementById("progress-fill").style.width = `${pct}%`;
+}
+
+function toggleDone(event, id) {
+  event.stopPropagation();
+  done[id] = !done[id];
+  if (!done[id]) delete done[id];
+  localStorage.setItem(storageKey, JSON.stringify(done));
+  updateProgress();
+}
+
+function toggleDay(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle("open");
+}
+
+document.getElementById("reset").addEventListener("click", () => {
+  if (!confirm("确定要清空 DSpark 学习计划的完成状态吗？")) return;
+  done = {};
+  localStorage.removeItem(storageKey);
+  updateProgress();
+});
+
+document.getElementById("expand-all").addEventListener("click", () => {
+  allExpanded = !allExpanded;
+  document.querySelectorAll(".day").forEach(el => {
+    el.classList.toggle("open", allExpanded);
+  });
+  document.getElementById("expand-all").textContent = allExpanded ? "收起全部" : "展开全部";
+});
+
+render();
+</script>
+</body>
+</html>
