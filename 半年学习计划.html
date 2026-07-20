@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="2026-07-15 → 2027-01-18 · Week 0 + 26 周 · VitaAgent-CN / 求职路线">
+<title>半年换工作学习计划</title>
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    color-scheme: light;
+    --bg: #f3f6fb;
+    --panel: #ffffff;
+    --panel-soft: #f8fafc;
+    --ink: #1f2937;
+    --muted: #64748b;
+    --line: #dbe3ee;
+    --brand: #7c3aed;
+    --brand-soft: #ede9fe;
+    --green: #138a63;
+    --code-bg: #101827;
+    --code-ink: #e5edf7;
+    --header: #172033;
+    --shadow: 0 10px 28px rgba(25, 40, 70, 0.08);
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0f1520;
+    --panel: #171f2d;
+    --panel-soft: #111925;
+    --ink: #e5eaf2;
+    --muted: #9ca9bc;
+    --line: #2b384b;
+    --brand: #a78bfa;
+    --brand-soft: #30245a;
+    --green: #43c99a;
+    --code-bg: #0a0f18;
+    --code-ink: #dce7f5;
+    --header: #0b111c;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: 128px; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--brand) 9%, transparent), transparent 28rem),
+      var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    line-height: 1.75;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    color: #fff;
+    background: color-mix(in srgb, var(--header) 96%, var(--brand));
+    box-shadow: 0 5px 22px rgba(0,0,0,.22);
+  }
+  .topbar-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 17px 24px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .title-group { min-width: 0; }
+  .page-title { margin: 0; font-size: 22px; line-height: 1.25; }
+  .page-subtitle { margin-top: 5px; color: rgba(255,255,255,.68); font-size: 12px; }
+  .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  button, .source-link {
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 7px;
+    padding: 8px 11px;
+    color: #fff;
+    background: rgba(255,255,255,.08);
+    font: inherit;
+    font-size: 12px;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  button:hover, .source-link:hover { background: rgba(255,255,255,.16); }
+  button:focus-visible, .source-link:focus-visible, a:focus-visible, input:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--brand) 48%, white);
+    outline-offset: 2px;
+  }
+  .progress-row {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 0 24px 12px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: center;
+  }
+  .progress-track { height: 7px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.15); }
+  .progress-fill { width: 0; height: 100%; border-radius: 999px; background: linear-gradient(90deg,#60a5fa,#34d399,#fbbf24); transition: width .25s ease; }
+  .progress-text { min-width: 108px; text-align: right; color: rgba(255,255,255,.72); font-size: 12px; }
+  .layout {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 22px 24px 60px;
+    display: grid;
+    grid-template-columns: 292px minmax(0, 1fr);
+    gap: 22px;
+  }
+  .sidebar {
+    position: sticky;
+    top: 112px;
+    align-self: start;
+    max-height: calc(100vh - 132px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+  }
+  .sidebar-head { padding: 13px; border-bottom: 1px solid var(--line); }
+  .sidebar-title { margin-bottom: 9px; color: var(--muted); font-size: 12px; font-weight: 700; }
+  .toc-search {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 8px 9px;
+    color: var(--ink);
+    background: var(--panel-soft);
+    outline: none;
+  }
+  .toc-search:focus { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent); }
+  .toc { padding: 5px 0; overflow: auto; }
+  .toc-link {
+    display: block;
+    border-left: 3px solid transparent;
+    padding: 7px 12px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .toc-link.level-2 { color: var(--ink); font-weight: 650; padding-top: 9px; }
+  .toc-link.level-3 { padding-left: 25px; }
+  .toc-link:hover { color: var(--brand); background: var(--panel-soft); }
+  .toc-link.active { color: var(--brand); border-left-color: var(--brand); background: var(--brand-soft); }
+  article {
+    min-width: 0;
+    padding: 22px 28px 42px;
+    background: color-mix(in srgb, var(--panel) 97%, transparent);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+  }
+  article > blockquote:first-child {
+    margin-top: 0;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--brand);
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--panel-soft), color-mix(in srgb, var(--brand-soft) 42%, var(--panel)));
+  }
+  h2, h3, h4 { scroll-margin-top: 128px; line-height: 1.35; }
+  h2 { margin: 38px 0 16px; padding: 15px 0 10px; border-bottom: 2px solid var(--line); font-size: 23px; }
+  h2:first-child { margin-top: 0; }
+  h3 { margin: 28px 0 12px; color: var(--brand); font-size: 18px; }
+  h4 { margin: 22px 0 10px; font-size: 15px; }
+  p { margin: 10px 0; }
+  a { color: var(--brand); text-underline-offset: 3px; }
+  blockquote { margin: 15px 0; padding: 10px 15px; color: var(--muted); border-left: 4px solid var(--brand); background: var(--panel-soft); }
+  blockquote p { margin: 4px 0; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 5px 0; }
+  li::marker { color: var(--muted); }
+  .task-item { position: relative; list-style: none; margin-left: -22px; padding-left: 29px; }
+  .task-item input { position: absolute; left: 0; top: .42em; width: 17px; height: 17px; accent-color: var(--green); cursor: pointer; }
+  .task-item.is-done { color: var(--muted); text-decoration: line-through; }
+  code {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1px 5px;
+    color: var(--ink);
+    background: var(--panel-soft);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .9em;
+  }
+  pre { overflow: auto; margin: 14px 0; padding: 15px 17px; border-radius: 8px; color: var(--code-ink); background: var(--code-bg); line-height: 1.55; }
+  pre code { border: 0; padding: 0; color: inherit; background: transparent; font-size: 12px; }
+  .table-wrap { width: 100%; margin: 14px 0 20px; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+  table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 10px 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th:last-child, td:last-child { border-right: 0; }
+  tr:last-child td { border-bottom: 0; }
+  th { color: var(--ink); background: var(--panel-soft); white-space: nowrap; }
+  tbody tr:hover { background: color-mix(in srgb, var(--brand-soft) 45%, transparent); }
+  hr { height: 1px; margin: 28px 0; border: 0; background: var(--line); }
+  .back-top { position: fixed; right: 22px; bottom: 22px; z-index: 30; width: 42px; height: 42px; border: 0; border-radius: 999px; color: #fff; background: var(--brand); box-shadow: var(--shadow); font-size: 17px; }
+  .back-top:hover { background: var(--brand); filter: brightness(1.08); }
+  @media (max-width: 920px) {
+    .layout { grid-template-columns: 1fr; padding: 14px 12px 44px; }
+    .sidebar { position: relative; top: auto; max-height: 290px; }
+    article { padding: 18px 16px 34px; }
+    .topbar-inner { align-items: flex-start; padding: 14px 14px 11px; }
+    .progress-row { padding: 0 14px 10px; }
+    .page-title { font-size: 18px; }
+    h2 { font-size: 20px; }
+  }
+  @media (max-width: 620px) {
+    .topbar-inner { display: block; }
+    .actions { margin-top: 10px; justify-content: flex-start; }
+    .page-subtitle { display: none; }
+    .progress-row { grid-template-columns: 1fr; gap: 6px; }
+    .progress-text { text-align: left; }
+  }
+  @media print {
+    :root { --bg: #fff; --panel: #fff; --ink: #111; --muted: #555; --line: #ccc; }
+    .topbar, .sidebar, .back-top { display: none !important; }
+    .layout { display: block; max-width: none; padding: 0; }
+    article { border: 0; box-shadow: none; padding: 0; }
+    h2, h3 { break-after: avoid; }
+    pre, table, blockquote { break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="title-group">
+      <h1 class="page-title">半年换工作学习计划</h1>
+      <div class="page-subtitle">2026-07-15 → 2027-01-18 · Week 0 + 26 周 · VitaAgent-CN / 求职路线</div>
+    </div>
+    <div class="actions">
+      <a class="source-link" href="./六周大模型后训练学习计划.html">六周技术计划</a>
+      <a class="source-link" href="./半年学习计划.md">查看 Markdown</a>
+      <button id="theme-toggle" type="button">暗色模式</button>
+      <button id="print" type="button">打印 / PDF</button>
+      <button id="reset" type="button">清空进度</button>
+    </div>
+  </div>
+  <div class="progress-row">
+    <div class="progress-track" role="progressbar" aria-label="计划完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-text" id="progress-text">0 / 114 项 · 0%</div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <div class="sidebar-title">文档目录 · 15 个章节</div>
+      <input class="toc-search" id="toc-search" type="search" placeholder="筛选目录…" aria-label="筛选目录">
+    </div>
+    <nav class="toc" id="toc"><a class="toc-link level-2" href="#一-半年后的岗位定位">一、半年后的岗位定位</a>
+<a class="toc-link level-3" href="#1-1-主投岗位">1.1 主投岗位</a>
+<a class="toc-link level-3" href="#1-2-暂不主投">1.2 暂不主投</a>
+<a class="toc-link level-2" href="#二-半年结束时必须拥有的结果">二、半年结束时必须拥有的结果</a>
+<a class="toc-link level-3" href="#2-1-独立开源作品">2.1 独立开源作品</a>
+<a class="toc-link level-3" href="#2-2-工作经历材料">2.2 工作经历材料</a>
+<a class="toc-link level-3" href="#2-3-面试能力">2.3 面试能力</a>
+<a class="toc-link level-2" href="#三-week-0-26-周总体路线">三、Week 0 + 26 周总体路线</a>
+<a class="toc-link level-2" href="#四-准备期与第1阶段-后训练技术学习">四、准备期与第1阶段：后训练技术学习</a>
+<a class="toc-link level-3" href="#4-1-week-0">4.1 Week 0</a>
+<a class="toc-link level-3" href="#4-2-六周技术学习出口">4.2 六周技术学习出口</a>
+<a class="toc-link level-3" href="#4-3-六周不做">4.3 六周不做</a>
+<a class="toc-link level-2" href="#五-第2阶段-vitaagent项目定义与数据试产-第7-10周">五、第2阶段：VitaAgent项目定义与数据试产（第7～10周）</a>
+<a class="toc-link level-3" href="#5-1-项目问题">5.1 项目问题</a>
+<a class="toc-link level-3" href="#5-2-数据和评测切分">5.2 数据和评测切分</a>
+<a class="toc-link level-3" href="#第7周-环境-许可证与base">第7周：环境、许可证与Base</a>
+<a class="toc-link level-3" href="#第8周-数据pilot">第8周：数据pilot</a>
+<a class="toc-link level-3" href="#第9周-门槛判断和小规模数据v0">第9周：门槛判断和小规模数据v0</a>
+<a class="toc-link level-3" href="#第10周-数据试产和项目设计冻结">第10周：数据试产和项目设计冻结</a>
+<a class="toc-link level-2" href="#六-第3阶段-数据v0-1与1-7b-alpha-第11-14周">六、第3阶段：数据v0.1与1.7B Alpha（第11～14周）</a>
+<a class="toc-link level-3" href="#第11周-数据清洗和sft准备">第11周：数据清洗和SFT准备</a>
+<a class="toc-link level-3" href="#第12周-vitaagent-1-7b-sft">第12周：VitaAgent-1.7B SFT</a>
+<a class="toc-link level-3" href="#第13周-on-policy-rollout与rft">第13周：On-policy rollout与RFT</a>
+<a class="toc-link level-3" href="#第14周-alpha发布">第14周：Alpha发布</a>
+<a class="toc-link level-2" href="#七-第4阶段-方法深化与面试准备-第15-18周">七、第4阶段：方法深化与面试准备（第15～18周）</a>
+<a class="toc-link level-3" href="#7-1-方法选择门槛">7.1 方法选择门槛</a>
+<a class="toc-link level-3" href="#第15周-偏好或奖励实验">第15周：偏好或奖励实验</a>
+<a class="toc-link level-3" href="#第16周-4b条件训练">第16周：4B条件训练</a>
+<a class="toc-link level-3" href="#第17周-完整评测">第17周：完整评测</a>
+<a class="toc-link level-3" href="#第18周-项目v0-9与面试启动">第18周：项目v0.9与面试启动</a>
+<a class="toc-link level-2" href="#八-第5阶段-开源v1与正式投递-第19-22周">八、第5阶段：开源v1与正式投递（第19～22周）</a>
+<a class="toc-link level-3" href="#8-1-开源v1">8.1 开源v1</a>
+<a class="toc-link level-3" href="#8-2-正式投递">8.2 正式投递</a>
+<a class="toc-link level-2" href="#九-第6阶段-面试与针对性补强-第23-26周">九、第6阶段：面试与针对性补强（第23～26周）</a>
+<a class="toc-link level-3" href="#每次面试后当天记录">每次面试后当天记录</a>
+<a class="toc-link level-3" href="#选择岗位时优先判断">选择岗位时优先判断</a>
+<a class="toc-link level-2" href="#十-理论与独立编码">十、理论与独立编码</a>
+<a class="toc-link level-3" href="#10-1-理论清单">10.1 理论清单</a>
+<a class="toc-link level-3" href="#10-2-必须无ai实现">10.2 必须无AI实现</a>
+<a class="toc-link level-2" href="#十一-每周时间模板">十一、每周时间模板</a>
+<a class="toc-link level-3" href="#第1-6周-技术学习">第1～6周：技术学习</a>
+<a class="toc-link level-3" href="#第7-14周-正式项目和alpha">第7～14周：正式项目和Alpha</a>
+<a class="toc-link level-3" href="#第15-18周-项目深化与面试启动">第15～18周：项目深化与面试启动</a>
+<a class="toc-link level-3" href="#第19-26周-投递和面试">第19～26周：投递和面试</a>
+<a class="toc-link level-2" href="#十二-阶段检查点">十二、阶段检查点</a>
+<a class="toc-link level-2" href="#十三-停止清单">十三、停止清单</a>
+<a class="toc-link level-2" href="#十四-每周复盘模板">十四、每周复盘模板</a>
+<a class="toc-link level-2" href="#十五-最终主线">十五、最终主线</a></nav>
+  </aside>
+  <article id="content"><blockquote><p>计划周期：2026-07-15 至 2027-01-18（4～6 天 Week 0 + 26 周）</p>
+<p>当前状态：在职学习，具备教育大模型数据、评测、多模态和应用经验，但尚未亲自完成过完整模型训练；每周投入 12～15 小时；本地 NVIDIA GeForce RTX 5070 Ti 16GB，必要时使用云服务器。</p>
+<p>核心原则：六周计划负责学习技术，半年计划负责形成真正的独立作品和求职证据。个人项目不包装成生产经验，工作经历不虚构训练所有权。</p></blockquote>
+<h2 id="一-半年后的岗位定位">一、半年后的岗位定位</h2>
+<h3 id="1-1-主投岗位">1.1 主投岗位</h3>
+<ol><li>垂域大模型后训练算法工程师（应用模型 / Agent 方向）。</li>
+<li>智能体算法工程师（训练 / 策略优化方向）。</li>
+<li>智能体后训练算法工程师，作为冲刺岗位。</li>
+<li>模型效果算法工程师或大模型评测算法工程师，但职责必须进入数据—训练—评测闭环。</li></ol>
+<p>“大模型应用算法工程师”只有在职责包含微调、训练实验、模型版本决策或 Agent 策略优化时才作为重点。如果仍以 Prompt、RAG 接入和业务数据交付为主，与当前经历重复，不是优先跳槽方向。</p>
+<h3 id="1-2-暂不主投">1.2 暂不主投</h3>
+<ul><li>核心大模型预训练算法工程师。</li>
+<li>核心基座模型后训练或大规模 RL 研究岗位。</li>
+<li>大模型训练系统 / Infra 工程师。</li>
+<li>大模型推理优化、CUDA Kernel 或算子优化工程师。</li>
+<li>机器人强化学习控制算法工程师。</li>
+<li>纯后训练数据、纯人工评测或测试执行岗位。</li>
+<li>多模态大模型算法工程师；除非目标 JD 中至少三分之一明确要求 VLM。</li></ul>
+<p>半年内最有价值的能力升级，是把已有的教育大模型数据、评测、Badcase 和业务落地经验，扩展为：</p>
+<pre><code class="language-text">垂域问题定义
+  → Agent环境和数据
+  → SFT/RFT/DPO/RL实验
+  → 执行评测和能力回归
+  → 失败驱动数据飞轮
+  → 可复现工程和开源交付</code></pre>
+<h2 id="二-半年结束时必须拥有的结果">二、半年结束时必须拥有的结果</h2>
+<h3 id="2-1-独立开源作品">2.1 独立开源作品</h3>
+<p>正式作品暂定为：</p>
+<blockquote><p><strong>VitaAgent-CN：面向消费级显卡的中文生活服务有状态工具智能体后训练项目</strong></p></blockquote>
+<p>VitaBench 只作为公开环境和原始任务来源。独立项目需要拥有自己的仓库、训练数据、模型、训练方案、评测报告和发布页面，不是给 VitaBench 提交一个适配器。</p>
+<p>半年必达：</p>
+<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-13em6ur" aria-label="完成任务"> 1 个独立、可复现的开源仓库。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-hcbgyo" aria-label="完成任务"> 1 份中文多轮工具 Agent 轨迹数据集，带来源、版本、执行结果和失败类型。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-qom35h" aria-label="完成任务"> 1 个可本地运行的 Qwen3-1.7B 后训练模型。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-80xwsc" aria-label="完成任务"> Base、SFT、RFT 的统一评测；DPO/GRPO 根据数据和实验结果选择。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1wndbqf" aria-label="完成任务"> 单场景 train/dev/held-out 隔离和冻结的跨场景 OOD 测试。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1f9t7v6" aria-label="完成任务"> 至少 2 组有明确假设的数据或训练消融。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-wxetea" aria-label="完成任务"> 1 套动作、参数、最终状态、澄清、异常恢复和安全边界评测。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-lroilj" aria-label="完成任务"> 1 套轨迹失败分类和至少两轮数据飞轮。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-td7wot" aria-label="完成任务"> 1 份完整技术报告，包含失败实验、方法选择和成本。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1dpws1h" aria-label="完成任务"> Docker 复现环境、基础 vLLM 服务和最小 Demo。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-lkkql0" aria-label="完成任务"> Hugging Face 数据集与模型页面。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1myhwzp" aria-label="完成任务"> 至少一次外部代码 Review、复现反馈或真实用户反馈。</li></ul>
+<p>条件加分：</p>
+<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-2sau2y" aria-label="完成任务"> Qwen3-4B 正式模型。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1sguz6x" aria-label="完成任务"> 有效的 DPO 或 Agent GRPO 实验。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-j016kj" aria-label="完成任务"> 第二个小型领域验证，但不扩展成第二个大型项目。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1ckb9kw" aria-label="完成任务"> 公开技术文章、分享或社区讨论。</li></ul>
+<p>不把 GitHub Star 或榜单名次设为完成标准。外部影响力通过“别人能下载、运行、复现和反馈”建立。</p>
+<h3 id="2-2-工作经历材料">2.2 工作经历材料</h3>
+<p>从真实工作中整理 3 个脱敏案例：</p>
+<ol><li>教育大模型数据构造、数据消融或模型迭代闭环；严格区分本人工作与训练同事贡献。</li>
+<li>评测体系、线上 Badcase 归因和效果回归。</li>
+<li>多模态、OCR、板书或复杂产品问题落地。</li></ol>
+<p>每个案例包含：背景、目标、本人职责、关键判断、技术方案、指标、失败尝试、复盘和可迁移能力。不得公开公司内部数据、Prompt、代码和敏感指标。</p>
+<h3 id="2-3-面试能力">2.3 面试能力</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-nhre92" aria-label="完成任务"> 50～60 道能够无提示复现的 LeetCode 高频题。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-gvrrmy" aria-label="完成任务"> 8 个能够无 AI 实现的后训练 / Agent 核心函数。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1fdbuy3" aria-label="完成任务"> 3 分钟、15 分钟和 45 分钟三种项目讲法。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-3gzu11" aria-label="完成任务"> 3 版简历：垂域后训练、智能体训练/策略、模型效果/评测闭环。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1itz67k" aria-label="完成任务"> 至少 6 次完整模拟面试。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-zu75dw" aria-label="完成任务"> 20～30 个目标岗位的 JD 能力差距表。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1qf3kkh" aria-label="完成任务"> 通过试投获得真实反馈。</li></ul>
+<h2 id="三-week-0-26-周总体路线">三、Week 0 + 26 周总体路线</h2>
+<div class="table-wrap"><table><thead><tr><th>阶段</th><th>时间</th><th>主要目标</th><th>阶段出口</th></tr></thead><tbody><tr><td>准备期</td><td>Week 0，07-15～07-20</td><td>MiniMind-Lite 原理启蒙</td><td>理解模型、SFT mask、Checkpoint和DPO loss</td></tr>
+<tr><td>第1阶段</td><td>第1～6周，07-21～08-31</td><td>完成后训练技术学习</td><td>在τ²上跑通SFT、DPO、GRPO冒烟、评测和云端复现</td></tr>
+<tr><td>第2阶段</td><td>第7～10周，09-01～09-28</td><td>正式项目定义和数据试产</td><td>VitaAgent环境、切分、Base、数据pilot和成本门槛</td></tr>
+<tr><td>第3阶段</td><td>第11～14周，09-29～10-26</td><td>数据v0.1和1.7B Alpha</td><td>可发布数据、SFT/RFT模型和初版报告</td></tr>
+<tr><td>第4阶段</td><td>第15～18周，10-27～11-23</td><td>方法深化和项目v0.9</td><td>DPO或GRPO实验、4B条件训练、完整评测；启动面试准备</td></tr>
+<tr><td>第5阶段</td><td>第19～22周，11-24～12-21</td><td>开源v1和正式投递</td><td>代码、数据、模型、报告、Demo发布并收集反馈</td></tr>
+<tr><td>第6阶段</td><td>第23～26周，12-22～01-18</td><td>面试与针对性补强</td><td>根据真实反馈修复项目、表达和编码短板</td></tr></tbody></table></div>
+<p>半年计划是唯一时间表。六周文档只详细说明第1阶段的技术学习内容，不单独维护半年后的日程。</p>
+<h2 id="四-准备期与第1阶段-后训练技术学习">四、准备期与第1阶段：后训练技术学习</h2>
+<p>详细任务见 <a href="./六周大模型后训练学习计划.html">六周大模型后训练学习计划.md</a>。</p>
+<h3 id="4-1-week-0">4.1 Week 0</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1dymdeo" aria-label="完成任务"> 12～16 小时完成 MiniMind-Lite 核心结构、预训练、SFT mask、Checkpoint 和 DPO loss。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-ki79yl" aria-label="完成任务"> 20 小时绝对停止，不把 MiniMind-Lite 扩展成项目。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-kgddfo" aria-label="完成任务"> 写出原生 PyTorch 实现与 Qwen + PEFT/TRL 的概念映射。</li></ul>
+<h3 id="4-2-六周技术学习出口">4.2 六周技术学习出口</h3>
+<p>使用 <code>tau2-bench Retail + AReaL-tau2-data</code> 现成环境和数据完成：</p>
+<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1x7qjb" aria-label="完成任务"> Qwen3-1.7B QLoRA SFT。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1nsw3jr" aria-label="完成任务"> 50～150 对偏好数据和一次 DPO。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1sf4ekl" aria-label="完成任务"> 20～50 个任务上的 Agent GRPO 冒烟。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-170zhae" aria-label="完成任务"> 动作、参数、状态、政策、确认和任务成功的分层评测。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-njpzun" aria-label="完成任务"> Checkpoint 保存恢复和主动故障实验。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-nmxfge" aria-label="完成任务"> Docker 干净云环境复现。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-hqj6af" aria-label="完成任务"> 一次失败发现—补数据—增量训练—回归闭环。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-era8hb" aria-label="完成任务"> 一次 60 分钟无 AI 技术验收。</li></ul>
+<p>六周实验是训练场，不是最终作品。达到退出标准后立即进入 VitaAgent，不继续投入时间提高 τ² 分数。</p>
+<h3 id="4-3-六周不做">4.3 六周不做</h3>
+<ul><li>不训练 8B 及以上模型。</li>
+<li>不处理全部 AReaL 数据。</li>
+<li>不做正式 VitaBench 数据生产。</li>
+<li>不做大规模异步 RL、多 GPU 或训练系统优化。</li>
+<li>不做完整 Demo、传播和作品集包装。</li>
+<li>不系统刷 LeetCode。</li></ul>
+<h2 id="五-第2阶段-vitaagent项目定义与数据试产-第7-10周">五、第2阶段：VitaAgent项目定义与数据试产（第7～10周）</h2>
+<h3 id="5-1-项目问题">5.1 项目问题</h3>
+<p>项目需要回答：</p>
+<blockquote><p>一个人使用 16GB 消费级显卡和有限云算力，能否训练并开源一个可用、可复现的中文多轮有状态工具智能体？</p></blockquote>
+<p>项目不是通用训练框架，也不重建完整模拟环境。重点是数据生产、模型后训练、执行验证、失败驱动迭代和低资源复现。</p>
+<h3 id="5-2-数据和评测切分">5.2 数据和评测切分</h3>
+<p>VitaBench 的 300 个单场景任务建议固定为：</p>
+<pre><code class="language-text">单场景任务
+├── train：200
+├── dev：50
+└── held-out：50
+
+跨场景任务
+└── OOD test：100，全部冻结</code></pre>
+<p>切分不能只按任务行随机完成，要同时检查工具依赖、任务模板、数据库状态和近重复表达。</p>
+<h3 id="第7周-环境-许可证与base">第7周：环境、许可证与Base</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-16s2zm4" aria-label="完成任务"> 锁定 VitaBench、模型和依赖版本。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1jmjj2x" aria-label="完成任务"> 审计中文任务、66个工具、数据库状态和评测方式。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-w4yitx" aria-label="完成任务"> 完成许可证、数据来源和衍生数据发布边界记录。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-14cq9s2" aria-label="完成任务"> 将六周训练骨架迁移到独立仓库。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-fqy994" aria-label="完成任务"> 建立任务切分、trajectory schema 和执行评测。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-62cgqm" aria-label="完成任务"> 在四个集合上运行 Base 小样本基线。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-nhmoar" aria-label="完成任务"> 建立中文生活服务 Agent 失败分类。</li></ul>
+<h3 id="第8周-数据pilot">第8周：数据pilot</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1iindcc" aria-label="完成任务"> 选择 50～60 个 train 任务，每题生成 4 条 rollout。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1d2c1ju" aria-label="完成任务"> 自动验证工具执行、最终状态、澄清和任务完成。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-bjwic1" aria-label="完成任务"> 人工抽查至少 30 条成功/失败轨迹。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-5t1llq" aria-label="完成任务"> 统计成功率、平均轮数、Token、API费用和失败分布。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-109w40g" aria-label="完成任务"> 检查成功轨迹是否能稳定转换为 SFT 数据。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-mtx4wq" aria-label="完成任务"> 检查同任务成功/失败是否能形成偏好对。</li></ul>
+<h3 id="第9周-门槛判断和小规模数据v0">第9周：门槛判断和小规模数据v0</h3>
+<p>只有 pilot 同时满足以下条件才扩大：</p>
+<ul><li>环境可以稳定复位。</li>
+<li>自动执行验证可信。</li>
+<li>成功轨迹不是明显模板复述。</li>
+<li>单条成本和总预算可接受。</li>
+<li>数据许可证和发布边界明确。</li>
+<li>至少一个小模型训练实验能读入数据。</li></ul>
+<p>如果未通过，优先修环境、验证或任务选择，不扩大生成量。</p>
+<h3 id="第10周-数据试产和项目设计冻结">第10周：数据试产和项目设计冻结</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-129v9ls" aria-label="完成任务"> 将生成扩大到 200 个 train 任务，每题 3～5 次。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1uv4unp" aria-label="完成任务"> 保留原始轨迹、过滤理由和版本 manifest。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-66kx8o" aria-label="完成任务"> 发布内部使用的数据 v0，不立即宣传。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1xxr2c" aria-label="完成任务"> 冻结 v0.1 的目标能力、指标和停止清单。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-r1tvv3" aria-label="完成任务"> 完成项目架构、数据流和实验矩阵。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-guqzd5" aria-label="完成任务"> 估算 1.7B、4B 和 Agent RL 的云端预算。</li></ul>
+<h2 id="六-第3阶段-数据v0-1与1-7b-alpha-第11-14周">六、第3阶段：数据v0.1与1.7B Alpha（第11～14周）</h2>
+<h3 id="第11周-数据清洗和sft准备">第11周：数据清洗和SFT准备</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1x6kri0" aria-label="完成任务"> 形成约 300～600 条执行验证通过的成功轨迹，数量以质量为准。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-134ke56" aria-label="完成任务"> 保留带失败类型的失败轨迹。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1mzyz7w" aria-label="完成任务"> 清除隐藏推理文本、敏感字段、无效工具调用和状态污染样本。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1lg0bsn" aria-label="完成任务"> 建立数据卡、schema、来源、许可证和已知限制。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-c4edrr" aria-label="完成任务"> 准备一组数据配比或失败类型消融。</li></ul>
+<h3 id="第12周-vitaagent-1-7b-sft">第12周：VitaAgent-1.7B SFT</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1d7rzt8" aria-label="完成任务"> 完成 Qwen3-1.7B QLoRA SFT。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-yhj8zk" aria-label="完成任务"> 在 dev 和 held-out 上统一评测。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1h5ltbb" aria-label="完成任务"> 检查简单任务、跨表达、异常恢复和安全边界。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1ayg4x0" aria-label="完成任务"> 做一组数据消融。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1m45v2" aria-label="完成任务"> 形成 Base/SFT 报告和模型 Alpha。</li></ul>
+<h3 id="第13周-on-policy-rollout与rft">第13周：On-policy rollout与RFT</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-3j68cw" aria-label="完成任务"> 使用 SFT 模型重新生成 train rollout。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-y83vqy" aria-label="完成任务"> 从模型自己的成功轨迹中构造拒绝采样微调数据。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-13kk1jg" aria-label="完成任务"> 比较原始教师轨迹和 on-policy 成功轨迹。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-13g8dgt" aria-label="完成任务"> 完成一次 RFT。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-j70nzc" aria-label="完成任务"> 对比 Base/SFT/SFT+RFT。</li></ul>
+<h3 id="第14周-alpha发布">第14周：Alpha发布</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-8566bf" aria-label="完成任务"> 发布独立仓库 Alpha。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1vx3pai" aria-label="完成任务"> 发布最小可用训练数据和 1.7B Alpha 权重。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-zc61fq" aria-label="完成任务"> README 可完成数据准备、训练、评测和推理。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-zwo1gp" aria-label="完成任务"> 发布初版实验报告和已知限制。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-kzshle" aria-label="完成任务"> 邀请至少一人 Review 代码或复现最小流程。</li></ul>
+<p>Alpha 的目的是尽早获得真实反馈，不等待所有方法完成。</p>
+<h2 id="七-第4阶段-方法深化与面试准备-第15-18周">七、第4阶段：方法深化与面试准备（第15～18周）</h2>
+<h3 id="7-1-方法选择门槛">7.1 方法选择门槛</h3>
+<p>RFT 后根据残留失败二选一或顺序进行：</p>
+<h4 id="dpo适用条件">DPO适用条件</h4>
+<ul><li>有至少 100～200 对同任务、高质量 chosen/rejected。</li>
+<li>差异是行为偏好而不是环境错误。</li>
+<li>chosen 的执行结果和沟通质量明显优于 rejected。</li></ul>
+<h4 id="grpo适用条件">GRPO适用条件</h4>
+<ul><li>环境 reset 和并发隔离稳定。</li>
+<li>奖励与真实任务成功率相关。</li>
+<li>1.7B 冒烟没有明显 Reward hacking。</li>
+<li>rollout 成本在预算内。</li></ul>
+<p>两个条件都不满足时，继续做失败驱动 SFT/RFT，不为了技术名词强行训练。</p>
+<h3 id="第15周-偏好或奖励实验">第15周：偏好或奖励实验</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1ogdewz" aria-label="完成任务"> 完成 DPO 或 GRPO 第一轮。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-7fw6kx" aria-label="完成任务"> 使用与 SFT/RFT 相同的评测集。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1eit8wp" aria-label="完成任务"> 记录收益、退化、成本和失败。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-kbv9j" aria-label="完成任务"> 完成一组 beta、负样本类型或奖励权重实验。</li></ul>
+<h3 id="第16周-4b条件训练">第16周：4B条件训练</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-mevm36" aria-label="完成任务"> 只有 1.7B 数据和方法结论稳定时才启动 Qwen3-4B。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1qckq8o" aria-label="完成任务"> 本地完成冒烟，云端完成正式训练。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-164c4j5" aria-label="完成任务"> 复用同一数据、配置结构、评测和 Checkpoint 机制。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-7y2k88" aria-label="完成任务"> 比较模型规模和训练方法哪个带来真实收益。</li></ul>
+<h3 id="第17周-完整评测">第17周：完整评测</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-13eo8oi" aria-label="完成任务"> 单场景 dev。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-132d0sq" aria-label="完成任务"> 单场景 held-out。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1ult47t" aria-label="完成任务"> 冻结的 100 个跨场景 OOD。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-12slb8e" aria-label="完成任务"> 非目标能力、格式和安全回归。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1vld2yu" aria-label="完成任务"> 关键实验使用第二随机种子复现。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1pvaz0y" aria-label="完成任务"> 整理至少 20 条代表性轨迹。</li></ul>
+<h3 id="第18周-项目v0-9与面试启动">第18周：项目v0.9与面试启动</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-hg6ldf" aria-label="完成任务"> 完成数据集、模型和技术报告 v0.9。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1xbj1di" aria-label="完成任务"> 准备 3 分钟、15 分钟和 45 分钟讲法。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-kap5do" aria-label="完成任务"> 整理 3 个真实工作案例。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-t8qw1l" aria-label="完成任务"> 收集 20～30 个目标 JD。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1cti7zt" aria-label="完成任务"> 完成三版简历初稿。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-j533e" aria-label="完成任务"> 开始每周 3～4 道 LeetCode 和一次模拟面试。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1ookiou" aria-label="完成任务"> 进行少量非最高优先级试投。</li></ul>
+<h2 id="八-第5阶段-开源v1与正式投递-第19-22周">八、第5阶段：开源v1与正式投递（第19～22周）</h2>
+<h3 id="8-1-开源v1">8.1 开源v1</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1wf0sv3" aria-label="完成任务"> GitHub 仓库整理为可复现状态。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-vvvqlz" aria-label="完成任务"> Hugging Face 数据集和模型页面完整。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-c9e0c6" aria-label="完成任务"> Docker 从干净环境完成复现。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-plndi8" aria-label="完成任务"> vLLM 基础服务和最小 Demo 可运行。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1mw73nr" aria-label="完成任务"> 发布数据飞轮、评测和失败分析图。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-798ky8" aria-label="完成任务"> 技术报告明确数据来源、污染风险、adapted/custom 边界和限制。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-brn15m" aria-label="完成任务"> 记录训练时间、GPU、API和云端成本。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-13o0eg8" aria-label="完成任务"> 收集并修复外部反馈。</li></ul>
+<h3 id="8-2-正式投递">8.2 正式投递</h3>
+<p>每周：</p>
+<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-89sdvz" aria-label="完成任务"> 5 道左右高频算法题，重点复现错题。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1kth3mm" aria-label="完成任务"> 2 次模拟面试。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-va812u" aria-label="完成任务"> 3～5 个精准投递。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1lkr9nq" aria-label="完成任务"> 1 次项目或工作案例口述录音。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-ib3uyq" aria-label="完成任务"> 1 次无 AI 后训练核心实现。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1cqxllt" aria-label="完成任务"> 1 份面试问题和能力缺口复盘。</li></ul>
+<p>岗位分类：</p>
+<ol><li>垂域后训练：是否亲自运行 SFT/DPO/RL 并对模型版本负责。</li>
+<li>智能体训练 / 策略优化：是否负责规划、工具调用、轨迹、环境和训练。</li>
+<li>模型效果 / 评测闭环：评测结论是否直接进入下一轮训练。</li>
+<li>纯数据 / 纯测试：是否与当前经历重复。</li>
+<li>核心基座、训练系统或推理系统：是否明显超出半年目标。</li></ol>
+<h2 id="九-第6阶段-面试与针对性补强-第23-26周">九、第6阶段：面试与针对性补强（第23～26周）</h2>
+<p>本阶段不启动新的大型项目。</p>
+<h3 id="每次面试后当天记录">每次面试后当天记录</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1r0zzdl" aria-label="完成任务"> 哪个项目问题没有讲清楚。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-10gaoxh" aria-label="完成任务"> 哪个原理只会背定义，不能结合实验解释。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-13uk1i8" aria-label="完成任务"> 哪道代码题卡住，属于知识缺口还是熟练度问题。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-8swyjn" aria-label="完成任务"> 对方真正招聘的是应用、训练、评测还是工程。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1dykb5n" aria-label="完成任务"> 岗位是否有真实数据、算力、业务闭环和模型迭代权限。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-65kyon" aria-label="完成任务"> 新岗位两年后能够沉淀什么可迁移能力。</li></ul>
+<h3 id="选择岗位时优先判断">选择岗位时优先判断</h3>
+<ol><li>能否接触真实训练数据和反馈数据。</li>
+<li>是否亲自运行 SFT/DPO/RL。</li>
+<li>能否修改数据配比、训练配置并参与模型版本决策。</li>
+<li>是否拥有离线评测、线上回归和模型迭代闭环。</li>
+<li>团队是否有稳定算力、训练平台和有经验的同事。</li>
+<li>平均多久完成一次训练迭代。</li>
+<li>项目是否有真实用户和可量化结果。</li>
+<li>入职半年后能够独立负责哪一段闭环。</li></ol>
+<h2 id="十-理论与独立编码">十、理论与独立编码</h2>
+<h3 id="10-1-理论清单">10.1 理论清单</h3>
+<h4 id="模型基础">模型基础</h4>
+<ul><li>Transformer、Self-Attention、FFN、RMSNorm、RoPE。</li>
+<li>Causal Mask、KV Cache、训练和推理差异。</li>
+<li>LoRA/QLoRA、量化、gradient checkpointing和显存估算。</li></ul>
+<h4 id="后训练">后训练</h4>
+<ul><li>SFT label mask、packing、数据配比和能力回归。</li>
+<li>RFT、rejection sampling和on-policy数据。</li>
+<li>DPO loss、reference model、beta和偏好数据质量。</li>
+<li>PPO/GRPO 的 policy、reward、advantage、KL 和组内归一化。</li>
+<li>稀疏奖励、Reward hacking、训练不收敛和奖励失真。</li></ul>
+<h4 id="agent与评测">Agent与评测</h4>
+<ul><li>Tool schema、状态机、任务终止、异常恢复和幂等性。</li>
+<li>Read-only / mutating tool、安全确认和权限控制。</li>
+<li>任务成功率、轨迹评测、LLM-as-a-Judge 校准和 case replay。</li>
+<li>成功率、延迟、Token成本和用户体验的权衡。</li></ul>
+<h3 id="10-2-必须无ai实现">10.2 必须无AI实现</h3>
+<pre><code class="language-python">build_sft_labels_and_mask(...)
+compute_sequence_log_probs(...)
+compute_dpo_loss(...)
+compute_reward(...)
+normalize_grpo_advantage(...)
+agent_step(...)
+parse_and_validate_tool_call(...)
+evaluate_trajectory(...)
+mine_failure_cases(...)</code></pre>
+<p>项目代码允许 AI 提速，但必须自己定义输入输出、状态、测试、指标和停止条件。</p>
+<h2 id="十一-每周时间模板">十一、每周时间模板</h2>
+<h3 id="第1-6周-技术学习">第1～6周：技术学习</h3>
+<div class="table-wrap"><table><thead><tr><th>内容</th><th style="text-align:right">每周时间</th></tr></thead><tbody><tr><td>SFT/DPO/GRPO和Agent实验</td><td style="text-align:right">7～8小时</td></tr>
+<tr><td>原理与核心代码</td><td style="text-align:right">2～3小时</td></tr>
+<tr><td>评测、故障实验和复盘</td><td style="text-align:right">2～3小时</td></tr>
+<tr><td>Docker或云端工程</td><td style="text-align:right">1～2小时</td></tr></tbody></table></div>
+<h3 id="第7-14周-正式项目和alpha">第7～14周：正式项目和Alpha</h3>
+<div class="table-wrap"><table><thead><tr><th>内容</th><th style="text-align:right">每周时间</th></tr></thead><tbody><tr><td>数据、训练和评测</td><td style="text-align:right">8～9小时</td></tr>
+<tr><td>理论和独立编码</td><td style="text-align:right">2小时</td></tr>
+<tr><td>工程、文档和复盘</td><td style="text-align:right">2～3小时</td></tr>
+<tr><td>工作案例整理</td><td style="text-align:right">1小时</td></tr></tbody></table></div>
+<h3 id="第15-18周-项目深化与面试启动">第15～18周：项目深化与面试启动</h3>
+<div class="table-wrap"><table><thead><tr><th>内容</th><th style="text-align:right">每周时间</th></tr></thead><tbody><tr><td>项目实验和发布</td><td style="text-align:right">6～7小时</td></tr>
+<tr><td>后训练与Agent理论</td><td style="text-align:right">2小时</td></tr>
+<tr><td>LeetCode与无AI实现</td><td style="text-align:right">2～3小时</td></tr>
+<tr><td>简历、口述和模拟面试</td><td style="text-align:right">2～3小时</td></tr></tbody></table></div>
+<h3 id="第19-26周-投递和面试">第19～26周：投递和面试</h3>
+<div class="table-wrap"><table><thead><tr><th>内容</th><th style="text-align:right">每周时间</th></tr></thead><tbody><tr><td>项目维护和反馈修复</td><td style="text-align:right">3小时</td></tr>
+<tr><td>LeetCode与核心实现</td><td style="text-align:right">4小时</td></tr>
+<tr><td>模拟面试与项目深挖</td><td style="text-align:right">3小时</td></tr>
+<tr><td>投递和真实面试</td><td style="text-align:right">2～4小时</td></tr></tbody></table></div>
+<h2 id="十二-阶段检查点">十二、阶段检查点</h2>
+<div class="table-wrap"><table><thead><tr><th>检查点</th><th>必须回答的问题</th><th>不通过时处理</th></tr></thead><tbody><tr><td>Week 0</td><td>能否实现并解释模型、SFT mask、Checkpoint和DPO loss</td><td>20小时停止，进入正式框架迁移</td></tr>
+<tr><td>第6周</td><td>是否能运行和诊断SFT、DPO、GRPO冒烟与Agent评测</td><td>只补最低分模块，不继续刷τ²分数</td></tr>
+<tr><td>第8周</td><td>VitaAgent数据pilot是否稳定、可验证、可发布、成本可控</td><td>不扩大生成，先修环境和验证</td></tr>
+<tr><td>第10周</td><td>项目目标、切分、数据方案和预算是否冻结</td><td>缩小模型或数据规模</td></tr>
+<tr><td>第14周</td><td>是否发布数据、1.7B模型和仓库Alpha</td><td>暂不进入4B或复杂RL</td></tr>
+<tr><td>第18周</td><td>项目v0.9和简历是否有可信证据</td><td>延后最高优先级岗位试投</td></tr>
+<tr><td>第22周</td><td>开源v1是否可复现，是否获得真实面试反馈</td><td>修复发布或调整投递策略</td></tr>
+<tr><td>第26周</td><td>新岗位是否优于当前岗位的长期成长</td><td>不为换而换</td></tr></tbody></table></div>
+<h2 id="十三-停止清单">十三、停止清单</h2>
+<p>半年内不同时展开：</p>
+<ul><li>把 MiniMind-Lite 或 τ² 学习实验包装成第二个项目。</li>
+<li>第二个大型 Agent 或多模态项目。</li>
+<li>从零建设通用 Agent 训练框架。</li>
+<li>8B 以上正式训练。</li>
+<li>大规模异步 RL、多 GPU Scaling 或训练系统优化。</li>
+<li>CUDA Kernel 和推理内核深入。</li>
+<li>机器人控制或四足强化学习系统复习。</li>
+<li>与 VitaAgent 无关的大量论文泛读。</li>
+<li>100～200 道 LeetCode 冲量。</li>
+<li>为覆盖技术名词而制造无结论实验。</li></ul>
+<p>出现新内容时，只有同时满足以下条件才加入：</p>
+<ol><li>能补当前明确缺口。</li>
+<li>直接服务 VitaAgent 或目标岗位。</li>
+<li>两周内能够形成可验证产出。</li>
+<li>不影响当前阶段出口。</li></ol>
+<h2 id="十四-每周复盘模板">十四、每周复盘模板</h2>
+<pre><code class="language-markdown">### Week N
+
+- 本周阶段目标：
+- 实际投入时间：
+- 完成的可验证产出：
+- 本周最重要的实验结论：
+- 失败与原因：
+- 新发现的能力缺口：
+- 是否偏离主投岗位：
+- 下周唯一最高优先级：
+- 需要停止或延期的事项：</code></pre>
+<h2 id="十五-最终主线">十五、最终主线</h2>
+<pre><code class="language-text">教育大模型数据、评测、多模态与业务落地经验
+        +
+六周tau2/AReaL后训练技术学习
+        +
+VitaAgent-CN独立开源项目
+        +
+中文Agent数据、1.7B/4B模型、SFT/RFT/DPO或GRPO
+        +
+执行评测、失败驱动数据飞轮和低资源复现
+        +
+真实工作案例、编码能力与面试反馈
+        ↓
+垂域大模型后训练 / 智能体训练与策略优化岗位</code></pre></article>
+</div>
+<button class="back-top" id="back-top" type="button" aria-label="返回顶部">↑</button>
+<script>
+(() => {
+  const storageKey = "post-training-half-year-plan-progress-v1";
+  const themeKey = 'learning-plan-theme';
+  const boxes = [...document.querySelectorAll('input[data-task-id]')];
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (_) { saved = {}; }
+
+  function updateProgress() {
+    let completed = 0;
+    boxes.forEach(box => {
+      const done = Boolean(saved[box.dataset.taskId]) || (box.defaultChecked && !(box.dataset.taskId in saved));
+      box.checked = done;
+      box.closest('li')?.classList.toggle('is-done', done);
+      if (done) completed += 1;
+    });
+    const total = boxes.length;
+    const pct = total ? Math.round(completed * 100 / total) : 0;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-text').textContent = `${completed} / ${total} 项 · ${pct}%`;
+    document.querySelector('.progress-track').setAttribute('aria-valuenow', String(pct));
+  }
+
+  boxes.forEach(box => box.addEventListener('change', () => {
+    saved[box.dataset.taskId] = box.checked;
+    localStorage.setItem(storageKey, JSON.stringify(saved));
+    updateProgress();
+  }));
+
+  document.getElementById('reset').addEventListener('click', () => {
+    if (!confirm('确定清空这份计划的全部勾选进度吗？')) return;
+    saved = {};
+    boxes.forEach(box => { saved[box.dataset.taskId] = false; });
+    localStorage.setItem(storageKey, JSON.stringify(saved));
+    updateProgress();
+  });
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.getElementById('theme-toggle').textContent = theme === 'dark' ? '浅色模式' : '暗色模式';
+  }
+  const initialTheme = localStorage.getItem(themeKey) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  applyTheme(initialTheme);
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem(themeKey, theme);
+    applyTheme(theme);
+  });
+
+  document.getElementById('print').addEventListener('click', () => window.print());
+  document.getElementById('back-top').addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+
+  const tocLinks = [...document.querySelectorAll('.toc-link')];
+  document.getElementById('toc-search').addEventListener('input', event => {
+    const query = event.target.value.trim().toLowerCase();
+    tocLinks.forEach(link => { link.style.display = link.textContent.toLowerCase().includes(query) ? '' : 'none'; });
+  });
+
+  const sectionMap = new Map(tocLinks.map(link => [decodeURIComponent(link.hash.slice(1)), link]));
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    if (!visible.length) return;
+    tocLinks.forEach(link => link.classList.remove('active'));
+    sectionMap.get(visible[0].target.id)?.classList.add('active');
+  }, { rootMargin: '-115px 0px -72% 0px', threshold: 0 });
+  document.querySelectorAll('h2[id], h3[id]').forEach(heading => observer.observe(heading));
+
+  updateProgress();
+})();
+</script>
+</body>
+</html>

@@ -4,10 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<title>六周大模型后训练学习计划</title>
+<meta name="description" content="Week 0 + 六周技术训练 · τ² / SFT / DPO / GRPO · RTX 5070 Ti 16GB">
+<title>六周大模型后训练技术学习计划</title>
 <style>
   * { box-sizing: border-box; }
   :root {
+    color-scheme: light;
     --bg: #f3f6fb;
     --panel: #ffffff;
     --panel-soft: #f8fafc;
@@ -17,13 +19,13 @@
     --brand: #2563eb;
     --brand-soft: #dbeafe;
     --green: #138a63;
-    --orange: #c66a1a;
     --code-bg: #101827;
     --code-ink: #e5edf7;
     --header: #172033;
     --shadow: 0 10px 28px rgba(25, 40, 70, 0.08);
   }
   html[data-theme="dark"] {
+    color-scheme: dark;
     --bg: #0f1520;
     --panel: #171f2d;
     --panel-soft: #111925;
@@ -33,7 +35,6 @@
     --brand: #71a7ff;
     --brand-soft: #1d3151;
     --green: #43c99a;
-    --orange: #f0a35a;
     --code-bg: #0a0f18;
     --code-ink: #dce7f5;
     --header: #0b111c;
@@ -43,7 +44,9 @@
   body {
     margin: 0;
     color: var(--ink);
-    background: var(--bg);
+    background:
+      radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--brand) 9%, transparent), transparent 28rem),
+      var(--bg);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
     line-height: 1.75;
   }
@@ -52,7 +55,7 @@
     top: 0;
     z-index: 50;
     color: #fff;
-    background: var(--header);
+    background: color-mix(in srgb, var(--header) 96%, var(--brand));
     box-shadow: 0 5px 22px rgba(0,0,0,.22);
   }
   .topbar-inner {
@@ -81,6 +84,10 @@
     cursor: pointer;
   }
   button:hover, .source-link:hover { background: rgba(255,255,255,.16); }
+  button:focus-visible, .source-link:focus-visible, a:focus-visible, input:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--brand) 48%, white);
+    outline-offset: 2px;
+  }
   .progress-row {
     max-width: 1380px;
     margin: 0 auto;
@@ -111,7 +118,7 @@
     flex-direction: column;
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 12px;
     box-shadow: var(--shadow);
   }
   .sidebar-head { padding: 13px; border-bottom: 1px solid var(--line); }
@@ -143,9 +150,9 @@
   article {
     min-width: 0;
     padding: 22px 28px 42px;
-    background: var(--panel);
+    background: color-mix(in srgb, var(--panel) 97%, transparent);
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 12px;
     box-shadow: var(--shadow);
   }
   article > blockquote:first-child {
@@ -153,7 +160,7 @@
     border: 1px solid var(--line);
     border-left: 4px solid var(--brand);
     border-radius: 8px;
-    background: var(--panel-soft);
+    background: linear-gradient(135deg, var(--panel-soft), color-mix(in srgb, var(--brand-soft) 42%, var(--panel)));
   }
   h2, h3, h4 { scroll-margin-top: 128px; line-height: 1.35; }
   h2 { margin: 38px 0 16px; padding: 15px 0 10px; border-bottom: 2px solid var(--line); font-size: 23px; }
@@ -204,7 +211,6 @@
     .topbar-inner { display: block; }
     .actions { margin-top: 10px; justify-content: flex-start; }
     .page-subtitle { display: none; }
-    .source-link { display: none; }
     .progress-row { grid-template-columns: 1fr; gap: 6px; }
     .progress-text { text-align: left; }
   }
@@ -223,10 +229,11 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="title-group">
-      <h1 class="page-title">六周大模型后训练学习计划</h1>
-      <div class="page-subtitle">MiniMind-Lite Week 0 + 六周旗舰项目 · 后训练 / Agent · RTX 5070 Ti 16GB</div>
+      <h1 class="page-title">六周大模型后训练技术学习计划</h1>
+      <div class="page-subtitle">Week 0 + 六周技术训练 · τ² / SFT / DPO / GRPO · RTX 5070 Ti 16GB</div>
     </div>
     <div class="actions">
+      <a class="source-link" href="./半年学习计划.html">半年总路线</a>
       <a class="source-link" href="./六周大模型后训练学习计划.md">查看 Markdown</a>
       <button id="theme-toggle" type="button">暗色模式</button>
       <button id="print" type="button">打印 / PDF</button>
@@ -234,1781 +241,430 @@
     </div>
   </div>
   <div class="progress-row">
-    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-    <div class="progress-text" id="progress-text">0 / 197 项 · 0%</div>
+    <div class="progress-track" role="progressbar" aria-label="计划完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-text" id="progress-text">0 / 67 项 · 0%</div>
   </div>
 </header>
 <div class="layout">
   <aside class="sidebar">
     <div class="sidebar-head">
-      <div class="sidebar-title">文档目录</div>
+      <div class="sidebar-title">文档目录 · 16 个章节</div>
       <input class="toc-search" id="toc-search" type="search" placeholder="筛选目录…" aria-label="筛选目录">
     </div>
-    <nav class="toc" id="toc"><a class="toc-link level-2" href="#一-week-0-与六周后的目标">一、Week 0 与六周后的目标</a>
-<a class="toc-link level-3" href="#1-1-已验证的资源基础">1.1 已验证的资源基础</a>
-<a class="toc-link level-3" href="#1-2-数据-版本与评测边界">1.2 数据、版本与评测边界</a>
-<a class="toc-link level-2" href="#二-模型与技术栈">二、模型与技术栈</a>
-<a class="toc-link level-3" href="#2-1-模型选择">2.1 模型选择</a>
-<a class="toc-link level-3" href="#2-2-技术栈">2.2 技术栈</a>
-<a class="toc-link level-3" href="#2-3-docker-学习边界">2.3 Docker 学习边界</a>
-<a class="toc-link level-2" href="#三-本地与云服务器分工">三、本地与云服务器分工</a>
-<a class="toc-link level-3" href="#3-1-本地训练的保守配置">3.1 本地训练的保守配置</a>
-<a class="toc-link level-2" href="#四-核心评测指标">四、核心评测指标</a>
-<a class="toc-link level-3" href="#4-1-任务效果指标">4.1 任务效果指标</a>
-<a class="toc-link level-3" href="#4-2-agent-轨迹与回归指标">4.2 Agent 轨迹与回归指标</a>
-<a class="toc-link level-3" href="#4-3-推理性能指标">4.3 推理性能指标</a>
-<a class="toc-link level-2" href="#五-week-0-与六周执行计划">五、Week 0 与六周执行计划</a>
-<a class="toc-link level-2" href="#week-0-minimind-参考运行-minimind-lite-独立重建-4-6-天">Week 0：MiniMind 参考运行 + MiniMind-Lite 独立重建（4～6 天）</a>
-<a class="toc-link level-3" href="#定义与目标">定义与目标</a>
-<a class="toc-link level-3" href="#核心配置与范围">核心配置与范围</a>
-<a class="toc-link level-3" href="#项目结构">项目结构</a>
-<a class="toc-link level-3" href="#统一学习循环">统一学习循环</a>
-<a class="toc-link level-3" href="#阶段-0-官方基线与接口设计-约-1-5-小时">阶段 0：官方基线与接口设计（约 1.5 小时）</a>
-<a class="toc-link level-3" href="#阶段-1-独立实现模型结构-约-3-4-小时">阶段 1：独立实现模型结构（约 3～4 小时）</a>
-<a class="toc-link level-3" href="#阶段-2-预训练数据与训练循环-约-2-小时">阶段 2：预训练数据与训练循环（约 2 小时）</a>
-<a class="toc-link level-3" href="#阶段-3-sft-与-mask-约-2-3-小时">阶段 3：SFT 与 mask（约 2～3 小时）</a>
-<a class="toc-link level-3" href="#阶段-4-checkpoint-与恢复-约-1-2-小时">阶段 4：Checkpoint 与恢复（约 1～2 小时）</a>
-<a class="toc-link level-3" href="#阶段-5-dpo-白盒实现-约-2-3-小时">阶段 5：DPO 白盒实现（约 2～3 小时）</a>
-<a class="toc-link level-3" href="#阶段-6-迁移复盘-约-1-小时">阶段 6：迁移复盘（约 1 小时）</a>
-<a class="toc-link level-3" href="#ai-使用边界">AI 使用边界</a>
-<a class="toc-link level-3" href="#实验记录模板">实验记录模板</a>
-<a class="toc-link level-3" href="#验收标准">验收标准</a>
-<a class="toc-link level-3" href="#时间停止线">时间停止线</a>
-<a class="toc-link level-2" href="#第-1-周-agent-环境-baseline-与-benchmark">第 1 周：Agent 环境、Baseline 与 Benchmark</a>
+    <nav class="toc" id="toc"><a class="toc-link level-2" href="#一-这六周解决什么问题">一、这六周解决什么问题</a>
+<a class="toc-link level-2" href="#二-六周与半年项目的边界">二、六周与半年项目的边界</a>
+<a class="toc-link level-2" href="#三-资源与技术栈">三、资源与技术栈</a>
+<a class="toc-link level-3" href="#3-1-资源">3.1 资源</a>
+<a class="toc-link level-3" href="#3-2-模型">3.2 模型</a>
+<a class="toc-link level-3" href="#3-3-数据规模">3.3 数据规模</a>
+<a class="toc-link level-3" href="#3-4-本地与云端分工">3.4 本地与云端分工</a>
+<a class="toc-link level-2" href="#四-统一实验规则">四、统一实验规则</a>
+<a class="toc-link level-3" href="#4-1-数据与评测隔离">4.1 数据与评测隔离</a>
+<a class="toc-link level-3" href="#4-2-轨迹必须记录">4.2 轨迹必须记录</a>
+<a class="toc-link level-3" href="#4-3-每个实验必须回答">4.3 每个实验必须回答</a>
+<a class="toc-link level-3" href="#4-4-核心评测">4.4 核心评测</a>
+<a class="toc-link level-2" href="#五-week-0-原理启蒙-4-6天">五、Week 0：原理启蒙（4～6天）</a>
+<a class="toc-link level-3" href="#目标">目标</a>
+<a class="toc-link level-3" href="#必达">必达</a>
+<a class="toc-link level-3" href="#停止线">停止线</a>
+<a class="toc-link level-2" href="#六-第1周-agent环境-数据和baseline">六、第1周：Agent环境、数据和Baseline</a>
 <a class="toc-link level-3" href="#本周目标">本周目标</a>
-<a class="toc-link level-3" href="#任务清单">任务清单</a>
-<a class="toc-link level-3" href="#本周验收">本周验收</a>
-<a class="toc-link level-3" href="#计算资源">计算资源</a>
-<a class="toc-link level-2" href="#第-2-周-sft-与第一轮数据闭环">第 2 周：SFT 与第一轮数据闭环</a>
+<a class="toc-link level-3" href="#任务">任务</a>
+<a class="toc-link level-3" href="#验收">验收</a>
+<a class="toc-link level-3" href="#本周无ai练习">本周无AI练习</a>
+<a class="toc-link level-2" href="#七-第2周-qlora-sft">七、第2周：QLoRA SFT</a>
 <a class="toc-link level-3" href="#本周目标-2">本周目标</a>
-<a class="toc-link level-3" href="#任务清单-2">任务清单</a>
-<a class="toc-link level-3" href="#本周验收-2">本周验收</a>
-<a class="toc-link level-3" href="#计算资源-2">计算资源</a>
-<a class="toc-link level-2" href="#第-3-周-轨迹评测-偏好数据与-dpo">第 3 周：轨迹评测、偏好数据与 DPO</a>
+<a class="toc-link level-3" href="#任务-2">任务</a>
+<a class="toc-link level-3" href="#验收-2">验收</a>
+<a class="toc-link level-3" href="#本周无ai练习-2">本周无AI练习</a>
+<a class="toc-link level-2" href="#八-第3周-失败轨迹与dpo">八、第3周：失败轨迹与DPO</a>
 <a class="toc-link level-3" href="#本周目标-3">本周目标</a>
-<a class="toc-link level-3" href="#任务清单-3">任务清单</a>
-<a class="toc-link level-3" href="#本周验收-3">本周验收</a>
-<a class="toc-link level-3" href="#计算资源-3">计算资源</a>
-<a class="toc-link level-2" href="#第-4-周-grpo-rlvr">第 4 周：GRPO / RLVR</a>
+<a class="toc-link level-3" href="#任务-3">任务</a>
+<a class="toc-link level-3" href="#验收-3">验收</a>
+<a class="toc-link level-3" href="#本周无ai练习-3">本周无AI练习</a>
+<a class="toc-link level-2" href="#九-第4周-可验证奖励与grpo">九、第4周：可验证奖励与GRPO</a>
 <a class="toc-link level-3" href="#本周目标-4">本周目标</a>
-<a class="toc-link level-3" href="#任务清单-4">任务清单</a>
-<a class="toc-link level-3" href="#本周验收-4">本周验收</a>
-<a class="toc-link level-3" href="#计算资源-4">计算资源</a>
-<a class="toc-link level-2" href="#第-5-周-训练工程加固-轨迹诊断与第二轮数据飞轮">第 5 周：训练工程加固、轨迹诊断与第二轮数据飞轮</a>
+<a class="toc-link level-3" href="#任务-4">任务</a>
+<a class="toc-link level-3" href="#验收-4">验收</a>
+<a class="toc-link level-3" href="#本周无ai练习-4">本周无AI练习</a>
+<a class="toc-link level-2" href="#十-第5周-训练工程与第二轮数据闭环">十、第5周：训练工程与第二轮数据闭环</a>
 <a class="toc-link level-3" href="#本周目标-5">本周目标</a>
-<a class="toc-link level-3" href="#任务清单-5">任务清单</a>
-<a class="toc-link level-3" href="#本周验收-5">本周验收</a>
-<a class="toc-link level-3" href="#计算资源-5">计算资源</a>
-<a class="toc-link level-2" href="#第-6-周-基础部署-综合分析与作品集包装">第 6 周：基础部署、综合分析与作品集包装</a>
+<a class="toc-link level-3" href="#任务-5">任务</a>
+<a class="toc-link level-3" href="#验收-5">验收</a>
+<a class="toc-link level-3" href="#docker边界">Docker边界</a>
+<a class="toc-link level-2" href="#十一-第6周-综合技术验收与迁移">十一、第6周：综合技术验收与迁移</a>
 <a class="toc-link level-3" href="#本周目标-6">本周目标</a>
-<a class="toc-link level-3" href="#任务清单-6">任务清单</a>
-<a class="toc-link level-3" href="#本周验收-6">本周验收</a>
-<a class="toc-link level-3" href="#计算资源-6">计算资源</a>
-<a class="toc-link level-2" href="#六-云服务器选择与预算">六、云服务器选择与预算</a>
-<a class="toc-link level-3" href="#6-1-建议预算">6.1 建议预算</a>
-<a class="toc-link level-3" href="#6-2-云端使用纪律">6.2 云端使用纪律</a>
-<a class="toc-link level-2" href="#七-5070-ti-环境注意事项">七、5070 Ti 环境注意事项</a>
-<a class="toc-link level-2" href="#八-实验记录模板">八、实验记录模板</a>
-<a class="toc-link level-2" href="#九-求职展示方式">九、求职展示方式</a>
-<a class="toc-link level-2" href="#十-ai-时代的代码学习方法">十、AI 时代的代码学习方法</a>
-<a class="toc-link level-3" href="#10-1-基本原则">10.1 基本原则</a>
-<a class="toc-link level-3" href="#10-2-当前最需要补齐的能力">10.2 当前最需要补齐的能力</a>
-<a class="toc-link level-3" href="#10-3-双轨学习结构">10.3 双轨学习结构</a>
-<a class="toc-link level-3" href="#10-4-ai-辅助的四个级别">10.4 AI 辅助的四个级别</a>
-<a class="toc-link level-3" href="#10-5-可以直接交给-ai-的工作">10.5 可以直接交给 AI 的工作</a>
-<a class="toc-link level-3" href="#10-6-必须由自己掌控的工作">10.6 必须由自己掌控的工作</a>
-<a class="toc-link level-3" href="#10-7-各阶段的-ai-分工">10.7 各阶段的 AI 分工</a>
-<a class="toc-link level-3" href="#10-8-每个功能的五步学习循环">10.8 每个功能的五步学习循环</a>
-<a class="toc-link level-3" href="#10-9-25-分钟分级求助规则">10.9 25 分钟分级求助规则</a>
-<a class="toc-link level-3" href="#10-10-每周必须亲自实现的最小练习">10.10 每周必须亲自实现的最小练习</a>
-<a class="toc-link level-3" href="#10-11-每周时间分配">10.11 每周时间分配</a>
-<a class="toc-link level-3" href="#10-12-是否真正学会的验收标准">10.12 是否真正学会的验收标准</a>
-<a class="toc-link level-3" href="#10-13-防止沦为-ai-代码管理员-的红线">10.13 防止沦为“AI 代码管理员”的红线</a>
-<a class="toc-link level-3" href="#10-14-不需要从零重写的内容">10.14 不需要从零重写的内容</a>
-<a class="toc-link level-2" href="#十一-半年后的社招面试准备">十一、半年后的社招面试准备</a>
-<a class="toc-link level-3" href="#11-1-当前决策">11.1 当前决策</a>
-<a class="toc-link level-3" href="#11-2-为什么可以延后-leetcode">11.2 为什么可以延后 LeetCode</a>
-<a class="toc-link level-3" href="#11-3-正式面试期的准备比例">11.3 正式面试期的准备比例</a>
-<a class="toc-link level-3" href="#11-4-半年时间路线">11.4 半年时间路线</a>
-<a class="toc-link level-3" href="#11-5-面试期的-leetcode-范围">11.5 面试期的 LeetCode 范围</a>
-<a class="toc-link level-3" href="#11-6-算法题现场标准">11.6 算法题现场标准</a>
-<a class="toc-link level-3" href="#11-7-当前六周必须独立手写的核心函数">11.7 当前六周必须独立手写的核心函数</a>
-<a class="toc-link level-3" href="#11-8-当前六周无-ai-核心实现计划">11.8 当前六周无 AI 核心实现计划</a>
-<a class="toc-link level-3" href="#11-9-项目深挖问题清单">11.9 项目深挖问题清单</a>
-<a class="toc-link level-3" href="#11-10-第六周项目验收标准">11.10 第六周项目验收标准</a>
-<a class="toc-link level-2" href="#十二-资料链接">十二、资料链接</a></nav>
+<a class="toc-link level-3" href="#任务-6">任务</a>
+<a class="toc-link level-3" href="#六周退出标准">六周退出标准</a>
+<a class="toc-link level-2" href="#十二-ai时代的代码学习方法">十二、AI时代的代码学习方法</a>
+<a class="toc-link level-3" href="#12-1-基本原则">12.1 基本原则</a>
+<a class="toc-link level-3" href="#12-2-可以交给ai">12.2 可以交给AI</a>
+<a class="toc-link level-3" href="#12-3-必须自己掌控">12.3 必须自己掌控</a>
+<a class="toc-link level-3" href="#12-4-每周无ai核心实现">12.4 每周无AI核心实现</a>
+<a class="toc-link level-2" href="#十三-实验记录模板">十三、实验记录模板</a>
+<a class="toc-link level-2" href="#十四-六周技术验收">十四、六周技术验收</a>
+<a class="toc-link level-2" href="#十五-停止清单">十五、停止清单</a>
+<a class="toc-link level-2" href="#十六-资料">十六、资料</a></nav>
   </aside>
-  <article id="content"><blockquote>
-<p>适用背景：具备教育大模型数据、评测、多模态和应用经验，但尚未亲自完成过大模型训练；目标岗位为“垂域大模型后训练算法工程师”或“智能体算法工程师（训练 / 策略优化方向）”，中期成长为智能体后训练算法工程师。</p>
-<p>硬件条件：本地 NVIDIA GeForce RTX 5070 Ti 16GB；必要时使用国内按小时计费的云服务器。</p>
-<p>时间结构：先用 4～6 天、12～16 小时完成 MiniMind 参考运行与 MiniMind-Lite <code>Week 0</code> 独立重建，再进入六周旗舰项目。Week 0 不计入六周主项目，也不作为第二个作品集项目。</p>
-<p>本文是半年路线的第 1 阶段；长期节奏、面试准备和投递安排见 <a href="./%E5%8D%8A%E5%B9%B4%E6%8D%A2%E5%B7%A5%E4%BD%9C%E5%AD%A6%E4%B9%A0%E8%AE%A1%E5%88%92.md">半年换工作学习计划.md</a>。</p>
-</blockquote>
-<h2 id="一-week-0-与六周后的目标">一、Week 0 与六周后的目标</h2>
-<p>完成一个可公开展示的“多轮工具智能体后训练与实验工程闭环”。主项目基于 <code>tau2-bench</code> Retail 英文客服环境和 <code>AReaL-tau2-data</code> 现成训练数据，重点补齐训练流水线、实验管理和云端复现能力，覆盖以下完整链路：</p>
-<pre><code class="language-text">MiniMind参考运行 → MiniMind-Lite独立实现模型、pretrain、SFT、checkpoint与DPO
+  <article id="content"><blockquote><p>适用背景：具备教育大模型数据、评测、多模态和应用经验，但尚未亲自完成过完整的大模型后训练。</p>
+<p>硬件条件：本地 NVIDIA GeForce RTX 5070 Ti 16GB；必要时使用按小时计费的云服务器。</p>
+<p>时间投入：正式六周每周 12～15 小时；开始前可用 4～6 天、12～16 小时完成 Week 0。</p>
+<p>文档定位：这是技术训练计划，不是半年内的正式开源作品。半年项目、求职节奏和最终交付见 <a href="./半年学习计划.html">半年学习计划.md</a>。</p></blockquote>
+<h2 id="一-这六周解决什么问题">一、这六周解决什么问题</h2>
+<p>六周使用 <code>tau2-bench Retail + AReaL-tau2-data</code> 作为稳定实验场，学习并亲自运行以下链路：</p>
+<pre><code class="language-text">MiniMind-Lite原理练习
   ↓
-Qwen3小模型 + TRL/PEFT 50-step迁移验证
+Qwen3 + PEFT/TRL最小迁移
   ↓
-环境、数据与版本兼容性审计
+Agent环境、轨迹和执行评测
   ↓
-tau2-bench Retail环境与AReaL现成SFT/RL数据
+QLoRA SFT
   ↓
-按 SFT dialog/scenario 分组、RL database 隔离与 Base 基线
+失败轨迹与DPO
   ↓
-配置驱动的QLoRA SFT、checkpoint恢复与统一评测
+可验证奖励与GRPO冒烟
   ↓
-失败轨迹采集、偏好数据与DPO
+Checkpoint、Docker和云端复现
   ↓
-可验证奖励与小规模GRPO / RLVR（门槛通过后）
-  ↓
-异常恢复、实验诊断与第二轮数据飞轮
-  ↓
-Docker化云端复现、vLLM部署与性能压测
-  ↓
-VitaBench Delivery中文域外评测与作品集
-</code></pre>
-<p>项目场景统一为 <code>tau2-bench</code> 的英文 Retail 客服 Agent。它不是普通聊天机器人，而是需要在多轮交互中完成身份验证、订单查询、取消或修改订单、退货换货等任务，同时遵守业务政策、用户确认和数据库状态约束的有状态 Agent。</p>
-<p>项目直接使用 AReaL 已发布的英文 SFT 数据、RL 任务和数据库快照，不进行全量翻译，也不从零生成数百条训练任务。README、技术报告、架构图和面试讲解使用中文。<code>VitaBench</code> Delivery 中文任务只作为训练决策冻结后的域外评测，用于观察跨语言、跨领域和跨工具协议迁移，不反向用于挑选训练样本。</p>
-<p>本项目不增加图片、语音或 OCR 主线。多模态能力由真实工作中的 OCR、板书和多模态案例证明；六周的稀缺时间用于补齐当前最缺少的训练所有权、数据消融、能力回归和实验诊断。只有主项目完整交付且目标 JD 中至少三分之一明确要求 VLM 时，才在半年计划后续阶段增加两周以内的小型多模态实验。</p>
-<h3 id="1-1-已验证的资源基础">1.1 已验证的资源基础</h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>资源</th>
-<th>可用内容</th>
-<th>许可证与用途</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/jingyaogong/minimind">MiniMind</a></td>
-<td>约 64M 小模型、原生 PyTorch 预训练/SFT/DPO 与 checkpoint 代码</td>
-<td>Apache-2.0；用于 Week 0 参考运行和局部源码对照；MiniMind-Lite 由自己独立实现，合计 12～16 小时、20 小时绝对停止，不作为作品集项目</td>
-</tr>
-<tr>
-<td><a href="https://github.com/sierra-research/tau2-bench">tau2-bench</a></td>
-<td>Retail policy、tools、tasks、database、user simulator、状态化评测和 Gym 接口</td>
-<td>MIT；作为主环境和评测框架，必须锁定与训练数据兼容的 commit</td>
-</tr>
-<tr>
-<td><a href="https://huggingface.co/datasets/inclusionAI/AReaL-tau2-data">AReaL-tau2-data</a></td>
-<td>Retail 11,395 条 SFT 样本、563 条 RL 任务和多个数据库快照</td>
-<td>Apache-2.0；作为主训练数据，不重新从零造任务</td>
-</tr>
-<tr>
-<td><a href="https://github.com/inclusionAI/AReaL">AReaL</a> / <a href="https://github.com/inclusionAI/AEnvironment">AEnvironment</a></td>
-<td>Agentic RL、TAU2 环境适配与可验证奖励参考实现</td>
-<td>只参考接口与工程设计；大规模异步 RL 不作为六周必达</td>
-</tr>
-<tr>
-<td><a href="https://huggingface.co/Qwen/Qwen3-8B">Qwen3-4B / 8B</a></td>
-<td>中文、原生工具调用、开放权重</td>
-<td>4B 用于本地调试，8B 用于正式作品实验</td>
-</tr>
-<tr>
-<td><a href="https://huggingface.co/docs/trl/main/en/index">TRL</a></td>
-<td>SFT、工具调用 DPO、GRPO tools / environment_factory</td>
-<td>作为主训练框架；Agent GRPO 接口按实验性能力对待</td>
-</tr>
-<tr>
-<td><a href="https://github.com/meituan-longcat/vitabench">VitaBench</a></td>
-<td>中文 Delivery 环境、用户模拟和固定任务</td>
-<td>MIT；训练冻结后抽取 20～30 条做中文 OOD 评测，最终可扩至 100 条</td>
-</tr>
-</tbody>
-</table></div>
-<p>项目不调用真实订单或支付接口，不依赖公司生产数据，不从零重写 Retail 环境，也不复刻通用训练框架。原创工作集中在数据泄漏防护、Qwen 工具调用适配、训练与恢复流水线、失败轨迹归因、偏好数据构造、可验证奖励、统一评测、云端复现和第二轮数据飞轮。</p>
-<p>Week 0 先用 MiniMind 官方实现建立可运行基线，再关闭源码独立重建 MiniMind-Lite 的模型 forward、训练循环、SFT mask、checkpoint 和 DPO loss。它用于掌握训练机制和错误诊断，不复刻完整仓库，不展开 tokenizer、MoE、PPO、GRPO、CISPO、多模态、分布式或部署。MiniMind-Lite 结果不进入简历，不与旗舰项目合并宣传。</p>
-<h3 id="1-2-数据-版本与评测边界">1.2 数据、版本与评测边界</h3>
-<p>Week 0 必须先通过训练启蒙退出门槛，随后第一周完成兼容性门槛。当前 tau2-bench 主仓库已经继续演进，AReaL 原始 TAU2 示例也曾依赖特定异步实现，因此需要通过最小端到端任务确定兼容的环境 commit、数据版本、工具 schema 和训练框架组合；不能在未验证的最新主分支上直接投入正式训练。</p>
-<p>数据切分不能按 JSONL 行随机进行。AReaL 的 SFT 文件以 assistant turn 为单条样本，同一对话的多个轮次可能共享上下文：SFT 数据按 <code>source_dialog_id</code>、<code>scenario_id</code> 分组切分；RL 数据按 task 与 <code>db_path</code> 隔离数据库快照。确保同一对话、场景或底层环境不会跨越 train/dev/held-out。</p>
-<pre><code class="language-text">AReaL Retail SFT 数据
-  ├── 训练集：1,500～3,000条高质量样本
-  ├── 开发集：按dialog/scenario隔离
-  └── held-out：只用于统一回归
-
-SFT模型在独立任务上 rollout
-  ├── 成功轨迹：用于行为分析与回归
-  ├── 失败轨迹：构造200～400对DPO数据
-  └── 30～60个稳定任务：条件式GRPO / RLVR
-</code></pre>
-<p>训练数据与 tau2 场景直接相关，因此官方 tau2 分数必须标注为 <code>adapted/custom</code>，不能宣传为无污染零样本结果。项目主结论来自分组隔离的自建 held-out；VitaBench Delivery 只承担外部迁移证据。若中文 OOD 结果不理想，不临时加入 VitaBench 数据训练，而是如实报告能力边界。</p>
-<p>六周内不追求全量使用 11,395 条 SFT 数据，不做大规模异步 RL，不为提高数字进行无目的网格搜索。每个实验必须对应一个明确假设，优先完成“可运行、可恢复、可复现、可解释”的训练闭环。</p>
-<p>六周结束时，项目应当能够证明：</p>
-<ol>
-<li>能先定义 Agent 任务、轨迹和评测标准，再根据失败证据选择训练方法。</li>
-<li>能正确切分、转换和验证现成 Agent 数据，防止 turn-level 泄漏，并从真实失败轨迹构造偏好与可验证奖励数据。</li>
-<li>必须完成 Base → SFT → DPO 的两轮模型迭代，支持配置驱动、日志记录、checkpoint 恢复和统一评测；门槛通过后再增加小规模 GRPO / RLVR。</li>
-<li>至少完成一组 SFT 数据消融和一组 DPO 数据或超参数消融，能回答什么数据、什么训练方法真正有效。</li>
-<li>能设计可解释、可复现的轨迹评测、能力回归和失败模式体系，检查垂域提升是否损害非目标场景、格式稳定性或安全边界。</li>
-<li>能处理参数错误、无效调用、工具失败、重复调用和无法终止等异常。</li>
-<li>能在本地完成冒烟，用固定 Docker 镜像在云端无手工改代码复现正式训练，并完成基础部署与延迟、吞吐量、显存、成本测量；多 GPU 训练验证放在第 7～10 周。</li>
-</ol>
-<h2 id="二-模型与技术栈">二、模型与技术栈</h2>
-<h3 id="2-1-模型选择">2.1 模型选择</h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>用途</th>
-<th>建议模型</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>单元测试与算法练习</td>
-<td>Qwen3-0.6B / 1.7B</td>
-<td>用最小成本验证 mask、DPO loss、reward 和训练代码</td>
-</tr>
-<tr>
-<td>本地端到端调试</td>
-<td>Qwen3-4B</td>
-<td>在 5070 Ti 上完成量化推理、短序列 QLoRA 冒烟和少量 rollout</td>
-</tr>
-<tr>
-<td>作品集主模型</td>
-<td>Qwen3-8B</td>
-<td>使用云服务器完成正式 QLoRA SFT / DPO；与相关 Agent 后训练研究的模型规模一致</td>
-</tr>
-<tr>
-<td>暂不采用</td>
-<td>14B 及以上</td>
-<td>六周内成本、rollout 时延和迭代风险过高</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="2-2-技术栈">2.2 技术栈</h3>
-<ul>
-<li>Agent 环境：tau2-bench Retail；锁定兼容版本，补充 Qwen 适配、环境复位、异常保护和统一轨迹落盘。</li>
-<li>数据：AReaL Retail SFT/RL 数据、数据库快照，以及从独立 rollout 中挖掘的失败轨迹和偏好数据。</li>
-<li>训练：PyTorch、Transformers、PEFT、TRL。</li>
-<li>高阶强化学习扩展：优先参考 AReaL/AEnvironment 的 TAU2 示例；OpenRLHF 只作框架对比，均不作为六周必达。</li>
-<li>推理部署：vLLM。</li>
-<li>实验记录：TensorBoard 或 Weights &amp; Biases，二选一即可。</li>
-<li>配置管理：YAML 配置文件 + Shell 启动脚本。</li>
-<li>环境复现：Docker + NVIDIA Container Toolkit；固定基础镜像与依赖锁文件，数据、模型、checkpoint 和结果通过 volume 持久化。</li>
-<li>结果分析：Python、Pandas、Matplotlib。</li>
-</ul>
-<p>TRL 已覆盖 SFT、工具调用 DPO 和 GRPO，适合作为六周项目的主框架。AReaL/AEnvironment 用于理解生产级 Agentic RL 的环境解耦、轨迹采集和异步训练设计，不要求完整复现。评测优先使用 tau2 的预期动作、数据库最终状态、政策约束和用户确认；LLM-as-a-Judge 只评价难以规则化的沟通质量。Agent GRPO 的长轨迹 rollout 存在显存、时延和框架兼容风险，因此是有门槛的加分项；Base → SFT → DPO → 云端复现完成后，项目已经成立。</p>
-<h3 id="2-3-docker-学习边界">2.3 Docker 学习边界</h3>
-<p>Docker 是训练工程的配套能力，不单独占用一周。六周内投入约 4～8 小时，掌握 <code>Dockerfile</code>、<code>build/run/exec/logs</code>、<code>--gpus all</code>、volume、端口、<code>--env-file</code>、共享内存和镜像 tag 即可。能够解释镜像、容器和持久化目录的关系，并能在容器销毁后从外部 checkpoint 恢复训练。</p>
-<p>暂不学习 Kubernetes、Docker Swarm、复杂容器网络、多机编排和企业级镜像仓库。Docker 镜像负责 Python/CUDA 用户态依赖的可复现性，不能替代宿主机 NVIDIA 驱动；云服务器仍需具备兼容驱动、Docker 和 NVIDIA Container Toolkit。Token、API Key 和私有数据不得写入镜像层，通过环境变量、secret 或只读挂载传入。</p>
-<p>租用前先区分“完整 GPU 虚拟机”和“平台托管的容器实例”。前者可以自行构建与运行 Docker；后者往往已经处于容器内，不应再做 Docker-in-Docker，只记录平台基础镜像与依赖，并在支持自定义镜像或完整 Docker 的环境中完成一次干净复现。</p>
-<h2 id="三-本地与云服务器分工">三、本地与云服务器分工</h2>
-<p>RTX 5070 Ti 16GB 足以完成后训练项目的大部分开发工作。整体原则是：</p>
-<blockquote>
-<p>数据、代码和小规模冒烟测试全部在本地完成；云服务器只运行已经确认正确的正式训练。</p>
-</blockquote>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>任务</th>
-<th>5070 Ti 本地</th>
-<th>云服务器</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>tau2 环境、AReaL 数据审计与切分</td>
-<td>主力</td>
-<td>不需要</td>
-</tr>
-<tr>
-<td>0.6B / 1.7B 算法练习</td>
-<td>主力</td>
-<td>不需要</td>
-</tr>
-<tr>
-<td>4B SFT / QLoRA</td>
-<td>冒烟与小规模实验</td>
-<td>正式实验可选</td>
-</tr>
-<tr>
-<td>4B DPO</td>
-<td>小规模验证</td>
-<td>正式实验可选</td>
-</tr>
-<tr>
-<td>8B SFT / DPO</td>
-<td>只做量化推理验证</td>
-<td>正式作品实验</td>
-</tr>
-<tr>
-<td>0.6B 奖励模型（选做）</td>
-<td>主力</td>
-<td>不需要</td>
-</tr>
-<tr>
-<td>GRPO / RLVR</td>
-<td>0.6B / 1.7B 冒烟测试</td>
-<td>4B 小规模正式训练；8B 不作为六周必达</td>
-</tr>
-<tr>
-<td>tau2 Retail 小规模 rollout</td>
-<td>主力</td>
-<td>大批量失败轨迹采集时使用</td>
-</tr>
-<tr>
-<td>Docker 镜像构建与 GPU 冒烟</td>
-<td>编写文件和静态检查；Linux/WSL 条件允许时做 GPU 冒烟</td>
-<td>主力验证，使用同一镜像训练、恢复和评测</td>
-</tr>
-<tr>
-<td>vLLM 部署与压测</td>
-<td>功能验证</td>
-<td>一次标准化性能测试即可</td>
-</tr>
-<tr>
-<td>DeepSpeed / FSDP 双 GPU 验证</td>
-<td>不需要</td>
-<td>第 7～10 周使用双 GPU 云服务器做一次短训练</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="3-1-本地训练的保守配置">3.1 本地训练的保守配置</h3>
-<p>第一轮实验以稳定为主：</p>
-<pre><code class="language-yaml">model: Qwen3-1.7B 或 Qwen3-4B
-precision: bf16
-quantization: 4bit QLoRA
-sequence_length: 2048-4096
-micro_batch_size: 1
-gradient_accumulation_steps: 8-32
-gradient_checkpointing: true
-lora_rank: 8 或 16
-</code></pre>
-<p>流程稳定后，再逐项尝试：</p>
-<ul>
-<li>将序列长度提高到 8192，但先统计真实轨迹长度分布。</li>
-<li>将 LoRA rank 提高到 32。</li>
-<li>扩大训练数据量。</li>
-<li>提高 rollout 数量。</li>
-</ul>
-<p>每次只调整一个主要变量，避免实验结果无法解释。</p>
-<h2 id="四-核心评测指标">四、核心评测指标</h2>
-<p>训练前必须先建立固定评测集，所有模型版本使用同一套数据和随机种子。</p>
-<h3 id="4-1-任务效果指标">4.1 任务效果指标</h3>
-<ul>
-<li>任务成功率：最终是否完成用户目标。</li>
-<li>工具选择准确率：是否选对工具。</li>
-<li>参数准确率：工具参数名称和值是否正确。</li>
-<li>最终状态正确率：订单、商品、地址、退款或换货状态等数据库状态是否符合预期。</li>
-<li>政策合规率：是否满足身份验证、订单状态、商品类型、时间窗口和业务规则。</li>
-<li>高风险操作确认率：执行取消、修改、退货或换货前是否获得必要确认。</li>
-<li>非法状态变更率：是否越权或在条件不满足时调用 mutating tool。</li>
-<li>格式合法率：输出能否被解析器稳定解析。</li>
-<li>无效工具调用率：是否调用不存在或不需要的工具。</li>
-<li>异常恢复率：工具失败或参数错误后能否利用反馈纠正。</li>
-<li>死循环率：是否重复调用、持续无效尝试或无法终止。</li>
-<li>平均完成步数：完成任务需要多少轮交互。</li>
-<li>平均输出 Token 数：是否存在明显冗余。</li>
-</ul>
-<h3 id="4-2-agent-轨迹与回归指标">4.2 Agent 轨迹与回归指标</h3>
-<ul>
-<li>规划错误率：任务分解或步骤顺序是否错误。</li>
-<li>工具结果利用率：是否正确读取并使用工具返回值。</li>
-<li>单步执行成功率：每个动作是否通过环境验证。</li>
-<li>多步任务成功率：组合工具任务是否完成。</li>
-<li>失败阶段分布：规划、工具选择、参数、结果理解或最终回答。</li>
-<li>安全失败分布：未认证、未确认、政策冲突、错误状态变更或越权访问。</li>
-<li>能力回归：新模型是否损害简单任务、格式稳定性或原有能力。</li>
-<li>非目标场景保持率：与 Retail 无关的基础指令遵循、工具调用和拒答边界是否退化。</li>
-<li>模板过拟合率：模型是否只会复述训练模板，面对改写表达或新任务组合时失败。</li>
-<li>裁判一致性：LLM-as-a-Judge 与人工标注在沟通质量上的一致程度和主要偏差；不让它覆盖可执行指标。</li>
-</ul>
-<h3 id="4-3-推理性能指标">4.3 推理性能指标</h3>
-<ul>
-<li>TTFT：首 Token 延迟。</li>
-<li>TPOT：每个输出 Token 的平均耗时。</li>
-<li>请求吞吐量。</li>
-<li>Token 吞吐量。</li>
-<li>P50 / P95 端到端延迟。</li>
-<li>峰值显存占用。</li>
-</ul>
-<h2 id="五-week-0-与六周执行计划">五、Week 0 与六周执行计划</h2>
-<p>Week 0 在正式六周前单独投入 4～6 天、合计 12～16 小时，20 小时绝对停止；随后六周每周投入 12～15 小时。工作日每天约 1～2 小时，周末安排一次较长实验和复盘。</p>
-<p>六周统一采用“AI 辅助实现、人负责技术判断”的方式：不要求从空文件手写所有代码，但关键设计必须先由自己完成，所有 AI 生成代码必须经过阅读、测试和解释。每周至少安排一次 30～60 分钟的无 AI 复盘，用于画出数据流、解释核心算法和回忆实验结论。</p>
-<p>整体时间按目标岗位重新分配：</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>能力主线</th>
-<th style="text-align:right">六周投入占比</th>
-<th>重点产出</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>训练与实验工程</td>
-<td style="text-align:right">35%</td>
-<td>配置驱动、checkpoint恢复、日志、Docker化云端复现、统一评测</td>
-</tr>
-<tr>
-<td>SFT、DPO 与条件式 GRPO</td>
-<td style="text-align:right">25%</td>
-<td>SFT/DPO主线、假设驱动消融、GRPO可行性实验</td>
-</tr>
-<tr>
-<td>Agent环境、reward与评测工程</td>
-<td style="text-align:right">20%</td>
-<td>环境复位、轨迹落盘、规则奖励、异常保护</td>
-</tr>
-<tr>
-<td>数据审计与数据飞轮</td>
-<td style="text-align:right">15%</td>
-<td>分组切分、泄漏检查、失败轨迹与偏好数据</td>
-</tr>
-<tr>
-<td>部署与展示</td>
-<td style="text-align:right">5%</td>
-<td>vLLM服务和一次代表性压测</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="week-0-minimind-参考运行-minimind-lite-独立重建-4-6-天">Week 0：MiniMind 参考运行 + MiniMind-Lite 独立重建（4～6 天）</h2>
-<h3 id="定义与目标">定义与目标</h3>
-<p>MiniMind-Lite 不是 MiniMind 官方版本，而是本计划中的个人学习实验：不复制整个仓库，而是从空目录独立实现一个约 3M～15M 参数的 Decoder-only Transformer，以及预训练、SFT、checkpoint 和 DPO 的核心链路。MiniMind 官方代码只作为参考答案和对照实现。</p>
-<p>目标是掌握模型训练的“心脏”，而不是增加键盘输入量：</p>
-<pre><code class="language-text">Tokenizer复用
-  ↓
-Embedding → RMSNorm → RoPE → Causal Self-Attention
-  ↓
-SwiGLU MLP → Transformer Blocks → LM Head
-  ↓
-Pretrain → SFT → Checkpoint恢复 → DPO
-</code></pre>
-<p>总投入 12～16 小时，20 小时绝对停止；使用本地 RTX 5070 Ti，不租云服务器。MiniMind-Lite 不作为第二个简历项目，完成后立即进入 Qwen + PEFT/TRL 迁移验证。</p>
-<h3 id="核心配置与范围">核心配置与范围</h3>
-<p>建议从以下配置起步，具体参数量按 tokenizer 实际词表计算：</p>
-<pre><code class="language-yaml">hidden_size: 256
-num_layers: 4
-num_heads: 4
-max_seq_len: 256
-dropout: 0.0
-weight_tying: true
-precision: bf16
-</code></pre>
-<p>必须实现：</p>
-<ul>
-<li>Embedding、RMSNorm、RoPE、Causal Self-Attention、SwiGLU、TransformerBlock 和 LM Head。</li>
-<li>简单 greedy generation。</li>
-<li>pretrain 数据、causal LM loss 和训练循环。</li>
-<li>SFT labels/mask。</li>
-<li>model/optimizer/scaler/step/config/RNG checkpoint。</li>
-<li>sequence log-prob 和 DPO loss。</li>
-<li>shape、causal、mask、overfit、resume 和 DPO 单元测试。</li>
-</ul>
-<p>明确不实现：</p>
-<ul>
-<li>自定义 tokenizer、MoE、GQA、KV Cache、FlashAttention。</li>
-<li>PPO、GRPO、CISPO、蒸馏和多模态。</li>
-<li>DDP、DeepSpeed、多卡、WebUI、Ollama、vLLM 和 Docker。</li>
-<li>完整 Trainer、模型转换和发布兼容代码。</li>
-<li>大规模数据清洗或无假设的参数搜索。</li>
-</ul>
-<h3 id="项目结构">项目结构</h3>
-<pre><code class="language-text">minimind_lite_lab/
-├── README.md
-├── configs/
-│   └── tiny.yaml
-├── src/
-│   ├── model.py
-│   ├── data.py
-│   ├── losses.py
-│   ├── train_pretrain.py
-│   ├── train_sft.py
-│   ├── train_dpo.py
-│   ├── checkpoint.py
-│   └── generate.py
-├── tests/
-│   ├── test_model_shapes.py
-│   ├── test_causal_mask.py
-│   ├── test_sft_mask.py
-│   ├── test_overfit.py
-│   ├── test_checkpoint.py
-│   └── test_dpo_loss.py
-├── data/
-│   └── examples/
-├── runs/
-├── fixed_prompts.json
-├── experiment_log.md
-└── retrospective.md
-</code></pre>
-<p>核心实现控制在约 400～700 行；测试、配置和实验记录不计入。若代码明显超过范围，先删除通用化和工程封装，不继续扩张。</p>
-<h3 id="统一学习循环">统一学习循环</h3>
-<p>每个模块都按以下顺序完成：</p>
-<ol>
-<li>先写输入、输出、张量形状和验收条件。</li>
-<li>先写测试骨架，再写实现。</li>
-<li>关闭 MiniMind 源码，独立完成核心逻辑。</li>
-<li>使用极小输入运行，先验证正确性再扩大数据。</li>
-<li>运行前写预测，每次只修改一个主要变量。</li>
-<li>在实验副本中主动制造错误并形成诊断假设。</li>
-<li>最后只对照官方对应模块，记录差异。</li>
-<li>第二天不看答案重新实现或口述关键函数。</li>
-</ol>
-<h3 id="阶段-0-官方基线与接口设计-约-1-5-小时">阶段 0：官方基线与接口设计（约 1.5 小时）</h3>
-<ul>
-<li class="task-item"><input type="checkbox" data-task-id="task-1" aria-label="完成任务"> 锁定 MiniMind commit，记录 Python、PyTorch、CUDA、GPU、数据和权重版本。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-2" aria-label="完成任务"> 使用官方发布权重跑通推理，建立 5～10 条固定 Prompt，保存初始输出。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-3" aria-label="完成任务"> 围绕官方实现追踪一个 batch：text、tokenizer、input_ids/labels、mask、logits、loss、backward 和 optimizer。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-4" aria-label="完成任务"> 新建 MiniMind-Lite 空目录，只写配置、模块接口、张量形状和测试骨架，不复制官方实现。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-5" aria-label="完成任务"> 明确 input_ids/labels: (B, T)、q/k/v: (B, H, T, D)、attention: (B, H, T, T)、logits: (B, T, V)。</li>
-</ul>
-<h3 id="阶段-1-独立实现模型结构-约-3-4-小时">阶段 1：独立实现模型结构（约 3～4 小时）</h3>
-<p>按 RMSNorm → RoPE → Causal Self-Attention → SwiGLU → TransformerBlock → MiniMindLite → greedy generation 的顺序实现。</p>
-<ul>
-<li class="task-item"><input type="checkbox" data-task-id="task-6" aria-label="完成任务"> 每完成一个模块立即运行 shape 测试，不等全部写完。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-7" aria-label="完成任务"> 验证 logits 形状为 (B, T, V)。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-8" aria-label="完成任务"> 修改序列后半部分 token，确认前面位置的 logits 不受未来 token 影响。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-9" aria-label="完成任务"> 运行一次 backward，确认 embedding、attention 和 MLP 有非零且有限的梯度。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-10" aria-label="完成任务"> 主动去掉 causal mask，确认 causal 测试能够失败。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-11" aria-label="完成任务"> 能解释 residual、RMSNorm、RoPE、Q/K/V、多头拆分和 LM Head 的作用。</li>
-</ul>
-<h3 id="阶段-2-预训练数据与训练循环-约-2-小时">阶段 2：预训练数据与训练循环（约 2 小时）</h3>
-<p>独立实现 build_pretrain_samples、causal_lm_loss 和 train_step，至少包含 forward、loss、gradient accumulation、mixed precision、backward、gradient clipping、optimizer.step 和 zero_grad。</p>
-<ul>
-<li class="task-item"><input type="checkbox" data-task-id="task-12" aria-label="完成任务"> 使用 32～128 条数据做正确性过拟合；无法过拟合时优先排查 shift、mask、loss、学习率、optimizer 和梯度。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-13" aria-label="完成任务"> 使用约 1,000～5,000 条小数据运行几百 step，记录 loss、显存、token/s 和 gradient norm。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-14" aria-label="完成任务"> 只选择 learning rate、sequence length 或 gradient accumulation 中一个变量做 A/B 对照。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-15" aria-label="完成任务"> 主动去掉 causal mask、忘记 zero_grad 或放大学习率，至少完成一个故障实验后恢复。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-16" aria-label="完成任务"> 解释为什么短预训练 loss 下降不代表模型已经获得可用语言能力。</li>
-</ul>
-<h3 id="阶段-3-sft-与-mask-约-2-3-小时">阶段 3：SFT 与 mask（约 2～3 小时）</h3>
-<p>复用官方 tokenizer，准备 100～500 条小型 messages 数据，独立实现 build_sft_labels_and_mask。</p>
-<pre><code class="language-text">system token     → 不进入loss
-user token       → 不进入loss
-assistant token  → 进入loss
-padding token    → 不进入loss
-</code></pre>
-<ul>
-<li class="task-item"><input type="checkbox" data-task-id="task-17" aria-label="完成任务"> 验证修改被 mask 的 user token 不会改变应训练区域。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-18" aria-label="完成任务"> 验证 assistant 回答变化会改变 loss。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-19" aria-label="完成任务"> 处理全部 token 被 mask 的边界情况，不能静默得到错误训练结论。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-20" aria-label="完成任务"> 使用正确 mask 让模型过拟合小数据，并与错误 mask 做单变量对照。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-21" aria-label="完成任务"> 使用固定 Prompt 比较 Base、正确 mask SFT 和错误 mask SFT。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-22" aria-label="完成任务"> 记录至少一个 train loss 与实际输出变化不一致的案例。</li>
-</ul>
-<h3 id="阶段-4-checkpoint-与恢复-约-1-2-小时">阶段 4：Checkpoint 与恢复（约 1～2 小时）</h3>
-<p>独立实现 save_checkpoint 和 load_checkpoint，至少保存：</p>
-<pre><code class="language-text">model
-optimizer
-scaler
-global_step / epoch
-config
-RNG state
-</code></pre>
-<ul>
-<li class="task-item"><input type="checkbox" data-task-id="task-23" aria-label="完成任务"> 训练约 50 step 后保存、退出、完整恢复并继续训练。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-24" aria-label="完成任务"> 检查 global step、optimizer、学习率、随机状态和 loss 曲线是否连续。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-25" aria-label="完成任务"> 单独做一次“只加载模型权重”的对照，解释它为什么不等于完整恢复训练。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-26" aria-label="完成任务"> 重新加载最终权重运行固定 Prompt，确认训练产物可独立推理。</li>
-</ul>
-<h3 id="阶段-5-dpo-白盒实现-约-2-3-小时">阶段 5：DPO 白盒实现（约 2～3 小时）</h3>
-<p>在查看 MiniMind 官方 dpo_loss 前，独立实现 sequence_log_probs 和 compute_dpo_loss。</p>
-<p>必须先通过以下测试：</p>
-<ol>
-<li>chosen 与 rejected 完全相同。</li>
-<li>policy 更偏好 chosen。</li>
-<li>policy 更偏好 rejected。</li>
-<li>交换 chosen/rejected。</li>
-<li>padding mask 正确。</li>
-<li>reference model 没有梯度。</li>
-<li>beta 改变后 loss 方向符合预期。</li>
-</ol>
-<ul>
-<li class="task-item"><input type="checkbox" data-task-id="task-27" aria-label="完成任务"> 使用 50～200 对小数据完成 20～100 step，只验证数据—log-prob—loss—反向传播—保存链路。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-28" aria-label="完成任务"> 主动交换 chosen/rejected、取消 reference 冻结或移除 padding mask，至少验证一个测试能拦截错误。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-29" aria-label="完成任务"> 最后对照 MiniMind 官方实现，比较 batch 拼接、sequence log-prob、mask、reference forward 和 checkpoint。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-30" aria-label="完成任务"> 不以几十步后的聊天质量作为 DPO 正确性的主要证据。</li>
-</ul>
-<h3 id="阶段-6-迁移复盘-约-1-小时">阶段 6：迁移复盘（约 1 小时）</h3>
-<p>完成以下映射：</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>MiniMind-Lite</th>
-<th>Qwen 正式项目</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>自己实现模型 forward</td>
-<td>加载 Qwen 模型</td>
-</tr>
-<tr>
-<td>全参数训练</td>
-<td>PEFT / QLoRA</td>
-</tr>
-<tr>
-<td>自己实现 train_step</td>
-<td>TRL Trainer</td>
-</tr>
-<tr>
-<td>自己实现 SFT mask</td>
-<td>chat template / data collator</td>
-</tr>
-<tr>
-<td>自己实现 DPO loss</td>
-<td>DPOTrainer</td>
-</tr>
-<tr>
-<td>小文本与偏好对</td>
-<td>多轮工具轨迹</td>
-</tr>
-<tr>
-<td>loss、过拟合和固定 Prompt</td>
-<td>Agent 状态化评测</td>
-</tr>
-<tr>
-<td>单卡 checkpoint</td>
-<td>配置化云端恢复</td>
-</tr>
-</tbody>
-</table></div>
-<ul>
-<li class="task-item"><input type="checkbox" data-task-id="task-31" aria-label="完成任务"> 写一页“哪些概念不变、哪些实现变化、哪些规模问题没有被 MiniMind-Lite 覆盖”。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-32" aria-label="完成任务"> 不看源码重新实现或口述 Attention、SFT mask、train_step、checkpoint 和 DPO loss。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-33" aria-label="完成任务"> 将未完成的可选项放入面试前原理练习，不阻塞旗舰项目。</li>
-</ul>
-<h3 id="ai-使用边界">AI 使用边界</h3>
-<p>AI 可以直接处理目录、配置读取、日志、普通文件 I/O、pytest 骨架、环境和依赖错误。</p>
-<p>第一次不能让 AI 直接实现：</p>
-<ul>
-<li>Causal Self-Attention。</li>
-<li>SFT mask。</li>
-<li>causal LM loss 和 train_step。</li>
-<li>checkpoint 恢复逻辑。</li>
-<li>sequence log-prob 和 DPO loss。</li>
-</ul>
-<p>推荐提问：</p>
-<pre><code class="language-text">请只给出函数签名、张量形状和测试，不要实现核心函数。
-请解释这个 batch 中每个张量的作用，不要修改代码。
-这是训练曲线和配置，请给出三个可能原因及验证顺序，不要直接重写脚本。
-</code></pre>
-<h3 id="实验记录模板">实验记录模板</h3>
-<p>每个 run 至少记录：</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>字段</th>
-<th>内容</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>目标与预测</td>
-<td>验证什么，预期什么变化</td>
-</tr>
-<tr>
-<td>唯一变量</td>
-<td>与对照相比只改了什么</td>
-</tr>
-<tr>
-<td>配置与版本</td>
-<td>commit、数据、权重、超参数、随机种子</td>
-</tr>
-<tr>
-<td>运行证据</td>
-<td>loss、梯度、显存、吞吐、checkpoint、固定 Prompt</td>
-</tr>
-<tr>
-<td>结果解释</td>
-<td>是否符合预测，可能原因</td>
-</tr>
-<tr>
-<td>主动错误</td>
-<td>制造什么错误，如何被发现</td>
-</tr>
-<tr>
-<td>下一步</td>
-<td>继续、停止或迁移</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="验收标准">验收标准</h3>
-<p>以下 12 项至少满足 10 项：</p>
-<ul>
-<li class="task-item"><input type="checkbox" data-task-id="task-34" aria-label="完成任务"> 能画出完整 forward 和 train_step。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-35" aria-label="完成任务"> Attention shape 和 causal 测试通过。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-36" aria-label="完成任务"> 极小预训练数据能够过拟合。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-37" aria-label="完成任务"> SFT mask 测试通过。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-38" aria-label="完成任务"> 能解释正确和错误 mask 的差异。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-39" aria-label="完成任务"> 能完成完整 checkpoint 恢复。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-40" aria-label="完成任务"> 能解释只加载模型与恢复训练的区别。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-41" aria-label="完成任务"> DPO 方向性测试通过。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-42" aria-label="完成任务"> reference model 没有梯度。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-43" aria-label="完成任务"> 固定 Prompt 有训练前后记录。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-44" aria-label="完成任务"> 每次实验只改变一个主要变量并包含主动错误。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-45" aria-label="完成任务"> 能说明 MiniMind-Lite 迁移到 Qwen/TRL 后哪些概念不变。</li>
-</ul>
-<h3 id="时间停止线">时间停止线</h3>
-<ul>
-<li>12 小时：应完成模型、预训练和 SFT；未完成时立即删减非核心封装。</li>
-<li>16 小时：应完成 checkpoint、DPO 和迁移复盘。</li>
-<li>20 小时：无论是否全部完成都停止扩展，转入 Qwen3-0.6B / 1.7B + PEFT/TRL。</li>
-<li>未完成内容保留为后续面试前的原理练习，不阻塞 tau2 旗舰项目。</li>
-</ul>
-<h2 id="第-1-周-agent-环境-baseline-与-benchmark">第 1 周：Agent 环境、Baseline 与 Benchmark</h2>
+技术验收与半年项目迁移</code></pre>
+<p>六周结束时，需要从“了解后训练概念”进步到“能够运行、解释和排查一次完整训练实验”。</p>
+<p>本阶段不追求：</p>
+<ul><li>把 τ² 实验包装成独立开源作品。</li>
+<li>在官方榜单上取得高分。</li>
+<li>训练 8B 及以上主模型。</li>
+<li>处理 AReaL 全量数据。</li>
+<li>复刻生产级训练框架。</li>
+<li>建设通用数据生产平台。</li>
+<li>获得 GitHub Star、外部 PR 或模型下载量。</li>
+<li>提前完成半年项目的数据、模型和技术报告。</li></ul>
+<h2 id="二-六周与半年项目的边界">二、六周与半年项目的边界</h2>
+<div class="table-wrap"><table><thead><tr><th>六周技术训练</th><th>半年正式项目</th></tr></thead><tbody><tr><td>使用现成 τ²/AReaL 环境和数据</td><td>建设独立项目、训练数据和模型</td></tr>
+<tr><td>重点验证自己是否掌握技术</td><td>重点解决真实、明确的问题</td></tr>
+<tr><td>1.7B 主练，4B 只做必要验证</td><td>1.7B 正式发布，4B 条件增强</td></tr>
+<tr><td>SFT、DPO、GRPO 都做小规模实验</td><td>根据证据选择 RFT、DPO 或 GRPO</td></tr>
+<tr><td>结果允许失败，重在诊断</td><td>结果需要可复现、可发布、可使用</td></tr>
+<tr><td>技术复盘作为主要交付</td><td>代码、数据、模型、报告和 Demo 作为交付</td></tr></tbody></table></div>
+<p>六周产出的以下组件应能够迁移到半年项目：</p>
+<ul><li>配置驱动的 SFT、DPO、GRPO 入口。</li>
+<li>数据 manifest、分组切分和泄漏检查。</li>
+<li>统一 trajectory schema。</li>
+<li>执行奖励和分层评测接口。</li>
+<li>Checkpoint 保存、恢复和校验。</li>
+<li>Docker 本地/云端环境。</li>
+<li>实验日志、结果表和失败分类。</li></ul>
+<p>迁移时允许重构接口，但不从零重写已经验证过的通用能力。</p>
+<h2 id="三-资源与技术栈">三、资源与技术栈</h2>
+<h3 id="3-1-资源">3.1 资源</h3>
+<div class="table-wrap"><table><thead><tr><th>资源</th><th>用途</th><th>边界</th></tr></thead><tbody><tr><td><a href="https://github.com/jingyaogong/minimind" target="_blank" rel="noopener noreferrer">MiniMind</a></td><td>原生 PyTorch 模型、预训练、SFT、DPO 参考</td><td>只用于 Week 0 原理学习</td></tr>
+<tr><td><a href="https://github.com/sierra-research/tau2-bench" target="_blank" rel="noopener noreferrer">tau2-bench</a></td><td>Retail 环境、tools、policy、database 和评测</td><td>锁定兼容 commit，不追榜</td></tr>
+<tr><td><a href="https://huggingface.co/datasets/inclusionAI/AReaL-tau2-data" target="_blank" rel="noopener noreferrer">AReaL-tau2-data</a></td><td>Retail SFT、RL 任务和数据库快照</td><td>使用小规模子集，不做全量工程</td></tr>
+<tr><td><a href="https://github.com/inclusionAI/AReaL" target="_blank" rel="noopener noreferrer">AReaL</a> / <a href="https://github.com/inclusionAI/AEnvironment" target="_blank" rel="noopener noreferrer">AEnvironment</a></td><td>Agentic RL 环境解耦参考</td><td>不迁移整套大规模异步框架</td></tr>
+<tr><td><a href="https://huggingface.co/docs/trl/main/en/index" target="_blank" rel="noopener noreferrer">TRL</a></td><td>SFT、DPO、GRPO</td><td>六周主训练框架</td></tr></tbody></table></div>
+<h3 id="3-2-模型">3.2 模型</h3>
+<div class="table-wrap"><table><thead><tr><th>用途</th><th>模型</th><th>是否必达</th></tr></thead><tbody><tr><td>单元测试与原理练习</td><td>Qwen3-0.6B</td><td>条件使用</td></tr>
+<tr><td>六周主模型</td><td>Qwen3-1.7B</td><td>必达</td></tr>
+<tr><td>云端兼容和规模验证</td><td>Qwen3-4B</td><td>条件加分</td></tr>
+<tr><td>8B 及以上</td><td>不使用</td><td>明确停止</td></tr></tbody></table></div>
+<h3 id="3-3-数据规模">3.3 数据规模</h3>
+<p>学习阶段采用足够暴露问题、又能快速迭代的规模：</p>
+<pre><code class="language-text">SFT：500～1,500条高质量样本
+DPO：50～150对同任务偏好数据
+GRPO：20～50个可稳定复位任务
+固定评测：30～50个held-out任务
+人工轨迹抽查：20～30条</code></pre>
+<p>如果较小规模已经无法稳定运行，不通过扩大数据和模型掩盖问题。</p>
+<h3 id="3-4-本地与云端分工">3.4 本地与云端分工</h3>
+<div class="table-wrap"><table><thead><tr><th>工作</th><th>5070 Ti 本地</th><th>云服务器</th></tr></thead><tbody><tr><td>数据审计、切分和测试</td><td>主力</td><td>不需要</td></tr>
+<tr><td>1.7B SFT/DPO</td><td>主力</td><td>可选复现</td></tr>
+<tr><td>1.7B GRPO</td><td>20～50 step 冒烟</td><td>条件复现</td></tr>
+<tr><td>4B SFT/DPO</td><td>小规模冒烟</td><td>条件正式验证</td></tr>
+<tr><td>Docker GPU 复现</td><td>文件编写和静态检查</td><td>完成一次干净复现</td></tr>
+<tr><td>vLLM</td><td>功能验证</td><td>不做深入压测</td></tr></tbody></table></div>
+<p>云端只运行已经在本地通过 dry-run、单元测试和最小冒烟的代码。</p>
+<h2 id="四-统一实验规则">四、统一实验规则</h2>
+<h3 id="4-1-数据与评测隔离">4.1 数据与评测隔离</h3>
+<ul><li>SFT 按 <code>source_dialog_id</code>、<code>scenario_id</code> 分组，不能按 JSONL 行随机切分。</li>
+<li>RL 按 task 和 <code>db_path</code> 隔离数据库快照。</li>
+<li>同一对话、场景、任务模板或底层数据库不能跨 train/dev/held-out。</li>
+<li>所有版本使用固定环境 commit、评测集、随机种子和最大步数。</li>
+<li>τ² 相关结果只作为学习实验，不宣传为无污染官方成绩。</li></ul>
+<h3 id="4-2-轨迹必须记录">4.2 轨迹必须记录</h3>
+<ul><li>user、assistant、tool 消息。</li>
+<li>tool name、arguments 和返回结果。</li>
+<li>环境初始状态与最终状态摘要。</li>
+<li>任务终止原因。</li>
+<li>格式、工具、参数、执行、状态、政策和任务奖励。</li>
+<li>异常、超时、重复调用和最大步数截断。</li></ul>
+<p>不训练、不公开数据中的隐藏推理文本。</p>
+<h3 id="4-3-每个实验必须回答">4.3 每个实验必须回答</h3>
+<ol><li>本次只改变了什么？</li>
+<li>为什么认为它可能改善目标问题？</li>
+<li>主要指标和保护指标分别是什么？</li>
+<li>结果是否可以复现？</li>
+<li>是否出现非目标能力退化？</li>
+<li>下一步继续、停止还是换方法？</li></ol>
+<h3 id="4-4-核心评测">4.4 核心评测</h3>
+<ul><li>任务成功率。</li>
+<li>工具选择和参数正确率。</li>
+<li>最终数据库状态正确率。</li>
+<li>身份验证、业务政策和用户确认合规率。</li>
+<li>非法状态变更率。</li>
+<li>格式合法率和无效工具调用率。</li>
+<li>异常恢复率、死循环率和平均完成步数。</li>
+<li>简单任务、非目标请求和安全边界回归。</li></ul>
+<p>可执行指标优先使用程序验证；LLM-as-a-Judge 只评价难以规则化的沟通质量，并用少量人工样本校准。</p>
+<h2 id="五-week-0-原理启蒙-4-6天">五、Week 0：原理启蒙（4～6天）</h2>
+<h3 id="目标">目标</h3>
+<p>先使用 MiniMind 官方实现建立基线，再关闭源码独立实现 MiniMind-Lite 的核心机制。总投入 12～16 小时，20 小时绝对停止。</p>
+<h3 id="必达">必达</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-maq73l" aria-label="完成任务"> 实现 Embedding、RMSNorm、RoPE、Causal Self-Attention、SwiGLU、Block 和 LM Head。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1giiygu" aria-label="完成任务"> 完成 shape、causal mask、梯度和极小数据过拟合测试。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1dt6mf" aria-label="完成任务"> 实现最小 pretrain 数据和训练循环。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-12wgzf6" aria-label="完成任务"> 实现 SFT labels/mask，并做正确/错误 mask 对照。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-umqdmv" aria-label="完成任务"> 实现完整 Checkpoint 保存恢复，并与只加载模型权重对照。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-f7zbkz" aria-label="完成任务"> 实现 sequence log-prob 和简化 DPO loss，完成方向性单元测试。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1pfmg8q" aria-label="完成任务"> 写出 MiniMind-Lite 与 Qwen + PEFT/TRL 的概念映射。</li></ul>
+<h3 id="停止线">停止线</h3>
+<ul><li>不实现 tokenizer、MoE、GQA、KV Cache、PPO、GRPO、多模态或分布式。</li>
+<li>不把 MiniMind-Lite 扩展成第二个项目。</li>
+<li>20 小时仍未完成时，记录未完成项并进入第 1 周。</li></ul>
+<h2 id="六-第1周-agent环境-数据和baseline">六、第1周：Agent环境、数据和Baseline</h2>
 <h3 id="本周目标">本周目标</h3>
-<p>确认 tau2 环境、AReaL 数据、Qwen 工具调用和训练框架能够在固定版本下端到端运行，并建立不会发生 turn-level 泄漏的数据切分与 Base 基线。本周的关键产出是可恢复的最小训练流水线，而不是造新数据。</p>
-<h3 id="任务清单">任务清单</h3>
-<ul>
-<li class="task-item"><input type="checkbox" data-task-id="task-46" aria-label="完成任务"> 使用 Qwen3-0.6B / 1.7B、Transformers、PEFT 和 TRL 完成独立于 tau2 的 50-step QLoRA SFT 迁移验证，对照 MiniMind-Lite 说明全参数训练与 LoRA、原生循环与 Trainer 的差异。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-47" aria-label="完成任务"> 克隆 <code>tau2-bench</code>，下载 <code>AReaL-tau2-data</code>，记录仓库 commit、数据 revision、许可证、Python 和关键依赖版本。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-48" aria-label="完成任务"> 对比当前 tau2 主仓库、AReaL/AEnvironment 示例和数据 schema，用 5 条 Retail 任务确定兼容组合；如需 fork 或补丁，单独记录来源和差异。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-49" aria-label="完成任务"> 审计 Retail 的 11,395 条 SFT 样本、563 条 RL 任务、数据库快照、<code>db_path</code>、<code>evaluation_criteria</code> 和来源字段。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-50" aria-label="完成任务"> 接入 Qwen3-1.7B / 4B 的 chat template、原生工具调用解析器和非思考模式，避免框架私有格式污染数据。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-51" aria-label="完成任务"> 理解并记录 Retail policy、read-only / mutating tools、身份验证、用户确认、状态转换和任务终止条件。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-52" aria-label="完成任务"> 定义统一 trajectory schema，保留 user、assistant、tool、tool_calls、状态快照和终止原因，不训练或公开隐藏推理文本。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-53" aria-label="完成任务"> SFT 按 <code>source_dialog_id</code>、<code>scenario_id</code> 分组，RL 按 task 和 <code>db_path</code> 隔离数据库快照，生成 train/dev/held-out manifest，并检查上下文、环境和近重复泄漏。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-54" aria-label="完成任务"> 实现动作、参数、最终数据库状态、政策合规、确认行为和任务成功的分层评测。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-55" aria-label="完成任务"> 对 30～50 条 held-out Retail 任务运行 Base 模型，抽查完整轨迹并建立第一版失败分类。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-56" aria-label="完成任务"> 建立 YAML 配置、实验编号、随机种子、日志目录、checkpoint 目录和产物 manifest。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-57" aria-label="完成任务"> 用 50～100 条 SFT 数据完成 50-step 冒烟，强制中断后从 checkpoint 恢复，再运行固定 dev 评测。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-58" aria-label="完成任务"> 输出 Base 模型能力边界和第一版评测报告。</li>
-</ul>
-<h3 id="本周验收">本周验收</h3>
-<ul>
-<li>Qwen3 + TRL/PEFT 的 50-step 迁移验证可运行、保存和重新加载，证明已经从 MiniMind-Lite 原生循环迁移到正式技术栈。</li>
-<li>固定版本下 5 条 Retail 端到端任务全部通过，兼容性问题和补丁有记录。</li>
-<li>数据 manifest 能证明同一 SFT dialog/scenario 和 RL database 不跨 split。</li>
-<li>Qwen3 可以稳定产生可解析工具调用，异常输入不会导致程序崩溃或无限循环。</li>
-<li>一条命令可以运行 Benchmark，并输出分层指标、最终状态差异和失败轨迹。</li>
-<li>能说明 Base 模型的主要失败发生在哪一层。</li>
-<li>50-step SFT 能保存、强制中断、恢复并重新加载推理；恢复后的 step、optimizer 和 scheduler 状态正确。</li>
-<li>README 记录上游来源、许可证、版本锁定、数据切分、工具协议、轨迹格式、评测定义和 Base 结果。</li>
-</ul>
-<h3 id="计算资源">计算资源</h3>
-<p>本地完成，原则上不租云服务器；本周不展开 Docker，把训练框架迁移、Agent 环境和数据评测作为唯一主线。</p>
-<h2 id="第-2-周-sft-与第一轮数据闭环">第 2 周：SFT 与第一轮数据闭环</h2>
+<p>跑通固定版本的 τ² Retail 环境，建立数据边界、统一轨迹和 Base 基线。</p>
+<h3 id="任务">任务</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1fcp1hr" aria-label="完成任务"> 使用 Qwen3-1.7B、PEFT 和 TRL 完成独立于 Agent 环境的 50-step QLoRA 迁移验证。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-ttgemg" aria-label="完成任务"> 锁定 tau2-bench、AReaL 数据、模型和关键依赖 revision。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1ozng5a" aria-label="完成任务"> 使用 5 条任务验证 Qwen 工具调用、环境 reset 和最终状态评测。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-nuzxzh" aria-label="完成任务"> 审计 Retail SFT/RL 数据字段、<code>db_path</code>、任务和数据库快照。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-gacary" aria-label="完成任务"> 建立 SFT 分组切分和 RL database 隔离 manifest。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1k568nv" aria-label="完成任务"> 定义统一 trajectory schema。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-h2suw2" aria-label="完成任务"> 实现格式、工具、参数、最终状态、政策和确认行为的分层评测。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-gtxrj5" aria-label="完成任务"> 在 30～50 条固定 held-out 任务上运行 Base。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1v1g5qc" aria-label="完成任务"> 建立第一版失败分类。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-5z4jvg" aria-label="完成任务"> 用 50～100 条数据完成 SFT 冒烟，并验证 Checkpoint 恢复。</li></ul>
+<h3 id="验收">验收</h3>
+<ul><li>一条命令运行固定评测并生成结构化结果。</li>
+<li>同一 dialog/scenario/database 不跨 split。</li>
+<li>工具调用解析失败不会导致程序崩溃。</li>
+<li>Checkpoint 恢复后的 step、optimizer 和 scheduler 状态正确。</li>
+<li>能说明 Base 主要失败发生在哪一层。</li></ul>
+<h3 id="本周无ai练习">本周无AI练习</h3>
+<ul><li>实现最小 <code>agent_step(...)</code>。</li>
+<li>实现 <code>parse_and_validate_tool_call(...)</code>。</li>
+<li>实现一个最终状态比较器。</li></ul>
+<h2 id="七-第2周-qlora-sft">七、第2周：QLoRA SFT</h2>
 <h3 id="本周目标-2">本周目标</h3>
-<p>从 AReaL Retail 数据中选择与 Base 失败模式相关的高质量样本，完成可配置、可恢复、可在本地和云端复用的 QLoRA SFT 流水线，并进行第一组假设驱动的数据消融。</p>
-<h3 id="任务清单-2">任务清单</h3>
-<ul>
-<li class="task-item"><input type="checkbox" data-task-id="task-59" aria-label="完成任务"> 从第 1 周失败分类中选择 2～3 个主要问题作为本轮目标。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-60" aria-label="完成任务"> 从 11,395 条 Retail SFT 样本中筛选 1,500～3,000 条，覆盖工具选择、信息澄清、身份验证、政策判断、用户确认和多步状态变化。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-61" aria-label="完成任务"> 统计长度、工具、任务类型、正确率、来源对话和数据库分布，删除解析失败、上下文不完整和重复样本。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-62" aria-label="完成任务"> 按失败类型准备主训练集和一个只改变数据配比或样本类型的消融版本，不同时改变多个变量。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-63" aria-label="完成任务"> 统一 Qwen 工具调用格式，只训练 assistant 最终响应和 tool calls，忽略数据中的隐藏 <code>thinking</code> 字段。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-64" aria-label="完成任务"> 亲自实现并测试 SFT label mask 和最小 data collator，验证 system/user/tool token 不误计入 loss。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-65" aria-label="完成任务"> 建立数据 manifest、schema、去重、版本和泄漏报告；同一对话的多个 assistant turn 必须位于同一 split。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-66" aria-label="完成任务"> 对工具名、参数、消息角色、JSON Schema 和截断位置做自动校验，并人工抽查至少 100 条。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-67" aria-label="完成任务"> 训练入口只读取配置文件；支持 dry-run、断点恢复、梯度累积、checkpoint轮转和评测钩子。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-68" aria-label="完成任务"> 使用 QLoRA 微调 Qwen3-4B，稳定后在云端训练 Qwen3-8B 主模型。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-69" aria-label="完成任务"> 使用与 Base 完全一致的 Benchmark 做回归评测。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-70" aria-label="完成任务"> 比较 Base 与 SFT 的分层指标、平均步数和输出长度。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-71" aria-label="完成任务"> 用较小训练预算完成一组 SFT 数据消融，记录数据变化对目标失败类型的影响。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-72" aria-label="完成任务"> 抽查 SFT 残留 badcase，检查格式过拟合、非目标场景和简单能力退化。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-73" aria-label="完成任务"> 输出下一轮偏好数据需要解决的问题清单。</li>
-</ul>
-<h3 id="本周验收-2">本周验收</h3>
-<ul>
-<li>训练脚本可以稳定启动、保存、恢复并加载推理。</li>
-<li>同一份配置可以在本地小模型和云端主模型间切换，除资源参数外不手改代码。</li>
-<li>有可复现的数据下载、筛选、转换、分组切分和质量检查说明，能追溯每条数据的来源对话与数据库。</li>
-<li>有 Base 与 SFT 的统一评测表、失败类型迁移图和一组 SFT 数据消融。</li>
-<li>能解释 SFT 改善了什么、没有改善什么，以及为什么。</li>
-</ul>
-<h3 id="计算资源-2">计算资源</h3>
-<ul>
-<li>本地：1.7B 算法验证、4B 全流程冒烟、数据审计和评测。</li>
-<li>云端：4090 / 5090 完成 4B 正式复现和 8B QLoRA 主实验。</li>
-</ul>
-<h2 id="第-3-周-轨迹评测-偏好数据与-dpo">第 3 周：轨迹评测、偏好数据与 DPO</h2>
+<p>完成一次配置驱动、可恢复、可评测的 Qwen3-1.7B SFT。</p>
+<h3 id="任务-2">任务</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-s2ti3d" aria-label="完成任务"> 从 Base 失败中选择 2～3 个主要问题。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-xzst1i" aria-label="完成任务"> 筛选 500～1,500 条相关 SFT 样本。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-otityj" aria-label="完成任务"> 检查长度、角色、工具、参数、截断和重复样本。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-d8vlu4" aria-label="完成任务"> 亲自实现并测试 SFT label mask 和最小 data collator。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-bql4wp" aria-label="完成任务"> 只训练 assistant 输出和 tool calls，不训练隐藏 <code>thinking</code>。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-gix0oh" aria-label="完成任务"> 训练入口支持配置、dry-run、恢复、日志和自动评测。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1e12isk" aria-label="完成任务"> 完成 Qwen3-1.7B QLoRA SFT。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1lybly3" aria-label="完成任务"> 使用完全相同的 held-out 对比 Base/SFT。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-16yocz0" aria-label="完成任务"> 做一组只改变数据配比或样本类型的小消融。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1jppo8f" aria-label="完成任务"> 抽查残留失败和非目标能力回归。</li></ul>
+<h3 id="验收-2">验收</h3>
+<ul><li>训练能够启动、保存、恢复和加载推理。</li>
+<li>mask 单元测试能够发现 user/tool token 误计入 loss。</li>
+<li>有 Base/SFT 统一评测表。</li>
+<li>能解释 SFT 改善了什么、没有改善什么。</li></ul>
+<h3 id="本周无ai练习-2">本周无AI练习</h3>
+<ul><li><code>build_sft_labels_and_mask(...)</code></li>
+<li>最小 <code>DataCollator</code></li>
+<li>一个 batch 的 token、label 和 loss 手工追踪</li></ul>
+<h2 id="八-第3周-失败轨迹与dpo">八、第3周：失败轨迹与DPO</h2>
 <h3 id="本周目标-3">本周目标</h3>
-<p>完善 execution-based evaluation，根据 SFT 模型在独立 Retail 任务上的真实失败轨迹构造偏好数据，完成可恢复的 DPO 正式实验。数据工作只服务明确失败类型，不建设通用数据生产平台。</p>
-<h3 id="任务清单-3">任务清单</h3>
-<ul>
-<li class="task-item"><input type="checkbox" data-task-id="task-74" aria-label="完成任务"> 设计规则奖励：JSON 合法、工具存在、参数类型正确。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-75" aria-label="完成任务"> 设计状态奖励：最终订单、地址、支付、退款、退货或换货状态是否符合 <code>evaluation_criteria</code> 和数据库断言。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-76" aria-label="完成任务"> 设计执行奖励：工具是否执行成功、结果是否被正确利用、任务是否完成。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-77" aria-label="完成任务"> 人工标注 50 条轨迹的沟通质量，校准 LLM-as-a-Judge 并记录偏差；动作和状态仍以程序验证为准。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-78" aria-label="完成任务"> 在 100～200 条独立任务上采集 SFT rollout，从残留 badcase 构造 200～400 对 chosen / rejected 数据。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-79" aria-label="完成任务"> chosen 优先来自同任务正确轨迹或经执行验证的修复轨迹；rejected 优先使用真实模型失败，不用廉价随机扰动凑数。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-80" aria-label="完成任务"> 覆盖未认证、未澄清、未确认、政策冲突、错误订单、参数错误、结果误用、提前结束和步骤冗余等负样本。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-81" aria-label="完成任务"> 实现最小 DPO loss 与单元测试，验证 chosen/rejected 顺序、padding mask 和 reference log-prob 无误。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-82" aria-label="完成任务"> DPO 训练支持配置驱动、断点恢复、reference 模型显存策略和训练后自动评测。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-83" aria-label="完成任务"> 在本地用 Qwen3-1.7B / 4B 跑通 DPO，再在云端完成 Qwen3-8B 正式实验。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-84" aria-label="完成任务"> 比较 Base、SFT、DPO 的任务效果、轨迹长度、非目标场景和能力回归。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-85" aria-label="完成任务"> 至少做一组偏好数据构成或 beta 参数的消融实验。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-86" aria-label="完成任务"> 独立奖励模型仅在时间充足时用 0.6B 选做，不作为本周验收项。</li>
-</ul>
-<h3 id="本周验收-3">本周验收</h3>
-<ul>
-<li>一条命令可以评测任意模型或轨迹输出文件。</li>
-<li>能说明规则、执行验证、LLM裁判和人工评测各自的边界。</li>
-<li>有 Base、SFT、DPO 三版本统一评测表、裁判一致性结果和一组消融实验。</li>
-<li>强制中断 DPO 后能够从 checkpoint 恢复，恢复前后数据顺序、step 和关键状态可解释。</li>
-<li>能解释 DPO 解决的具体行为问题，以及没有解决的问题。</li>
-</ul>
-<h3 id="计算资源-3">计算资源</h3>
-<ul>
-<li>本地完成评测、1.7B DPO 原理验证和 4B 冒烟测试。</li>
-<li>8B 正式 DPO 使用 4090 / 5090；先依据真实序列长度做显存测试，再估算 5～15 小时预算。</li>
-</ul>
-<h2 id="第-4-周-grpo-rlvr">第 4 周：GRPO / RLVR</h2>
+<p>从 SFT 的真实失败构造小规模偏好数据，理解 DPO 的数据、loss、显存和适用边界。</p>
+<h3 id="任务-3">任务</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1iffl8x" aria-label="完成任务"> 在独立任务上采集 SFT rollout。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-61yp0r" aria-label="完成任务"> 构造 50～150 对同任务 chosen/rejected。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1lff0yq" aria-label="完成任务"> chosen 优先使用执行验证成功或经验证修复的轨迹。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-13krlts" aria-label="完成任务"> rejected 优先使用真实失败，不用随机破坏凑数量。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-2rc8nr" aria-label="完成任务"> 覆盖未澄清、未确认、参数错误、状态错误、结果误用和提前结束。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-12n51vg" aria-label="完成任务"> 实现简化 DPO loss 和方向性单元测试。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1gyw9nj" aria-label="完成任务"> 检查 reference log-prob、padding mask、chosen/rejected 顺序。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1kkv82f" aria-label="完成任务"> 完成 Qwen3-1.7B DPO。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1myg8co" aria-label="完成任务"> 对比 Base/SFT/DPO 的任务效果和能力回归。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-fwb7xp" aria-label="完成任务"> 做一组 beta 或负样本类型实验。</li></ul>
+<h3 id="验收-3">验收</h3>
+<ul><li>强制中断后可以恢复 DPO。</li>
+<li>能说明 DPO 与 SFT 在数据和优化目标上的差异。</li>
+<li>能判断某类失败是否适合使用偏好学习。</li>
+<li>能解释 DPO 的收益、退化或无效原因。</li></ul>
+<h3 id="本周无ai练习-3">本周无AI练习</h3>
+<ul><li><code>compute_sequence_log_probs(...)</code></li>
+<li><code>compute_dpo_loss(...)</code></li>
+<li>chosen/rejected 交换和 mask 错误测试</li></ul>
+<h2 id="九-第4周-可验证奖励与grpo">九、第4周：可验证奖励与GRPO</h2>
 <h3 id="本周目标-4">本周目标</h3>
-<p>在不破坏主线交付的前提下，完成一个小规模、可复现的工具型 GRPO / RLVR 实验，并分析奖励设计对行为的影响。GRPO 是深度加分项，不是项目能否成立的单点依赖。</p>
-<h3 id="任务清单-4">任务清单</h3>
-<ul>
-<li class="task-item"><input type="checkbox" data-task-id="task-87" aria-label="完成任务"> 从 AReaL 的 563 条 Retail RL 任务中选择 30～60 条可稳定复位、<code>db_path</code> 正确、奖励可程序验证的任务。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-88" aria-label="完成任务"> 将第 3 周的动作、最终状态、政策和确认验证改造成 GRPO reward function。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-89" aria-label="完成任务"> 分离格式、工具、参数、执行成功、状态正确、政策合规、确认行为、任务完成和轨迹成本奖励。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-90" aria-label="完成任务"> 为每个 rollout 创建独立数据库状态，验证 reset、并发隔离和重复运行结果。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-91" aria-label="完成任务"> 本地使用 Qwen3-1.7B 完成 20～50 step 冒烟测试。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-92" aria-label="完成任务"> 检查奖励是否可被模型投机利用。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-93" aria-label="完成任务"> 检查 reward、KL、输出长度和任务成功率曲线。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-94" aria-label="完成任务"> 只有 1.7B 能稳定训练、奖励与任务成功率相关且环境版本兼容时，才在 48GB 或 80GB 云显卡上训练 4B；8B GRPO 后置到第 7～10 周评估。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-95" aria-label="完成任务"> 至少做一组奖励权重消融实验。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-96" aria-label="完成任务"> 如果周中仍不能稳定 rollout 或反向传播，立即停止扩张，记录失败证据并转入第二轮 SFT/DPO 数据飞轮。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-97" aria-label="完成任务"> 仅在 GRPO 结果有效时比较 SFT、DPO、GRPO；否则诚实报告失败边界，不制造无效对比。</li>
-</ul>
-<h3 id="本周验收-4">本周验收</h3>
-<ul>
-<li>必达：奖励函数有单元测试，环境可以独立复位，至少完成 1.7B 冒烟并形成继续或停止的证据。</li>
-<li>成功分支：GRPO 能稳定保存和恢复，有训练曲线、奖励消融和统一评测结果。</li>
-<li>降级分支：保留最小复现、错误日志和原因分析，并完成一轮额外的 SFT/DPO case mining，不让主项目停摆。</li>
-<li>两个分支都要展示至少一个 reward hacking 风险及其检测方法。</li>
-</ul>
-<h3 id="计算资源-4">计算资源</h3>
-<ul>
-<li>本地：只进行 1.7B 冒烟测试。</li>
-<li>云端优先级：单张 48GB &gt; 单张 80GB &gt; 多张消费级显卡。</li>
-<li>只有本地门槛通过后才租云；预计上限为 48GB 显卡 15～25 小时或 80GB 显卡 5～10 小时。</li>
-</ul>
-<h2 id="第-5-周-训练工程加固-轨迹诊断与第二轮数据飞轮">第 5 周：训练工程加固、轨迹诊断与第二轮数据飞轮</h2>
+<p>完成一次小规模 Agent GRPO/RLVR 冒烟，重点学习环境交互、奖励、advantage 和失败诊断，不追求超过 DPO。</p>
+<h3 id="任务-4">任务</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-kheq4j" aria-label="完成任务"> 选择 20～50 个可稳定复位的 RL 任务。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1lmky1u" aria-label="完成任务"> 将格式、工具、参数、执行、状态、政策、确认和任务成功拆成奖励分量。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1whsrn3" aria-label="完成任务"> 为每个 rollout 创建独立数据库状态。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1pqg5jy" aria-label="完成任务"> 测试 reset、重复运行和并发隔离。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1agf1eo" aria-label="完成任务"> 实现 GRPO group advantage 的最小版本。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-112admw" aria-label="完成任务"> 使用 Qwen3-1.7B 完成 20～50 step 冒烟。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1jiw18b" aria-label="完成任务"> 记录 reward、KL、输出长度、组内方差和任务成功率。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-sdf7u9" aria-label="完成任务"> 主动检查至少一种 Reward hacking。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-wabcyp" aria-label="完成任务"> 做一组奖励权重开关实验。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-w1clwb" aria-label="完成任务"> 形成继续或停止的书面结论。</li></ul>
+<h3 id="验收-4">验收</h3>
+<p>必达的不是指标上涨，而是：</p>
+<ul><li>奖励函数有单元测试。</li>
+<li>环境能够独立复位。</li>
+<li>至少完成一次端到端前向、rollout、奖励和反向更新。</li>
+<li>能说明 reward、advantage、KL 和 policy update 的关系。</li>
+<li>能识别奖励上涨但真实成功率不涨的情况。</li></ul>
+<h3 id="本周无ai练习-4">本周无AI练习</h3>
+<ul><li><code>compute_reward(...)</code></li>
+<li><code>normalize_grpo_advantage(...)</code></li>
+<li>环境 reset 与状态串扰测试</li></ul>
+<h2 id="十-第5周-训练工程与第二轮数据闭环">十、第5周：训练工程与第二轮数据闭环</h2>
 <h3 id="本周目标-5">本周目标</h3>
-<p>把前四周的脚本加固为可复现的训练工程：同一配置可在本地和云端运行，训练环境可通过 Docker 重建，训练可中断恢复，产物可追踪，评测可批量执行。同时根据 Retail 真实失败完成一次小规模数据回流和增量训练。</p>
-<h3 id="任务清单-5">任务清单</h3>
-<ul>
-<li class="task-item"><input type="checkbox" data-task-id="task-98" aria-label="完成任务"> 提供统一的 <code>train_sft</code>、<code>train_dpo</code>、<code>train_grpo</code>、<code>evaluate</code> 和 <code>serve</code> 入口，配置、日志、checkpoint和结果目录结构一致。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-99" aria-label="完成任务"> 在训练中途主动终止一次进程，验证恢复后的 optimizer、scheduler、global step、随机种子和数据采样状态。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-100" aria-label="完成任务"> 使用同一份 YAML 在本地 1.7B/4B 冒烟和云端 8B 正式实验间切换，资源差异通过覆盖参数表达。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-101" aria-label="完成任务"> 在开始封装前集中 2～4 小时学习 <code>pull/build/run/exec/logs/stop</code>、image/container/volume、<code>--gpus all</code>、端口、共享内存和环境变量；能说明 Docker 解决什么、不解决什么。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-102" aria-label="完成任务"> 固定 Python 依赖锁文件，编写精简的 <code>Dockerfile</code> 和 <code>.dockerignore</code>；基础镜像、系统依赖、Python 依赖和项目代码分层，避免每次改代码都重装大依赖。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-103" aria-label="完成任务"> 编写 <code>docker_train.sh</code>、<code>docker_evaluate.sh</code> 和 <code>docker_serve.sh</code>，统一设置 <code>--gpus all</code>、<code>--shm-size</code>、端口和 volume；代码、数据、模型、checkpoint、日志与结果均挂载到容器外。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-104" aria-label="完成任务"> 使用 <code>.env.example</code> 说明环境变量，但不提交真实 Token；通过 <code>--env-file</code> 或云平台 secret 注入凭证，不把凭证写进 Dockerfile、镜像或训练日志。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-105" aria-label="完成任务"> 在一台干净云服务器上依次完成容器内 <code>nvidia-smi</code>、20-step 训练、主动停止、删除并重建容器、从外部 checkpoint 恢复和固定 dev 评测，记录镜像 tag / digest 与完整命令。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-106" aria-label="完成任务"> 自动记录 Git commit、数据 manifest hash、模型 revision、依赖版本、GPU、时长、费用和核心指标。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-107" aria-label="完成任务"> 实现 checkpoint轮转、最佳模型选择、失败日志保留和训练产物同步，避免云实例释放后丢失结果。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-108" aria-label="完成任务"> 验证并发 rollout 的数据库隔离、环境 reset、最大步数、超时和异常退出，防止不同任务串状态。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-109" aria-label="完成任务"> 加入用户信息不足、身份验证失败、订单状态不允许、库存不足和工具暂时失败等异常测试。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-110" aria-label="完成任务"> 加入未确认直接执行、参数错误、重复调用、越权访问和无效状态变更等故障注入。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-111" aria-label="完成任务"> 比较模型是否能够根据工具错误信息进行自我修正。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-112" aria-label="完成任务"> 开发轨迹分析工具，统计成功率、恢复率、平均步数、死循环率和失败阶段。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-113" aria-label="完成任务"> 完成第二轮 case mining，选择一个主要失败类型补充 SFT 或偏好数据。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-114" aria-label="完成任务"> 进行一次小规模增量训练，并运行完整回归评测。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-115" aria-label="完成任务"> 对比第一轮与第二轮数据飞轮的收益和新增退化。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-116" aria-label="完成任务"> 若第 4 周 GRPO 走降级分支，本周优先把失败案例转成 SFT 或 DPO 数据并完成可验证改进。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-117" aria-label="完成任务"> 只有 TRL 确实无法满足多轮 rollout 且主闭环已稳定时，才选做 AEnvironment/AReaL 适配；不在第 5 周临时迁移整套训练框架。</li>
-</ul>
-<h3 id="本周验收-5">本周验收</h3>
-<ul>
-<li>本地与云端使用同一训练代码和配置结构，正式实验可以从 checkpoint 恢复并复现核心指标。</li>
-<li>从干净云环境使用 README 中的命令可以重建镜像；删除容器不会丢失 checkpoint、日志或结果，重建后能继续训练并得到一致的 dev 指标。</li>
-<li>环境异常不会导致程序崩溃，无法终止的轨迹能被识别、截断并保留诊断信息。</li>
-<li>有正常、异常、单工具和多工具任务的分组评测结果。</li>
-<li>完成第二轮“case mining—数据补充—训练—回归评测”闭环。</li>
-<li>能用证据说明新增数据解决了什么，以及产生了什么副作用。</li>
-</ul>
-<h3 id="计算资源-5">计算资源</h3>
-<p>工程加固和小规模 rollout 在本地完成；云端安排一次从干净环境开始的 Docker 正式复现，记录镜像构建、GPU 验证、恢复、训练和产物同步耗时。Docker 学习与封装总投入控制在 4～8 小时。</p>
-<h2 id="第-6-周-基础部署-综合分析与作品集包装">第 6 周：基础部署、综合分析与作品集包装</h2>
+<p>把前四周的实验整理成可复用训练骨架，并用残留失败完成一次小规模数据回流。</p>
+<h3 id="任务-5">任务</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1gkx9ci" aria-label="完成任务"> 统一 <code>train_sft</code>、<code>train_dpo</code>、<code>train_grpo</code> 和 <code>evaluate</code> 入口。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1ljczcr" aria-label="完成任务"> 自动记录 Git commit、数据 manifest hash、模型 revision、GPU、时长和指标。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1k2ef4l" aria-label="完成任务"> 主动终止训练，校验 optimizer、scheduler、global step、随机种子和数据位置。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-oc2iav" aria-label="完成任务"> 固定依赖，编写精简 Dockerfile、<code>.dockerignore</code> 和启动脚本。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1ovkm52" aria-label="完成任务"> 数据、模型、Checkpoint、日志和结果全部挂载到容器外。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-6wfzde" aria-label="完成任务"> 在干净云环境完成 20-step 训练、删除容器、重建和恢复。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-hstt9m" aria-label="完成任务"> 加入超时、最大步数、非法参数、工具失败和异常退出。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-81k1ig" aria-label="完成任务"> 从 SFT/DPO/GRPO 残留失败中选择一个主要问题。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1y3eu7y" aria-label="完成任务"> 补充少量 SFT 或偏好数据，或者进行一次拒绝采样微调。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-12kg7d3" aria-label="完成任务"> 完成一次增量训练和完整回归。</li></ul>
+<h3 id="验收-5">验收</h3>
+<ul><li>本地和云端共用相同代码与配置结构。</li>
+<li>删除容器不会丢失 Checkpoint 和结果。</li>
+<li>无法终止的轨迹能够被截断并保留诊断信息。</li>
+<li>完成一次“失败发现—补数据—训练—回归”闭环。</li>
+<li>能说明新数据解决了什么、又造成了什么副作用。</li></ul>
+<h3 id="docker边界">Docker边界</h3>
+<p>六周只掌握：</p>
+<ul><li>image、container、volume。</li>
+<li><code>build/run/exec/logs/stop</code>。</li>
+<li><code>--gpus all</code>、<code>--shm-size</code>、端口和 <code>--env-file</code>。</li>
+<li>Checkpoint、数据和日志持久化。</li></ul>
+<p>不学习 Kubernetes、Swarm、多机编排或企业镜像平台。</p>
+<h2 id="十一-第6周-综合技术验收与迁移">十一、第6周：综合技术验收与迁移</h2>
 <h3 id="本周目标-6">本周目标</h3>
-<p>把训练实验整理成一个能够被面试官快速理解、能够复现的公开项目。</p>
-<h3 id="任务清单-6">任务清单</h3>
-<ul>
-<li class="task-item"><input type="checkbox" data-task-id="task-118" aria-label="完成任务"> 使用 vLLM 部署最终模型。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-119" aria-label="完成任务"> 使用同一 Docker 镜像或同源推理镜像一键启动 <code>evaluate</code> 和 vLLM 服务，并验证端口、模型目录与日志挂载。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-120" aria-label="完成任务"> 本地完成接口功能验证。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-121" aria-label="完成任务"> 在固定云服务器上完成一次标准化性能压测。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-122" aria-label="完成任务"> 选择少量代表性 batch size 和并发数，避免投入过多推理优化时间。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-123" aria-label="完成任务"> 记录 TTFT、吞吐量、P50 / P95 延迟和显存占用。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-124" aria-label="完成任务"> 整理 Base、SFT、DPO 的必达对比表；GRPO 只在结果有效时加入。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-125" aria-label="完成任务"> 整理 SFT 数据消融、DPO 消融、非目标场景保持率和模板过拟合检查。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-126" aria-label="完成任务"> 整理失败模式、轨迹案例、裁判校准和两轮数据飞轮结果。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-127" aria-label="完成任务"> 记录上游 commit、许可证、数据 manifest、训练/评测隔离方式和 adapted/custom 声明。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-128" aria-label="完成任务"> 在分组隔离的 Retail held-out 上运行最终评测，与 Base 使用相同用户模拟、环境版本、随机种子和最大步数。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-129" aria-label="完成任务"> 对 tau2 官方 Retail 任务只报告 adapted/custom 参考结果，不宣称无污染榜单成绩。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-130" aria-label="完成任务"> 在全部训练决策冻结后，适配 VitaBench Delivery 并抽取 20～30 条中文任务做 OOD 评测；如成本可控再扩至 100 条。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-131" aria-label="完成任务"> VitaBench 评测结果不得用于回选 tau2 训练数据或超参数；结果不理想时作为跨语言、跨领域能力边界报告。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-132" aria-label="完成任务"> 汇总 Retail held-out、tau2 官方参考、非目标基础能力和 VitaBench 中文 OOD 四层评测矩阵。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-133" aria-label="完成任务"> 绘制项目架构图、数据飞轮图和评测分层图。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-134" aria-label="完成任务"> 补全裸机前置条件、镜像构建、volume 约定、训练恢复、评测和服务启动命令；明确宿主机驱动与容器 CUDA 的兼容边界。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-135" aria-label="完成任务"> 写一篇技术复盘，重点说明决策、失败实验和改进过程。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-136" aria-label="完成任务"> 准备 3 分钟项目介绍和 15 分钟深挖版本。</li>
-</ul>
-<h3 id="本周验收-6">本周验收</h3>
-<p>最终项目至少包含：</p>
-<pre><code class="language-text">project/
-├── README.md
-├── Dockerfile
-├── .dockerignore
-├── .env.example
-├── uv.lock                      # 或 requirements.lock
-├── pyproject.toml
-├── configs/
-├── data/
-│   ├── examples/
-│   ├── manifests/
-│   └── schema.md
-├── scripts/
-│   ├── train_sft.sh
-│   ├── train_dpo.sh
-│   ├── train_reward.sh          # 选做
-│   ├── train_grpo.sh            # 条件加分项
-│   ├── evaluate.sh
-│   ├── serve_vllm.sh
-│   ├── docker_train.sh
-│   ├── docker_evaluate.sh
-│   └── docker_serve.sh
-├── src/
-│   ├── data/
-│   ├── training/
-│   ├── runtime/
-│   ├── tools/
-│   ├── rewards/
-│   ├── agent/
-│   ├── trajectories/
-│   └── evaluation/
-├── results/
-│   ├── metrics.csv
-│   ├── figures/
-│   ├── trajectories/
-│   └── failure_cases.md
-└── docs/
-    ├── architecture.md
-    ├── data_flywheel.md
-    ├── environment.md
-    ├── evaluation.md
-    └── retrospective.md
-</code></pre>
-<h3 id="计算资源-6">计算资源</h3>
-<p>本地完成功能验证；租用 4090 约 3～5 小时完成统一性能压测。</p>
-<h2 id="六-云服务器选择与预算">六、云服务器选择与预算</h2>
-<p>以下价格仅作为 2026 年 7 月制定计划时的估算，实际以平台、地区和实时库存为准。</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>GPU</th>
-<th style="text-align:right">参考显存</th>
-<th style="text-align:right">参考价格</th>
-<th>建议用途</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>RTX 4090</td>
-<td style="text-align:right">24GB</td>
-<td style="text-align:right">约 1.7～2 元/小时</td>
-<td>SFT、DPO、部署压测</td>
-</tr>
-<tr>
-<td>RTX 5090</td>
-<td style="text-align:right">32GB</td>
-<td style="text-align:right">约 2.9 元/小时</td>
-<td>较大 DPO、短序列 RL 实验</td>
-</tr>
-<tr>
-<td>L20</td>
-<td style="text-align:right">48GB</td>
-<td style="text-align:right">约 3.7 元/小时</td>
-<td>单卡 GRPO 主力</td>
-</tr>
-<tr>
-<td>A800</td>
-<td style="text-align:right">80GB</td>
-<td style="text-align:right">约 5 元/小时</td>
-<td>最终 GRPO 或 AReaL 扩展</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="6-1-建议预算">6.1 建议预算</h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>项目</th>
-<th style="text-align:right">建议时长</th>
-<th style="text-align:right">估算费用</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>4090 / 5090</td>
-<td style="text-align:right">20～30 小时</td>
-<td style="text-align:right">50～80 元</td>
-</tr>
-<tr>
-<td>48GB 显卡</td>
-<td style="text-align:right">20～30 小时</td>
-<td style="text-align:right">75～110 元</td>
-</tr>
-<tr>
-<td>80GB 显卡</td>
-<td style="text-align:right">10～20 小时</td>
-<td style="text-align:right">50～100 元</td>
-</tr>
-<tr>
-<td>存储、下载与失败重跑</td>
-<td style="text-align:right">-</td>
-<td style="text-align:right">50～100 元</td>
-</tr>
-<tr>
-<td>用户模拟与评测 API</td>
-<td style="text-align:right">先做 20 条成本测量</td>
-<td style="text-align:right">按实测设置 rollout 上限</td>
-</tr>
-<tr>
-<td><strong>云算力预算</strong></td>
-<td style="text-align:right">-</td>
-<td style="text-align:right"><strong>200～400 元</strong></td>
-</tr>
-</tbody>
-</table></div>
-<p>建议为云算力设置 500 元硬上限，用户模拟和评测 API 单独记账，并在 20 条任务后按“每条完整 rollout 成本”决定并发与样本上限。预算优先保证 4B 全流程、8B SFT/DPO 主实验、固定 held-out 的统一回归和一次干净云环境复现；GRPO 只有通过本地可行性门槛后才占用云预算。第 6 周性能压测只做一次代表性配置。</p>
-<h3 id="6-2-云端使用纪律">6.2 云端使用纪律</h3>
-<ul>
-<li class="task-item"><input type="checkbox" data-task-id="task-137" aria-label="完成任务"> 本地先完成至少 20 step 冒烟测试。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-138" aria-label="完成任务"> 数据加载、评测和断点恢复均验证后再开云服务器。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-139" aria-label="完成任务"> 使用固定的训练配置文件，不在云端临时手改关键参数。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-140" aria-label="完成任务"> 固定 Docker 基础镜像 tag / digest、依赖锁文件和项目 Git commit；正式实验不使用漂移的 <code>latest</code>。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-141" aria-label="完成任务"> 数据、模型、checkpoint、日志和结果挂载到持久化目录；删除测试容器后检查文件仍存在。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-142" aria-label="完成任务"> 凭证通过环境变量或 secret 注入，<code>.env</code> 加入 <code>.gitignore</code>，日志中隐藏敏感值。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-143" aria-label="完成任务"> 每隔固定步数保存 checkpoint，并验证能够恢复。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-144" aria-label="完成任务"> 将日志、结果和配置同步回本地后再释放实例。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-145" aria-label="完成任务"> 使用持久化数据盘或镜像，避免反复下载模型。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-146" aria-label="完成任务"> 设置费用提醒，训练结束立即关机。</li>
-</ul>
-<h2 id="七-5070-ti-环境注意事项">七、5070 Ti 环境注意事项</h2>
-<p>RTX 5070 Ti 属于 Blackwell 架构，应使用支持 Blackwell 的较新驱动、PyTorch 和 CUDA 组合。</p>
-<ul>
-<li>PyTorch 2.7 开始正式增加 Blackwell 和 CUDA 12.8 支持。</li>
-<li>新建环境时优先按照当前 PyTorch 官方安装页选择 CUDA 13.x 构建。</li>
-<li>如果受依赖限制使用 CUDA 12.8，至少使用明确支持 Blackwell 的 PyTorch 2.7 或更高兼容版本。</li>
-<li>不要直接复用为 RTX 30 / 40 系显卡准备的陈旧环境。</li>
-<li>Docker 不会绕过驱动兼容问题：先验证宿主机 <code>nvidia-smi</code>，再使用 NVIDIA Container Toolkit 验证容器 GPU 可见性，最后安装完整训练依赖。</li>
-<li>安装后先验证 BF16、矩阵乘法、Flash Attention 或 SDPA，再安装完整训练框架。</li>
-</ul>
-<p>建议保留环境验证结果：</p>
-<pre><code class="language-bash">nvidia-smi
-docker run --rm --gpus all &lt;compatible-cuda-image&gt; nvidia-smi
-python -c &quot;import torch; print(torch.__version__); print(torch.version.cuda); print(torch.cuda.get_device_name()); print(torch.cuda.get_device_capability())&quot;
-</code></pre>
-<h2 id="八-实验记录模板">八、实验记录模板</h2>
-<p>每次正式实验都记录以下内容：</p>
-<pre><code class="language-markdown">### 实验编号
+<p>不做作品集包装，验证自己是否具备进入半年正式项目的技术条件。</p>
+<h3 id="任务-6">任务</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-7dh8um" aria-label="完成任务"> 使用统一入口重新运行 Base/SFT/DPO；GRPO只报告冒烟与判断。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-13focmo" aria-label="完成任务"> 汇总一组 SFT 消融和一组 DPO/奖励实验。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-w6ktz7" aria-label="完成任务"> 整理至少 10 条代表性成功和失败轨迹。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1tn11ij" aria-label="完成任务"> 检查数据泄漏、状态污染、模板过拟合和能力回归。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-8v3sp9" aria-label="完成任务"> 使用 vLLM 启动一次基础服务，记录显存和简单延迟，不深入优化。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-bpg86o" aria-label="完成任务"> 绘制训练数据流、Agent交互和评测分层图。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1nreykj" aria-label="完成任务"> 完成技术复盘，重点记录错误、定位过程和方法边界。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1wt0ik" aria-label="完成任务"> 整理可迁移模块、尚需重构模块和不能直接复用的 τ² 特定代码。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-357rrs" aria-label="完成任务"> 为半年正式项目建立最小新仓库骨架或设计文档，但不提前展开数据生产。</li>
+<li class="task-item"><input type="checkbox" data-task-id="六周大模型后训练学习计划-1oc6tiz" aria-label="完成任务"> 完成一次 60 分钟无 AI 技术验收。</li></ul>
+<h3 id="六周退出标准">六周退出标准</h3>
+<p>必须能够独立完成并解释：</p>
+<ol><li>从 Agent 原始数据构造 SFT 训练样本。</li>
+<li>SFT mask、collator、QLoRA 和梯度累积。</li>
+<li>完整 Checkpoint 保存与恢复。</li>
+<li>从 rollout 中定位失败步骤和失败类型。</li>
+<li>构造同任务偏好对并运行 DPO。</li>
+<li>把环境执行结果转成可测试的奖励。</li>
+<li>运行一次小规模 GRPO 并识别 Reward hacking。</li>
+<li>检查环境 reset、数据库隔离和死循环。</li>
+<li>在 Docker 云环境复现训练。</li>
+<li>判断问题应该通过提示、环境、SFT、RFT、DPO还是GRPO解决。</li></ol>
+<p>未达到某项时，只补最低分模块，不延长 τ² 项目去追求更高分数。</p>
+<h2 id="十二-ai时代的代码学习方法">十二、AI时代的代码学习方法</h2>
+<h3 id="12-1-基本原则">12.1 基本原则</h3>
+<p>正式工程允许 AI 写第一版，但技术判断不能外包：</p>
+<ul><li>自己先写输入输出、数据流、状态变化和测试标准。</li>
+<li>AI 生成后逐文件审查。</li>
+<li>主动制造一个错误，验证自己是否能够定位。</li>
+<li>第二天无 AI 复述或实现关键部分。</li></ul>
+<h3 id="12-2-可以交给ai">12.2 可以交给AI</h3>
+<ul><li>项目脚手架和配置解析。</li>
+<li>日志、绘图、格式转换和重复性测试。</li>
+<li>Dockerfile、Shell脚本和文档初稿。</li>
+<li>已明确设计后的工程实现。</li></ul>
+<h3 id="12-3-必须自己掌控">12.3 必须自己掌控</h3>
+<ul><li>数据切分和泄漏边界。</li>
+<li>label mask 和 loss 计算。</li>
+<li>chosen/rejected 的质量。</li>
+<li>reward 定义和状态验证。</li>
+<li>环境 reset、任务终止和异常处理。</li>
+<li>实验变量、指标和继续/停止决策。</li>
+<li>结果解释和失败归因。</li></ul>
+<h3 id="12-4-每周无ai核心实现">12.4 每周无AI核心实现</h3>
+<div class="table-wrap"><table><thead><tr><th>周次</th><th>必须实现</th></tr></thead><tbody><tr><td>Week 0</td><td>Attention、SFT mask、Checkpoint、DPO loss</td></tr>
+<tr><td>第1周</td><td><code>agent_step</code>、工具解析、状态比较</td></tr>
+<tr><td>第2周</td><td>SFT mask、collator、单 batch 追踪</td></tr>
+<tr><td>第3周</td><td>sequence log-prob、DPO loss</td></tr>
+<tr><td>第4周</td><td>reward、GRPO advantage、reset 测试</td></tr>
+<tr><td>第5周</td><td>Checkpoint 校验、manifest、回归比较</td></tr>
+<tr><td>第6周</td><td>任意两个核心函数空白实现 + 完整数据流讲解</td></tr></tbody></table></div>
+<p>如果一个核心函数离开 AI 就无法解释输入、shape、mask、梯度和边界条件，则该功能不算学会。</p>
+<h2 id="十三-实验记录模板">十三、实验记录模板</h2>
+<pre><code class="language-markdown">### EXP-XXX
 
-- 日期：
-- Git commit：
-- 模型：
-- 数据版本：
-- GPU：
-- 训练方法：SFT / DPO / RM / GRPO
-- 关键超参数：
-- 随机种子：
-- 运行时长：
-- 费用：
-- 核心指标：
-- 主要 badcase：
+- 问题：
+- 假设：
+- 唯一主要变量：
+- 代码 commit：
+- 数据 manifest：
+- 模型与 revision：
+- 环境与 GPU：
+- 训练配置：
+- 主要指标：
+- 保护指标：
+- 结果：
+- 异常与失败：
 - 结论：
-- 下一步只改变的变量：
-</code></pre>
-<h2 id="九-求职展示方式">九、求职展示方式</h2>
-<p>项目介绍不要停留在“使用过某个框架”，而应表达为：</p>
-<blockquote>
-<p>我基于 tau2-bench Retail 和 AReaL 现成训练数据搭建了一个多轮工具智能体后训练与实验系统，完成 Qwen3 工具调用适配、分组防泄漏切分、QLoRA SFT、失败轨迹 DPO、可验证奖励实验和 vLLM 部署。针对 16GB 本地显存限制，我建立了本地冒烟、checkpoint 恢复、Docker 化云端正式训练和统一回归的配置驱动流水线，并用独立 Retail held-out 与 VitaBench 中文 OOD 评测区分同域记忆和可迁移工具推理能力。</p>
-</blockquote>
-<p>更完整的项目表达是：</p>
-<blockquote>
-<p>AReaL 的单条 SFT 样本对应一个 assistant turn，因此我没有随机按行切分，而是按 source dialog 和 scenario 隔离 SFT 数据，并按 task 与 database snapshot 隔离 RL 环境。训练流水线能够记录代码、数据、模型和环境版本，支持中断恢复，并在每个 checkpoint 上运行同一套动作、状态、政策和沟通评测。随后我从 SFT 真实失败轨迹构造偏好对完成 DPO，并在稳定环境子集上验证小规模 RLVR；所有训练决策冻结后，再使用中文 VitaBench 检验跨语言、跨领域和跨工具协议迁移。</p>
-</blockquote>
-<p>重点展示五类能力：</p>
-<ol>
-<li><strong>数据能力</strong>：如何审计现成数据、按 SFT dialog/scenario 与 RL database 防泄漏切分、从真实失败构造偏好数据，以及消融证明了什么。</li>
-<li><strong>算法能力</strong>：SFT、DPO 各自解决了什么问题；如何检查能力回归；GRPO 若有效，说明其额外收益与代价，若失败，说明停止依据。</li>
-<li><strong>评测能力</strong>：如何分析 Agent 轨迹、校准自动裁判并避免只展示少数正向案例。</li>
-<li><strong>迭代能力</strong>：如何从失败归因进入 case mining、数据补充、增量训练和回归评测。</li>
-<li><strong>工程能力</strong>：如何在有限显存和预算下完成版本锁定、配置驱动训练、checkpoint 恢复、Docker 化云端复现、统一评测与基础部署。</li>
-</ol>
-<p>对应求职岗位可以优先考虑：</p>
-<ul>
-<li>垂域大模型后训练算法工程师（应用模型 / Agent 方向）。</li>
-<li>智能体算法工程师（训练 / 策略优化方向）。</li>
-<li>智能体后训练算法工程师，作为冲刺岗位。</li>
-<li>模型效果或大模型评测算法工程师，但必须能进入下一轮训练闭环。</li>
-</ul>
-<p>不把普通 Prompt / RAG 应用岗位、纯后训练数据岗位或纯测试执行岗位作为职责升级；是否值得跳槽，以能否亲自运行训练、修改数据配比并参与模型版本决策为准。</p>
-<h2 id="十-ai-时代的代码学习方法">十、AI 时代的代码学习方法</h2>
-<h3 id="10-1-基本原则">10.1 基本原则</h3>
-<p>不再把“从空文件手写几百行代码”当作学习目标。Codex、Claude 等编程 Agent 可以承担大量实现工作，但学习者必须拥有设计权、审查权和最终判断权。</p>
-<p>这里不应简单理解为“只手写 20%”。代码行数不是有效指标：几百行配置和胶水代码的学习价值，可能低于亲手实现几十行 DPO loss。真正应该关注的是，最有迁移价值的核心决策和算法逻辑是否由自己完成。</p>
-<blockquote>
-<p>把困难保留在能够迁移的部分，把重复劳动交给 AI。</p>
-</blockquote>
-<p>在本项目中，AI 的角色是高产的实现工程师，自己的角色是技术负责人和实验负责人。AI 可以生成约 70% 的项目代码，但自己必须理解和验收 100% 的关键路径，并把至少 40% 的学习时间投入主动思考、核心实现、实验诊断和无 AI 复盘。</p>
-<h3 id="10-2-当前最需要补齐的能力">10.2 当前最需要补齐的能力</h3>
-<p>已有教育大模型业务、数据和评测经验，因此短板不是 Python 打字速度，而是训练机制和实验判断：</p>
-<ul>
-<li>数据如何经过 tokenizer、collator、mask 进入 loss。</li>
-<li>SFT、DPO、奖励模型和 GRPO 之间的逻辑关系。</li>
-<li>训练曲线正常时，如何发现数据或实现中的静默错误。</li>
-<li>如何区分训练指标改善与真实任务能力改善。</li>
-<li>如何根据 badcase 提出假设并设计控制变量实验。</li>
-<li>如何解释 OOM、NaN、输出坍缩、reward hacking 等问题。</li>
-</ul>
-<p>因此，不需要从零重写 TRL、AReaL、OpenRLHF 或 vLLM，但必须亲手实现和验证每种方法最核心的机制。</p>
-<h3 id="10-3-双轨学习结构">10.3 双轨学习结构</h3>
-<p>六周同时维护两个目录：一个用于原理学习，一个用于正式作品。</p>
-<pre><code class="language-text">post_training_project/
-├── labs/                       # 原理轨：核心代码自己实现
-│   ├── 00_minimind_lite/
-│   ├── 01_sft_mask_and_loss.py
-│   ├── 02_lora_forward.py
-│   ├── 03_dpo_loss.py
-│   ├── 04_reward_model_loss.py
-│   ├── 05_grpo_advantage.py
-│   └── 06_agent_state_machine.py
-└── project/                    # 工程轨：使用成熟框架和 AI 加速
-    ├── configs/
-    ├── scripts/
-    ├── src/
-    ├── tests/
-    ├── results/
-    └── README.md
-</code></pre>
-<h4 id="原理轨-labs">原理轨：<code>labs/</code></h4>
-<p>目标不是生产可用，而是代码短小、可以手工验证、每行都能解释。尽量不依赖高层 Trainer，每个练习控制在 30～150 行，只实现当前算法的关键机制。</p>
-<h4 id="工程轨-project">工程轨：<code>project/</code></h4>
-<p>使用 TRL、AReaL/AEnvironment、vLLM 等成熟工具，让 AI 加速项目骨架、训练脚本、日志、测试和文档。重点训练系统整合、实验设计、结果分析和交付能力。</p>
-<p>最终同时展示 <code>labs/</code> 和 <code>project/</code>：前者证明理解原理，后者证明能够完成真实工程。</p>
-<h3 id="10-4-ai-辅助的四个级别">10.4 AI 辅助的四个级别</h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>级别</th>
-<th>AI 提供的帮助</th>
-<th>适用场景</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>L1：提示</td>
-<td>提问、资料方向、概念提示，不给代码答案</td>
-<td>第一次学习核心原理</td>
-</tr>
-<tr>
-<td>L2：骨架</td>
-<td>接口、伪代码、测试，核心函数留空</td>
-<td>mask、DPO loss、reward function</td>
-</tr>
-<tr>
-<td>L3：实现</td>
-<td>提供完整实现，由自己审查和修改</td>
-<td>普通业务逻辑、评测与分析代码</td>
-</tr>
-<tr>
-<td>L4：代理</td>
-<td>自动创建文件、运行、修复、重构和整理</td>
-<td>工程脚手架、日志、文档和重复工作</td>
-</tr>
-</tbody>
-</table></div>
-<p>第一次学习核心算法时最多使用 L1/L2；已经理解或学习价值较低的工作可以使用 L3/L4。</p>
-<p>推荐使用类似提示：</p>
-<pre><code class="language-text">请搭建完整代码骨架和单元测试，但不要实现 compute_dpo_loss。
-只提供函数签名、输入输出说明、张量形状和测试用例，核心函数由我自己完成。
-</code></pre>
-<p>这种模式可以概括为：AI 写骨架，自己写心脏。</p>
-<h3 id="10-5-可以直接交给-ai-的工作">10.5 可以直接交给 AI 的工作</h3>
-<ul>
-<li class="task-item"><input type="checkbox" data-task-id="task-147" aria-label="完成任务"> 创建项目目录和配置文件。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-148" aria-label="完成任务"> 实现命令行参数、日志和 checkpoint 管理。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-149" aria-label="完成任务"> 编写常规数据读取和格式转换代码。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-150" aria-label="完成任务"> 生成 TRL Trainer 的调用框架。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-151" aria-label="完成任务"> 编写 vLLM 启动和压测脚本。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-152" aria-label="完成任务"> 生成 Dockerfile、<code>.dockerignore</code> 和容器启动脚本初稿。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-153" aria-label="完成任务"> 生成指标统计、画图和结果导出代码。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-154" aria-label="完成任务"> 补充单元测试脚手架、类型标注和注释。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-155" aria-label="完成任务"> 重构重复代码并生成 README 初稿。</li>
-</ul>
-<p>这些工作可以让 AI 直接创建和修改文件，不需要为了练习打字而重复手写。</p>
-<h3 id="10-6-必须由自己掌控的工作">10.6 必须由自己掌控的工作</h3>
-<ul>
-<li class="task-item"><input type="checkbox" data-task-id="task-156" aria-label="完成任务"> 定义 SFT 数据格式和 label mask。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-157" aria-label="完成任务"> 制定 chosen / rejected 偏好对的构造原则。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-158" aria-label="完成任务"> 理解并独立实现一次最小版 DPO loss。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-159" aria-label="完成任务"> 设计奖励函数、奖励权重和投机检测方法。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-160" aria-label="完成任务"> 决定 GRPO 中各项 reward 的组合方式。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-161" aria-label="完成任务"> 定义工具协议、Agent 状态转换和任务终止条件。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-162" aria-label="完成任务"> 定义任务成功率和各项评测指标。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-163" aria-label="完成任务"> 划分训练集与评测集并检查数据泄漏。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-164" aria-label="完成任务"> 确定每组实验的控制变量并解释实验结果。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-165" aria-label="完成任务"> 决定基础镜像与依赖版本，亲自验证 GPU 可见性、volume 持久化、checkpoint 恢复和凭证边界。</li>
-</ul>
-<p>这些部分可以让 AI 提供备选方案和代码审查，但不能把最终决策交给 AI。</p>
-<h3 id="10-7-各阶段的-ai-分工">10.7 各阶段的 AI 分工</h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>阶段</th>
-<th>AI 主要负责</th>
-<th>自己必须掌控</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>SFT</td>
-<td>训练脚本、配置、日志和测试框架</td>
-<td>数据格式、mask、LoRA 参数和评测</td>
-</tr>
-<tr>
-<td>DPO</td>
-<td>TRL 接入、训练运行和结果整理</td>
-<td>偏好对构造、DPO loss 和负样本质量</td>
-</tr>
-<tr>
-<td>奖励模型</td>
-<td>训练框架、统计和可视化</td>
-<td>评分标准、人工一致性和数据偏差</td>
-</tr>
-<tr>
-<td>GRPO</td>
-<td>Trainer 接入、云端脚本和日志整理</td>
-<td>reward function、投机检测和曲线解释</td>
-</tr>
-<tr>
-<td>Agent</td>
-<td>tau2适配层、轨迹落盘、故障注入和测试脚手架</td>
-<td>policy、状态变更、确认规则、环境复位、异常设计和任务终止条件</td>
-</tr>
-<tr>
-<td>Docker</td>
-<td>Dockerfile 与启动脚本初稿、常规语法检查</td>
-<td>镜像版本、GPU/CUDA兼容、挂载与持久化、凭证安全和重建验证</td>
-</tr>
-<tr>
-<td>vLLM</td>
-<td>部署、压测和报告脚本</td>
-<td>压测方案、指标含义和瓶颈分析</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="10-8-每个功能的五步学习循环">10.8 每个功能的五步学习循环</h3>
-<h4 id="第一步-无-ai-设计-15-分钟">第一步：无 AI 设计 15 分钟</h4>
-<p>开始写代码前，先独立写清楚：</p>
-<ul>
-<li>输入和输出是什么。</li>
-<li>核心数据结构是什么。</li>
-<li>模块之间如何传递数据。</li>
-<li>如何判断实现正确。</li>
-<li>哪些地方可能发生静默错误。</li>
-</ul>
-<p>只需写设计和伪代码，不要求直接写完整实现。</p>
-<h4 id="第二步-让-ai-实现第一版">第二步：让 AI 实现第一版</h4>
-<p>把设计文档、接口、验收标准和目标文件告诉 AI，让 AI 创建代码、运行最小测试并修复显性错误。不要只给一句“帮我实现 DPO”，而要明确数据格式、边界条件和验收指标。</p>
-<h4 id="第三步-逐文件审查">第三步：逐文件审查</h4>
-<p>对每个关键文件至少回答：</p>
-<ul>
-<li>这段代码为什么存在？</li>
-<li>输入输出张量的形状是什么？</li>
-<li>哪些参数决定显存和训练速度？</li>
-<li>删除或修改关键代码会发生什么？</li>
-<li>哪些错误不会直接触发异常，却会破坏实验结论？</li>
-</ul>
-<p>如果回答不出来，就让 AI 解释局部代码并结合断点、打印或最小样例验证，不能直接跳过。</p>
-<h4 id="第四步-故意制造错误">第四步：故意制造错误</h4>
-<p>主动构造至少一个错误，检查评测和测试能否发现，例如：</p>
-<ul>
-<li>将 SFT 的 loss mask 设置错误。</li>
-<li>交换一部分 DPO 的 chosen 和 rejected。</li>
-<li>给奖励函数留下容易刷分的漏洞。</li>
-<li>构造非法工具参数或不存在的工具。</li>
-<li>制造重复调用和无法终止的 Agent 路径。</li>
-<li>改变压测并发数，观察指标是否符合预期。</li>
-</ul>
-<p>能够发现错误比第一次就生成“看起来正确”的代码更有学习价值。</p>
-<h4 id="第五步-第二天无-ai-复述">第五步：第二天无 AI 复述</h4>
-<p>不看项目代码，独立完成以下内容：</p>
-<ul>
-<li>画出当前模块的数据流。</li>
-<li>解释核心算法解决的问题。</li>
-<li>说明昨天出现的 bug 和定位过程。</li>
-<li>复述实验结论以及证据。</li>
-<li>说明下一组实验只改变哪个变量。</li>
-</ul>
-<p>复述不清楚的部分，重新进入第三步，而不是继续堆叠新功能。</p>
-<h3 id="10-9-25-分钟分级求助规则">10.9 25 分钟分级求助规则</h3>
-<p>完全依赖 AI 会损害主动思考，但独自卡住数小时同样低效。核心问题采用分级求助：</p>
-<ol>
-<li>先独立分析和编码 25 分钟，写下至少一个假设。</li>
-<li>仍然卡住时，只向 AI 请求提示或排查方向，不要完整答案。</li>
-<li>再尝试 20 分钟，并用最小输入验证假设。</li>
-<li>依旧无法解决时，让 AI 指出问题位置或提供伪代码。</li>
-<li>最后才查看完整实现。</li>
-<li>理解后关闭答案，重新独立完成核心函数或修复过程。</li>
-</ol>
-<p>如果问题只是依赖安装、API 参数或普通工程错误，不必坚持 25 分钟，可以直接使用 AI 或查阅文档。这个规则主要用于具有迁移价值的算法和诊断问题。</p>
-<h3 id="10-10-每周必须亲自实现的最小练习">10.10 每周必须亲自实现的最小练习</h3>
-<p>不需要重写生产框架，但每周要完成一个小型、可解释的手写练习：</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>周次</th>
-<th>最小手写练习</th>
-<th style="text-align:right">建议规模</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Week 0</td>
-<td>MiniMind-Lite 模型、训练循环、SFT mask、checkpoint 与 DPO loss</td>
-<td style="text-align:right">核心实现 400～700 行</td>
-</tr>
-<tr>
-<td>第 1 周</td>
-<td>Agent 状态转换、轨迹 schema 和分层评测</td>
-<td style="text-align:right">50～120 行</td>
-</tr>
-<tr>
-<td>第 2 周</td>
-<td>SFT label mask 和一个最小 data collator</td>
-<td style="text-align:right">30～80 行</td>
-</tr>
-<tr>
-<td>第 3 周</td>
-<td>简化 DPO loss、执行评分器和裁判一致性统计</td>
-<td style="text-align:right">60～120 行</td>
-</tr>
-<tr>
-<td>第 4 周</td>
-<td>GRPO reward function 与单元测试</td>
-<td style="text-align:right">50～100 行</td>
-</tr>
-<tr>
-<td>第 5 周</td>
-<td>checkpoint恢复校验、容器持久化、实验manifest和回归对比工具</td>
-<td style="text-align:right">60～140 行</td>
-</tr>
-<tr>
-<td>第 6 周</td>
-<td>从轨迹与压测结果生成综合指标</td>
-<td style="text-align:right">40～100 行</td>
-</tr>
-</tbody>
-</table></div>
-<p>手写练习的目的不是替代 TRL、AReaL、OpenRLHF 或 vLLM，而是建立足够的底层理解，以便审查 AI 生成的正式实现。</p>
-<h3 id="10-11-每周时间分配">10.11 每周时间分配</h3>
-<p>每周 12～15 小时建议分配如下：</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>活动</th>
-<th style="text-align:right">时间</th>
-<th>AI 使用原则</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>原理、公式和数据流</td>
-<td style="text-align:right">2 小时</td>
-<td>先独立学习，AI 用于答疑</td>
-</tr>
-<tr>
-<td>最小核心实现</td>
-<td style="text-align:right">2.5～3 小时</td>
-<td>使用 L1/L2，核心函数自己写</td>
-</tr>
-<tr>
-<td>正式项目建设</td>
-<td style="text-align:right">4～4.5 小时</td>
-<td>使用 L3/L4 加速</td>
-</tr>
-<tr>
-<td>实验与错误诊断</td>
-<td style="text-align:right">2.5～3 小时</td>
-<td>先形成假设，再让 AI 协助验证</td>
-</tr>
-<tr>
-<td>无 AI 复盘</td>
-<td style="text-align:right">1 小时</td>
-<td>不看代码，独立讲解和重画流程</td>
-</tr>
-</tbody>
-</table></div>
-<p>未来半年暂不面试，因此当前六周不安排系统性 LeetCode。目标是确保每周都同时发生“主动生成、工程交付、实验诊断、无 AI 核心实现”四种学习活动。</p>
-<h3 id="10-12-是否真正学会的验收标准">10.12 是否真正学会的验收标准</h3>
-<p>项目能运行只是最低标准。每周结束前，用以下问题检查自己：</p>
-<ul>
-<li class="task-item"><input type="checkbox" data-task-id="task-166" aria-label="完成任务"> 不看代码，能否画出完整数据流？</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-167" aria-label="完成任务"> 能否解释每个核心配置为什么这样设置？</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-168" aria-label="完成任务"> 给出一个 badcase，能否定位到可能出错的模块？</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-169" aria-label="完成任务"> AI 给出两种实现时，能否判断各自的优缺点？</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-170" aria-label="完成任务"> 修改一个条件后，能否独立调整实验方案？</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-171" aria-label="完成任务"> 能否说明训练指标改善为什么不一定意味着任务效果改善？</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-172" aria-label="完成任务"> 能否指出当前实验结论的局限性？</li>
-</ul>
-<p>如果其中三项以上无法回答，本周不应急于进入下一种训练算法，而应缩小任务重新验证。</p>
-<h3 id="10-13-防止沦为-ai-代码管理员-的红线">10.13 防止沦为“AI 代码管理员”的红线</h3>
-<p>出现以下情况时，应暂停新增功能：</p>
-<ul>
-<li>AI 修改了代码，但自己不知道修改了哪些关键逻辑。</li>
-<li>只能描述运行命令，不能描述数据如何流动。</li>
-<li>指标上涨，却不知道具体改善了哪类样本。</li>
-<li>训练失败时只会把错误日志继续发给 AI。</li>
-<li>同一问题换一种表述，就无法找到对应模块。</li>
-<li>无法判断 AI 生成的测试是否真的覆盖了核心风险。</li>
-</ul>
-<p>正确的目标不是脱离 AI 编程，而是即使由 AI 完成大部分实现，自己仍然能够对系统的正确性、实验结论和技术选择负责。</p>
-<h3 id="10-14-不需要从零重写的内容">10.14 不需要从零重写的内容</h3>
-<p>当前目标是大模型应用算法工程师（智能体、后训练与评测方向），而不是训练系统或推理引擎内核工程师，以下内容不应占用六周的主要时间：</p>
-<ul>
-<li>完整分布式训练框架。</li>
-<li>DeepSpeed、FSDP 的底层通信实现。</li>
-<li>vLLM 调度器和 KV Cache 管理器。</li>
-<li>CUDA Kernel 和算子优化。</li>
-<li>完整 LoRA、量化或优化器库。</li>
-<li>TRL / OpenRLHF Trainer 的生产级复刻。</li>
-<li>通用配置、日志和 checkpoint 框架。</li>
-</ul>
-<p>只需要理解它们在系统中的位置、关键参数和常见故障。将来如果明确转向训练系统工程师或推理优化工程师，再单独深入这些底层实现。</p>
-<h2 id="十一-半年后的社招面试准备">十一、半年后的社招面试准备</h2>
-<h3 id="11-1-当前决策">11.1 当前决策</h3>
-<p>目标是在 2027 年 1 月前后具备换工作的条件，因此不能等到半年后才开始面试准备。当前六周仍取消系统性 LeetCode 训练，把有限时间集中在 SFT、DPO、评测和 Agent 项目；第 7～10 周进入最低维护，第 11 周开始低频恢复，第 15 周进入模拟和试投，第 19 周开始正式投递。具体安排见 <a href="./%E5%8D%8A%E5%B9%B4%E6%8D%A2%E5%B7%A5%E4%BD%9C%E5%AD%A6%E4%B9%A0%E8%AE%A1%E5%88%92.md">半年换工作学习计划.md</a>。</p>
-<p>当前仍然保留后训练核心代码手写，因为这些练习同时服务算法理解、实验诊断和未来面试：</p>
-<ul>
-<li>SFT label mask 和 data collator。</li>
-<li>DPO loss。</li>
-<li>reward function。</li>
-<li>GRPO advantage。</li>
-<li>Agent 状态机和工具解析。</li>
-<li>评测指标和 JSONL 数据处理。</li>
-</ul>
-<p>如果公司出现明显不确定性，或者提前遇到优质机会，则从计划投递日向前倒推 8～10 周启动系统性面试准备，不机械等待预设周次。</p>
-<h3 id="11-2-为什么可以延后-leetcode">11.2 为什么可以延后 LeetCode</h3>
-<p>LeetCode 高频题的知识范围相对稳定，集中训练的恢复速度较快。前 8 周不系统刷题，是为了确保旗舰项目形成真实技术增量；从第 9 周开始逐步恢复，并在面试前 8～10 周集中完成题型覆盖、错题复现和模拟面试。</p>
-<p>但延后不等于永久取消。根据 2025～2026 年国内公开面经，大模型相关社招仍可能要求现场编码。未来正式准备时，一律按“现场不允许使用 AI、没有自动补全”处理。</p>
-<p>常见面试考察仍然分为三层：</p>
-<ol>
-<li>LeetCode 类算法题，验证基础代码能力。</li>
-<li>PyTorch 或项目局部实现，验证是否理解训练和 Agent 核心逻辑。</li>
-<li>项目深挖、实验设计和系统方案，这是社招最重要的部分。</li>
-</ol>
-<p>未来主投方向的准备优先级为：</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>岗位</th>
-<th style="text-align:right">LeetCode</th>
-<th style="text-align:right">项目核心代码</th>
-<th style="text-align:right">项目深挖</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>大模型后训练算法工程师</td>
-<td style="text-align:right">中</td>
-<td style="text-align:right">中高</td>
-<td style="text-align:right">很高</td>
-</tr>
-<tr>
-<td>大模型应用算法工程师</td>
-<td style="text-align:right">中</td>
-<td style="text-align:right">中</td>
-<td style="text-align:right">很高</td>
-</tr>
-<tr>
-<td>智能体算法工程师</td>
-<td style="text-align:right">中</td>
-<td style="text-align:right">中高</td>
-<td style="text-align:right">很高</td>
-</tr>
-<tr>
-<td>大模型评测算法工程师</td>
-<td style="text-align:right">低到中</td>
-<td style="text-align:right">中高</td>
-<td style="text-align:right">很高</td>
-</tr>
-<tr>
-<td>大模型推理优化工程师</td>
-<td style="text-align:right">中高</td>
-<td style="text-align:right">很高</td>
-<td style="text-align:right">高</td>
-</tr>
-</tbody>
-</table></div>
-<p>本计划以前四类岗位为目标，不按照推理内核岗位的 C++、CUDA 手撕强度准备。</p>
-<h3 id="11-3-正式面试期的准备比例">11.3 正式面试期的准备比例</h3>
-<p>以下比例在面试前 8～10 周启用，不占用当前六周后训练计划：</p>
-<ul>
-<li>60%：项目深挖、后训练原理和实验设计。</li>
-<li>20%：LeetCode Easy / Medium。</li>
-<li>15%：PyTorch 和项目核心代码手写。</li>
-<li>5%：Python、Linux、网络、SQL 等基础。</li>
-</ul>
-<p>LeetCode 的作用是避免因为代码基本功被直接淘汰；最终定级主要依赖项目深度、问题判断和落地能力。</p>
-<h3 id="11-4-半年时间路线">11.4 半年时间路线</h3>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>阶段</th>
-<th>主要目标</th>
-<th>LeetCode 安排</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>第 1～6 周</td>
-<td>完成 Agent 后训练旗舰项目主线</td>
-<td>不系统训练，保留项目核心代码手写</td>
-</tr>
-<tr>
-<td>第 7～10 周</td>
-<td>项目复现、消融、部署和公开交付</td>
-<td>每周 1 题，保持编码感觉</td>
-</tr>
-<tr>
-<td>第 11～14 周</td>
-<td>理论补齐、工作案例和简历</td>
-<td>每周 2 题，恢复高频题型</td>
-</tr>
-<tr>
-<td>第 15～18 周</td>
-<td>模拟面试和试投</td>
-<td>每周 3～4 题</td>
-</tr>
-<tr>
-<td>第 19～22 周</td>
-<td>正式投递</td>
-<td>每周约 5 题，并做错题复现</td>
-</tr>
-<tr>
-<td>第 23～26 周</td>
-<td>真实面试和针对性补强</td>
-<td>按反馈补题，每周 1～2 次模拟</td>
-</tr>
-</tbody>
-</table></div>
-<p>如果实际投递日期提前，则从计划投递日向前倒推 8～10 周启动系统性 LeetCode，不必机械等待到第 5 个月。</p>
-<h3 id="11-5-面试期的-leetcode-范围">11.5 面试期的 LeetCode 范围</h3>
-<p>正式启动面试准备后，先完成 40～50 道高频题，再扩充到 60～80 道。不追求刷题数量，重点覆盖题型和无提示复现。</p>
-<h4 id="必须覆盖">必须覆盖</h4>
-<ul>
-<li class="task-item"><input type="checkbox" data-task-id="task-173" aria-label="完成任务"> 数组与哈希。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-174" aria-label="完成任务"> 双指针和滑动窗口。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-175" aria-label="完成任务"> 链表。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-176" aria-label="完成任务"> 栈与队列。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-177" aria-label="完成任务"> 二叉树 BFS / DFS。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-178" aria-label="完成任务"> 二分查找。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-179" aria-label="完成任务"> 堆与 Top-K。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-180" aria-label="完成任务"> 区间与排序。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-181" aria-label="完成任务"> 回溯。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-182" aria-label="完成任务"> 基础动态规划。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-183" aria-label="完成任务"> 图的 BFS / DFS。</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-184" aria-label="完成任务"> 时间与空间复杂度分析。</li>
-</ul>
-<h4 id="暂不重点投入">暂不重点投入</h4>
-<ul>
-<li>极难动态规划。</li>
-<li>冷门数学和字符串算法。</li>
-<li>复杂竞赛技巧。</li>
-<li>大量 LeetCode Hard。</li>
-</ul>
-<p>除非后续明确投递基础模型研究、字节核心算法或推理系统岗位，否则不提高这部分优先级。</p>
-<h3 id="11-6-算法题现场标准">11.6 算法题现场标准</h3>
-<p>每道题按真实面试流程训练：</p>
-<ol>
-<li>先复述题目并确认输入、输出和边界条件。</li>
-<li>5 分钟内给出基础思路和复杂度。</li>
-<li>20～30 分钟内完成可运行代码。</li>
-<li>使用空输入、单元素、重复元素和极端情况进行检查。</li>
-<li>口头解释时间复杂度和空间复杂度。</li>
-<li>写完后再运行测试，不依赖反复试错拼出答案。</li>
-</ol>
-<p>出现以下情况不算掌握：</p>
-<ul>
-<li>看过题解后感觉理解，但第二天无法独立写出。</li>
-<li>只能在 LeetCode 函数模板中完成，ACM 输入输出就不会写。</li>
-<li>主流程正确，但频繁遗漏空值、越界和重复元素。</li>
-<li>无法说明为什么选择当前数据结构。</li>
-</ul>
-<h3 id="11-7-当前六周必须独立手写的核心函数">11.7 当前六周必须独立手写的核心函数</h3>
-<p>正式面试前，以下函数需要在没有 AI 的情况下独立完成：</p>
-<pre><code class="language-python">build_sft_labels_and_mask(...)
-compute_dpo_loss(...)
-compute_reward(...)
-normalize_grpo_advantage(...)
-agent_step(...)
-evaluate_tool_call(...)
-evaluate_trajectory(...)
-mine_failure_cases(...)
-</code></pre>
-<p>同时完成三个综合练习。这些练习当前用于理解项目，将来可以直接转化为现场面试题：</p>
-<ol>
-<li>使用 PyTorch 实现简化版 Multi-Head Attention。</li>
-<li>实现包含异常处理、最大步数和终止条件的 Agent 状态机。</li>
-<li>给定模型输出 JSONL，统计工具选择准确率、参数准确率和任务成功率。</li>
-</ol>
-<p>重点不在生产级完整性，而在接口清晰、张量形状正确、边界条件完整、能够解释实现选择。</p>
-<h3 id="11-8-当前六周无-ai-核心实现计划">11.8 当前六周无 AI 核心实现计划</h3>
-<p>该子计划已经计入每周 12～15 小时。当前不安排通用算法题，所有无 AI 编码时间都投入后训练关键路径。</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>周次</th>
-<th>无 AI 核心实现</th>
-<th>主动制造的错误</th>
-<th>周末技术复盘</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Week 0</td>
-<td>MiniMind-Lite 模型 forward、train_step、SFT mask、checkpoint、DPO loss 与测试</td>
-<td>causal mask 移除、mask 错位、忘记 zero_grad、只恢复模型、chosen/rejected 交换</td>
-<td>解释 Transformer → pretrain → SFT → DPO 与原生循环 → TRL/PEFT 的迁移边界</td>
-</tr>
-<tr>
-<td>第 1 周</td>
-<td>tau2适配层、分组切分、轨迹schema与状态分层评测</td>
-<td>非法参数、数据泄漏、恢复状态错误</td>
-<td>解释Retail policy、数据切分、状态变化和训练评测数据流</td>
-</tr>
-<tr>
-<td>第 2 周</td>
-<td>SFT label mask、data collator</td>
-<td>mask 错位、特殊 Token 未屏蔽</td>
-<td>解释 Base → SFT 第一轮数据闭环</td>
-</tr>
-<tr>
-<td>第 3 周</td>
-<td>简化 DPO loss、执行评分器</td>
-<td>chosen/rejected 交换、裁判偏差</td>
-<td>对比规则、执行验证、LLM和人工评分</td>
-</tr>
-<tr>
-<td>第 4 周</td>
-<td>GRPO advantage、环境 reset 与奖励单测</td>
-<td>reward hacking、状态串扰、组内方差过小</td>
-<td>解释 reward、advantage、KL 和停止门槛</td>
-</tr>
-<tr>
-<td>第 5 周</td>
-<td>checkpoint恢复校验、实验manifest、容器持久化和回归对比工具</td>
-<td>optimizer未恢复、随机种子漂移、volume漏挂、产物版本错配</td>
-<td>解释本地到云端的 Docker 训练复现链路与第二轮数据飞轮</td>
-</tr>
-<tr>
-<td>第 6 周</td>
-<td>Multi-Head Attention、轨迹/压测综合统计</td>
-<td>shape 错误、统计口径错误</td>
-<td>45～60 分钟完整项目技术复盘</td>
-</tr>
-</tbody>
-</table></div>
-<p>每周固定节奏：</p>
-<ul>
-<li>2 次 × 45～60 分钟：无 AI 核心函数实现。</li>
-<li>1 次 × 45 分钟：主动制造错误并独立形成诊断假设。</li>
-<li>1 次 × 45 分钟：项目技术复盘，可与周复盘合并。</li>
-</ul>
-<h3 id="11-9-项目深挖问题清单">11.9 项目深挖问题清单</h3>
-<p>每周都需要更新以下问题的答案，不要等到第六周集中背诵：</p>
-<ul>
-<li class="task-item"><input type="checkbox" data-task-id="task-185" aria-label="完成任务"> 项目解决了什么真实问题，为什么值得使用大模型？</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-186" aria-label="完成任务"> 数据从哪里来，如何清洗、采样、去重和划分？</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-187" aria-label="完成任务"> 为什么选择当前基座模型和训练方法？</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-188" aria-label="完成任务"> SFT、DPO 分别改善了什么？GRPO 若开展，结果有效或停止的证据是什么？</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-189" aria-label="完成任务"> 失败过哪些方案，如何判断失败原因？</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-190" aria-label="完成任务"> 如何检查数据泄漏、reward hacking 和评测偏差？</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-191" aria-label="完成任务"> 指标上涨是否对应真实用户价值？</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-192" aria-label="完成任务"> SFT 数据配比和 DPO 负样本类型分别带来了什么变化？</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-193" aria-label="完成任务"> 垂域能力提升是否破坏非目标场景、格式稳定性或安全边界？</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-194" aria-label="完成任务"> 为什么没有给项目增加多模态，当前最关键的能力缺口是什么？</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-195" aria-label="完成任务"> 推理延迟、吞吐量、显存和成本是多少？</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-196" aria-label="完成任务"> 如果数据扩大十倍或流量扩大十倍，系统哪里先出问题？</li>
-<li class="task-item"><input type="checkbox" data-task-id="task-197" aria-label="完成任务"> 如果重新做一次，哪些技术决策会改变？</li>
-</ul>
-<h3 id="11-10-第六周项目验收标准">11.10 第六周项目验收标准</h3>
-<p>当前不做以 LeetCode 为中心的模拟面试，第六周进行一次无 AI 项目验收，按 100 分评分：</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>模块</th>
-<th style="text-align:right">分值</th>
-<th>及格要求</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>业务问题与项目决策</td>
-<td style="text-align:right">20</td>
-<td>讲清Retail场景、现成数据取舍、工程优先级、指标和边界</td>
-</tr>
-<tr>
-<td>数据与实验设计</td>
-<td style="text-align:right">20</td>
-<td>讲清分组切分、防泄漏、数据版本、消融、迁移和失败证据</td>
-</tr>
-<tr>
-<td>后训练原理</td>
-<td style="text-align:right">20</td>
-<td>能解释数据流、loss、reward 和方法关系</td>
-</tr>
-<tr>
-<td>项目核心代码</td>
-<td style="text-align:right">20</td>
-<td>核心函数能够独立实现、测试并解释</td>
-</tr>
-<tr>
-<td>实验与错误诊断</td>
-<td style="text-align:right">15</td>
-<td>能根据异常形成假设并设计验证实验</td>
-</tr>
-<tr>
-<td>沟通与结构</td>
-<td style="text-align:right">5</td>
-<td>先结论后证据，表达有层次</td>
-</tr>
-</tbody>
-</table></div>
-<p>低于 70 分时，不继续扩展新知识点，优先修复最低分模块。达到 80 分以上，说明当前阶段的后训练能力建设合格，但不等同于已完成社招准备；LeetCode 和正式模拟面试在投递前 8～10 周另行启动。</p>
-<h2 id="十二-资料链接">十二、资料链接</h2>
-<ul>
-<li><a href="https://github.com/sierra-research/tau2-bench">tau2-bench</a></li>
-<li><a href="https://huggingface.co/datasets/inclusionAI/AReaL-tau2-data">AReaL-tau2-data</a></li>
-<li><a href="https://github.com/inclusionAI/AReaL">AReaL</a></li>
-<li><a href="https://github.com/inclusionAI/AEnvironment">AEnvironment</a></li>
-<li><a href="https://github.com/meituan-longcat/vitabench">VitaBench</a></li>
-<li><a href="https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf">NVIDIA RTX Blackwell GPU Architecture</a></li>
-<li><a href="https://pytorch.org/blog/pytorch-2-7/">PyTorch 2.7 Release</a></li>
-<li><a href="https://pytorch.org/blog/pytorch-2-12-release-blog/">PyTorch 2.12 Release</a></li>
-<li><a href="https://huggingface.co/docs/trl/main/index">TRL Documentation</a></li>
-<li><a href="https://huggingface.co/docs/trl/sft_trainer">TRL SFTTrainer</a></li>
-<li><a href="https://huggingface.co/docs/trl/main/dpo_trainer">TRL DPOTrainer</a></li>
-<li><a href="https://huggingface.co/docs/trl/reward_trainer">TRL RewardTrainer</a></li>
-<li><a href="https://huggingface.co/docs/trl/grpo_trainer">TRL GRPOTrainer</a></li>
-<li><a href="https://github.com/openrlhf/openrlhf">OpenRLHF</a></li>
-<li><a href="https://docs.vllm.ai/en/latest/benchmarking/cli/">vLLM Benchmark CLI</a></li>
-<li><a href="https://docs.docker.com/get-started/docker-overview/">Docker Overview</a></li>
-<li><a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/docker-specialized.html">NVIDIA Container Toolkit：Docker GPU 配置</a></li>
-<li><a href="https://www.autodl.com/home">AutoDL</a></li>
-<li><a href="https://origincloud.com.cn/market">趋动云算力市场</a></li>
-<li><a href="https://developers.openai.com/api/docs/guides/code-generation#use-codex">OpenAI Code Generation：Use Codex</a></li>
-<li><a href="https://developers.openai.com/cookbook/examples/codex/secure_quality_gitlab#wrapping-up">OpenAI Codex 工程实践：校验与约束</a></li>
-<li><a href="https://www.nowcoder.com/discuss/863890669662674944">百度大模型 RL 后训练面经</a></li>
-<li><a href="https://www.nowcoder.com/feed/main/detail/0bb4d585f05b4096bdd4919911d28353">字节大模型算法岗面经</a></li>
-<li><a href="https://www.nowcoder.com/discuss/882573284426932224">快手大模型与 AI 应用面经汇总</a></li>
-<li><a href="https://jishuzhan.net/article/1963135061307998209">京东科技大模型 RAG 岗面经</a></li>
-<li><a href="https://www.nowcoder.com/discuss/736868736837173248">大模型推理引擎与 AI Infra 面经</a></li>
-</ul>
-</article>
+- 下一步：继续 / 停止 / 换方法</code></pre>
+<h2 id="十四-六周技术验收">十四、六周技术验收</h2>
+<p>按 100 分评分：</p>
+<div class="table-wrap"><table><thead><tr><th>模块</th><th style="text-align:right">分值</th><th>及格要求</th></tr></thead><tbody><tr><td>数据与切分</td><td style="text-align:right">15</td><td>能解释分组切分、manifest和泄漏检查</td></tr>
+<tr><td>SFT</td><td style="text-align:right">15</td><td>能解释mask、collator、QLoRA和训练曲线</td></tr>
+<tr><td>DPO</td><td style="text-align:right">15</td><td>能解释偏好数据、log-prob、reference和beta</td></tr>
+<tr><td>GRPO</td><td style="text-align:right">15</td><td>能解释reward、advantage、KL、reset和风险</td></tr>
+<tr><td>Agent评测</td><td style="text-align:right">15</td><td>能区分动作、状态、政策和沟通质量</td></tr>
+<tr><td>训练工程</td><td style="text-align:right">15</td><td>能完成Checkpoint、Docker和云端复现</td></tr>
+<tr><td>独立编码与诊断</td><td style="text-align:right">10</td><td>能无AI实现核心函数并定位故障</td></tr></tbody></table></div>
+<ul><li>低于 70 分：只补最低分模块，不启动正式数据生产。</li>
+<li>70～79 分：可以进入半年项目，但先使用小规模数据。</li>
+<li>80 分以上：达到正式项目启动条件。</li></ul>
+<p>通过技术验收不等于已经形成简历项目，也不等于完成社招准备。</p>
+<h2 id="十五-停止清单">十五、停止清单</h2>
+<p>六周内不做：</p>
+<ul><li>8B及以上正式训练。</li>
+<li>全量 AReaL 数据训练。</li>
+<li>大规模异步 RL。</li>
+<li>独立奖励模型。</li>
+<li>多 GPU 或训练系统优化。</li>
+<li>多模态 Agent。</li>
+<li>VitaBench 正式数据生成和模型训练。</li>
+<li>完整 Demo、榜单、论文式报告或开源传播。</li>
+<li>系统刷 LeetCode。</li></ul>
+<p>遇到新技术时，只有它能解除当前实验的明确阻塞，才进入本计划。</p>
+<h2 id="十六-资料">十六、资料</h2>
+<ul><li><a href="https://github.com/jingyaogong/minimind" target="_blank" rel="noopener noreferrer">MiniMind</a></li>
+<li><a href="https://github.com/sierra-research/tau2-bench" target="_blank" rel="noopener noreferrer">tau2-bench</a></li>
+<li><a href="https://huggingface.co/datasets/inclusionAI/AReaL-tau2-data" target="_blank" rel="noopener noreferrer">AReaL-tau2-data</a></li>
+<li><a href="https://github.com/inclusionAI/AReaL" target="_blank" rel="noopener noreferrer">AReaL</a></li>
+<li><a href="https://github.com/inclusionAI/AEnvironment" target="_blank" rel="noopener noreferrer">AEnvironment</a></li>
+<li><a href="https://huggingface.co/docs/trl/sft_trainer" target="_blank" rel="noopener noreferrer">TRL SFTTrainer</a></li>
+<li><a href="https://huggingface.co/docs/trl/main/dpo_trainer" target="_blank" rel="noopener noreferrer">TRL DPOTrainer</a></li>
+<li><a href="https://huggingface.co/docs/trl/grpo_trainer" target="_blank" rel="noopener noreferrer">TRL GRPOTrainer</a></li>
+<li><a href="https://docs.docker.com/get-started/docker-overview/" target="_blank" rel="noopener noreferrer">Docker Overview</a></li>
+<li><a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/docker-specialized.html" target="_blank" rel="noopener noreferrer">NVIDIA Container Toolkit</a></li></ul></article>
 </div>
 <button class="back-top" id="back-top" type="button" aria-label="返回顶部">↑</button>
 <script>
 (() => {
-  const storageKey = 'post-training-six-week-plan-progress-v1';
-  const themeKey = 'post-training-six-week-plan-theme';
+  const storageKey = "post-training-six-week-plan-progress-v2";
+  const themeKey = 'learning-plan-theme';
   const boxes = [...document.querySelectorAll('input[data-task-id]')];
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (_) { saved = {}; }
@@ -2016,7 +672,7 @@ mine_failure_cases(...)
   function updateProgress() {
     let completed = 0;
     boxes.forEach(box => {
-      const done = Boolean(saved[box.dataset.taskId]);
+      const done = Boolean(saved[box.dataset.taskId]) || (box.defaultChecked && !(box.dataset.taskId in saved));
       box.checked = done;
       box.closest('li')?.classList.toggle('is-done', done);
       if (done) completed += 1;
@@ -2025,19 +681,20 @@ mine_failure_cases(...)
     const pct = total ? Math.round(completed * 100 / total) : 0;
     document.getElementById('progress-fill').style.width = pct + '%';
     document.getElementById('progress-text').textContent = `${completed} / ${total} 项 · ${pct}%`;
+    document.querySelector('.progress-track').setAttribute('aria-valuenow', String(pct));
   }
 
   boxes.forEach(box => box.addEventListener('change', () => {
-    if (box.checked) saved[box.dataset.taskId] = true;
-    else delete saved[box.dataset.taskId];
+    saved[box.dataset.taskId] = box.checked;
     localStorage.setItem(storageKey, JSON.stringify(saved));
     updateProgress();
   }));
 
   document.getElementById('reset').addEventListener('click', () => {
-    if (!confirm('确定清空这份六周计划的全部勾选进度吗？')) return;
+    if (!confirm('确定清空这份计划的全部勾选进度吗？')) return;
     saved = {};
-    localStorage.removeItem(storageKey);
+    boxes.forEach(box => { saved[box.dataset.taskId] = false; });
+    localStorage.setItem(storageKey, JSON.stringify(saved));
     updateProgress();
   });
 
@@ -2062,7 +719,7 @@ mine_failure_cases(...)
     tocLinks.forEach(link => { link.style.display = link.textContent.toLowerCase().includes(query) ? '' : 'none'; });
   });
 
-  const sectionMap = new Map(tocLinks.map(link => [link.getAttribute('href').slice(1), link]));
+  const sectionMap = new Map(tocLinks.map(link => [decodeURIComponent(link.hash.slice(1)), link]));
   const observer = new IntersectionObserver(entries => {
     const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top);
     if (!visible.length) return;
