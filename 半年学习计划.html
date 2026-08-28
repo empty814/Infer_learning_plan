@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="2026-07-15 → 2027-01-18 · Week 0 + 26 周 · VitaAgent-CN / 求职路线">
-<title>半年换工作学习计划</title>
+<meta name="description" content="2026-08-29 → 2027-03-14 · 2 周重启期 + 26 周 · VitaAgent-CN / 求职路线">
+<title>半年换工作学习计划（低摩擦重启版）</title>
 <style>
   * { box-sizing: border-box; }
   :root {
@@ -229,8 +229,8 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="title-group">
-      <h1 class="page-title">半年换工作学习计划</h1>
-      <div class="page-subtitle">2026-07-15 → 2027-01-18 · Week 0 + 26 周 · VitaAgent-CN / 求职路线</div>
+      <h1 class="page-title">半年换工作学习计划（低摩擦重启版）</h1>
+      <div class="page-subtitle">2026-08-29 → 2027-03-14 · 2 周重启期 + 26 周 · VitaAgent-CN / 求职路线</div>
     </div>
     <div class="actions">
       <a class="source-link" href="./六周大模型后训练学习计划.html">六周技术计划</a>
@@ -248,21 +248,25 @@
 <div class="layout">
   <aside class="sidebar">
     <div class="sidebar-head">
-      <div class="sidebar-title">文档目录 · 15 个章节</div>
+      <div class="sidebar-title">文档目录 · 16 个章节</div>
       <input class="toc-search" id="toc-search" type="search" placeholder="筛选目录…" aria-label="筛选目录">
     </div>
-    <nav class="toc" id="toc"><a class="toc-link level-2" href="#一-半年后的岗位定位">一、半年后的岗位定位</a>
+    <nav class="toc" id="toc"><a class="toc-link level-2" href="#零-tl-dr">零、TL;DR</a>
+<a class="toc-link level-2" href="#一-半年后的岗位定位">一、半年后的岗位定位</a>
 <a class="toc-link level-3" href="#1-1-主投岗位">1.1 主投岗位</a>
 <a class="toc-link level-3" href="#1-2-暂不主投">1.2 暂不主投</a>
 <a class="toc-link level-2" href="#二-半年结束时必须拥有的结果">二、半年结束时必须拥有的结果</a>
 <a class="toc-link level-3" href="#2-1-独立开源作品">2.1 独立开源作品</a>
+<a class="toc-link level-3" href="#2-1-1-mvp-必达">2.1.1 MVP 必达</a>
+<a class="toc-link level-3" href="#2-1-2-强结果">2.1.2 强结果</a>
 <a class="toc-link level-3" href="#2-2-工作经历材料">2.2 工作经历材料</a>
 <a class="toc-link level-3" href="#2-3-面试能力">2.3 面试能力</a>
-<a class="toc-link level-2" href="#三-week-0-26-周总体路线">三、Week 0 + 26 周总体路线</a>
-<a class="toc-link level-2" href="#四-准备期与第1阶段-后训练技术学习">四、准备期与第1阶段：后训练技术学习</a>
-<a class="toc-link level-3" href="#4-1-week-0">4.1 Week 0</a>
-<a class="toc-link level-3" href="#4-2-六周技术学习出口">4.2 六周技术学习出口</a>
-<a class="toc-link level-3" href="#4-3-六周不做">4.3 六周不做</a>
+<a class="toc-link level-2" href="#三-2-周重启期-26-周总体路线">三、2 周重启期 + 26 周总体路线</a>
+<a class="toc-link level-2" href="#四-重启期与第1阶段-后训练技术学习">四、重启期与第1阶段：后训练技术学习</a>
+<a class="toc-link level-3" href="#4-1-两周重启期">4.1 两周重启期</a>
+<a class="toc-link level-3" href="#4-2-week-0-原理启蒙">4.2 Week 0：原理启蒙</a>
+<a class="toc-link level-3" href="#4-3-六周技术学习出口">4.3 六周技术学习出口</a>
+<a class="toc-link level-3" href="#4-4-六周不做">4.4 六周不做</a>
 <a class="toc-link level-2" href="#五-第2阶段-vitaagent项目定义与数据试产-第7-10周">五、第2阶段：VitaAgent项目定义与数据试产（第7～10周）</a>
 <a class="toc-link level-3" href="#5-1-项目问题">5.1 项目问题</a>
 <a class="toc-link level-3" href="#5-2-数据和评测切分">5.2 数据和评测切分</a>
@@ -290,19 +294,26 @@
 <a class="toc-link level-2" href="#十-理论与独立编码">十、理论与独立编码</a>
 <a class="toc-link level-3" href="#10-1-理论清单">10.1 理论清单</a>
 <a class="toc-link level-3" href="#10-2-必须无ai实现">10.2 必须无AI实现</a>
-<a class="toc-link level-2" href="#十一-每周时间模板">十一、每周时间模板</a>
-<a class="toc-link level-3" href="#第1-6周-技术学习">第1～6周：技术学习</a>
-<a class="toc-link level-3" href="#第7-14周-正式项目和alpha">第7～14周：正式项目和Alpha</a>
-<a class="toc-link level-3" href="#第15-18周-项目深化与面试启动">第15～18周：项目深化与面试启动</a>
-<a class="toc-link level-3" href="#第19-26周-投递和面试">第19～26周：投递和面试</a>
+<a class="toc-link level-2" href="#十一-可持续执行机制">十一、可持续执行机制</a>
+<a class="toc-link level-3" href="#11-1-每次学习的固定流程">11.1 每次学习的固定流程</a>
+<a class="toc-link level-3" href="#11-2-三级完成标准">11.2 三级完成标准</a>
+<a class="toc-link level-3" href="#11-3-ai-使用边界">11.3 AI 使用边界</a>
+<a class="toc-link level-3" href="#11-4-每周时间模板">11.4 每周时间模板</a>
 <a class="toc-link level-2" href="#十二-阶段检查点">十二、阶段检查点</a>
 <a class="toc-link level-2" href="#十三-停止清单">十三、停止清单</a>
 <a class="toc-link level-2" href="#十四-每周复盘模板">十四、每周复盘模板</a>
 <a class="toc-link level-2" href="#十五-最终主线">十五、最终主线</a></nav>
   </aside>
-  <article id="content"><blockquote><p>计划周期：2026-07-15 至 2027-01-18（4～6 天 Week 0 + 26 周）</p>
-<p>当前状态：在职学习，具备教育大模型数据、评测、多模态和应用经验，但尚未亲自完成过完整模型训练；每周投入 12～15 小时；本地 NVIDIA GeForce RTX 5070 Ti 16GB，必要时使用云服务器。</p>
-<p>核心原则：六周计划负责学习技术，半年计划负责形成真正的独立作品和求职证据。个人项目不包装成生产经验，工作经历不虚构训练所有权。</p></blockquote>
+  <article id="content"><blockquote><p>计划周期：2026-08-29 至 2027-03-14（2 周重启期 + 26 周正式计划）</p>
+<p>当前状态：在职学习，具备教育大模型数据、评测、多模态和应用经验，但尚未亲自完成过完整模型训练；当前主要障碍不是路线不清，而是任务过重导致难以启动。重启期每周约 3 小时，稳定后以每周 5～7 小时为基线，关键实验周最多 8～10 小时；本地 NVIDIA GeForce RTX 5070 Ti 16GB，必要时使用云服务器。</p>
+<p>核心原则：先建立能持续半年的学习节奏，再追求项目深度。旧进度不补课，断档不加倍，任务只缩小不累积。六周计划负责学习技术，半年计划负责形成真正的独立作品和求职证据；个人项目不包装成生产经验，工作经历不虚构训练所有权。</p></blockquote>
+<h2 id="零-tl-dr">零、TL;DR</h2>
+<ol><li>从 2026-08-29 重新开始，旧日期全部作废；已经完成的内容直接复用，不重新学一遍。</li>
+<li>前两周只要求工作日 3 次 25 分钟，加周末最多 90 分钟；先恢复启动能力。</li>
+<li>正式阶段以每周 5～7 小时为基线，只在关键训练周提高到 8～10 小时。</li>
+<li>每个技术单元先达到“最小出口”；详细清单是扩展菜单，不是必须一次清空的债务。</li>
+<li>只统计有效启动次数和可验证产出，不用被动阅读时长制造努力感。</li></ol>
+<p>重启成功的首要标准不是完成多少课程，而是连续 4 周做到每周至少 3 次有效启动。</p>
 <h2 id="一-半年后的岗位定位">一、半年后的岗位定位</h2>
 <h3 id="1-1-主投岗位">1.1 主投岗位</h3>
 <ol><li>垂域大模型后训练算法工程师（应用模型 / Agent 方向）。</li>
@@ -330,7 +341,8 @@
 <p>正式作品暂定为：</p>
 <blockquote><p><strong>VitaAgent-CN：面向消费级显卡的中文生活服务有状态工具智能体后训练项目</strong></p></blockquote>
 <p>VitaBench 只作为公开环境和原始任务来源。独立项目需要拥有自己的仓库、训练数据、模型、训练方案、评测报告和发布页面，不是给 VitaBench 提交一个适配器。</p>
-<p>半年必达：</p>
+<h3 id="2-1-1-mvp-必达">2.1.1 MVP 必达</h3>
+<p>以下十项构成项目 MVP。先完成并发布 MVP，再根据结果增加方法和影响力，不因增强项延迟第一次公开交付。</p>
 <ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-13em6ur" aria-label="完成任务"> 1 个独立、可复现的开源仓库。</li>
 <li class="task-item"><input type="checkbox" data-task-id="半年学习计划-hcbgyo" aria-label="完成任务"> 1 份中文多轮工具 Agent 轨迹数据集，带来源、版本、执行结果和失败类型。</li>
 <li class="task-item"><input type="checkbox" data-task-id="半年学习计划-qom35h" aria-label="完成任务"> 1 个可本地运行的 Qwen3-1.7B 后训练模型。</li>
@@ -338,10 +350,12 @@
 <li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1wndbqf" aria-label="完成任务"> 单场景 train/dev/held-out 隔离和冻结的跨场景 OOD 测试。</li>
 <li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1f9t7v6" aria-label="完成任务"> 至少 2 组有明确假设的数据或训练消融。</li>
 <li class="task-item"><input type="checkbox" data-task-id="半年学习计划-wxetea" aria-label="完成任务"> 1 套动作、参数、最终状态、澄清、异常恢复和安全边界评测。</li>
-<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-lroilj" aria-label="完成任务"> 1 套轨迹失败分类和至少两轮数据飞轮。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-aq17pn" aria-label="完成任务"> 1 套轨迹失败分类和至少一轮数据飞轮。</li>
 <li class="task-item"><input type="checkbox" data-task-id="半年学习计划-td7wot" aria-label="完成任务"> 1 份完整技术报告，包含失败实验、方法选择和成本。</li>
-<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1dpws1h" aria-label="完成任务"> Docker 复现环境、基础 vLLM 服务和最小 Demo。</li>
-<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-lkkql0" aria-label="完成任务"> Hugging Face 数据集与模型页面。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1dpws1h" aria-label="完成任务"> Docker 复现环境、基础 vLLM 服务和最小 Demo。</li></ul>
+<h3 id="2-1-2-强结果">2.1.2 强结果</h3>
+<p>以下两项用于增强外部可信度，但不阻塞 MVP 发布：</p>
+<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-lkkql0" aria-label="完成任务"> Hugging Face 数据集与模型页面。</li>
 <li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1myhwzp" aria-label="完成任务"> 至少一次外部代码 Review、复现反馈或真实用户反馈。</li></ul>
 <p>条件加分：</p>
 <ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-2sau2y" aria-label="完成任务"> Qwen3-4B 正式模型。</li>
@@ -363,22 +377,35 @@
 <li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1itz67k" aria-label="完成任务"> 至少 6 次完整模拟面试。</li>
 <li class="task-item"><input type="checkbox" data-task-id="半年学习计划-zu75dw" aria-label="完成任务"> 20～30 个目标岗位的 JD 能力差距表。</li>
 <li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1qf3kkh" aria-label="完成任务"> 通过试投获得真实反馈。</li></ul>
-<h2 id="三-week-0-26-周总体路线">三、Week 0 + 26 周总体路线</h2>
-<div class="table-wrap"><table><thead><tr><th>阶段</th><th>时间</th><th>主要目标</th><th>阶段出口</th></tr></thead><tbody><tr><td>准备期</td><td>Week 0，07-15～07-20</td><td>MiniMind-Lite 原理启蒙</td><td>理解模型、SFT mask、Checkpoint和DPO loss</td></tr>
-<tr><td>第1阶段</td><td>第1～6周，07-21～08-31</td><td>完成后训练技术学习</td><td>在τ²上跑通SFT、DPO、GRPO冒烟、评测和云端复现</td></tr>
-<tr><td>第2阶段</td><td>第7～10周，09-01～09-28</td><td>正式项目定义和数据试产</td><td>VitaAgent环境、切分、Base、数据pilot和成本门槛</td></tr>
-<tr><td>第3阶段</td><td>第11～14周，09-29～10-26</td><td>数据v0.1和1.7B Alpha</td><td>可发布数据、SFT/RFT模型和初版报告</td></tr>
-<tr><td>第4阶段</td><td>第15～18周，10-27～11-23</td><td>方法深化和项目v0.9</td><td>DPO或GRPO实验、4B条件训练、完整评测；启动面试准备</td></tr>
-<tr><td>第5阶段</td><td>第19～22周，11-24～12-21</td><td>开源v1和正式投递</td><td>代码、数据、模型、报告、Demo发布并收集反馈</td></tr>
-<tr><td>第6阶段</td><td>第23～26周，12-22～01-18</td><td>面试与针对性补强</td><td>根据真实反馈修复项目、表达和编码短板</td></tr></tbody></table></div>
+<h2 id="三-2-周重启期-26-周总体路线">三、2 周重启期 + 26 周总体路线</h2>
+<div class="table-wrap"><table><thead><tr><th>阶段</th><th>时间</th><th>主要目标</th><th>阶段出口</th></tr></thead><tbody><tr><td>重启期</td><td>08-29～09-13</td><td>恢复稳定启动，不追旧进度</td><td>8 次有效启动、5 个可见产出、一次 50-step SFT 冒烟</td></tr>
+<tr><td>第1阶段</td><td>第1～6周，09-14～10-25</td><td>完成后训练技术学习</td><td>在τ²上跑通SFT、DPO、GRPO冒烟、评测和云端复现</td></tr>
+<tr><td>第2阶段</td><td>第7～10周，10-26～11-22</td><td>正式项目定义和数据试产</td><td>VitaAgent环境、切分、Base、数据pilot和成本门槛</td></tr>
+<tr><td>第3阶段</td><td>第11～14周，11-23～12-20</td><td>数据v0.1和1.7B Alpha</td><td>可发布数据、SFT/RFT模型和初版报告</td></tr>
+<tr><td>第4阶段</td><td>第15～18周，12-21～01-17</td><td>方法深化和项目v0.9</td><td>DPO或GRPO实验、4B条件训练、完整评测；启动面试准备</td></tr>
+<tr><td>第5阶段</td><td>第19～22周，01-18～02-14</td><td>开源v1和正式投递</td><td>代码、数据、模型、报告、Demo发布并收集反馈</td></tr>
+<tr><td>第6阶段</td><td>第23～26周，02-15～03-14</td><td>面试与针对性补强</td><td>根据真实反馈修复项目、表达和编码短板</td></tr></tbody></table></div>
 <p>半年计划是唯一时间表。六周文档只详细说明第1阶段的技术学习内容，不单独维护半年后的日程。</p>
-<h2 id="四-准备期与第1阶段-后训练技术学习">四、准备期与第1阶段：后训练技术学习</h2>
+<h2 id="四-重启期与第1阶段-后训练技术学习">四、重启期与第1阶段：后训练技术学习</h2>
 <p>详细任务见 <a href="./六周大模型后训练学习计划.html">六周大模型后训练学习计划.md</a>。</p>
-<h3 id="4-1-week-0">4.1 Week 0</h3>
-<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1dymdeo" aria-label="完成任务"> 12～16 小时完成 MiniMind-Lite 核心结构、预训练、SFT mask、Checkpoint 和 DPO loss。</li>
-<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-ki79yl" aria-label="完成任务"> 20 小时绝对停止，不把 MiniMind-Lite 扩展成项目。</li>
+<h3 id="4-1-两周重启期">4.1 两周重启期</h3>
+<p>重启期不做完整 Agent 链路、正式云训练、Docker、GRPO 和项目数据生产，只恢复“坐下就能产生一个结果”的节奏。</p>
+<p>第一周：</p>
+<ul><li>工作日完成 3 次 25 分钟学习，周末完成 1 次 60～90 分钟学习。</li>
+<li>跑通 tokenizer 和一条 <code>system/user/assistant</code> 样本，打印 token、labels 和 mask。</li>
+<li>写 2 个 mask 单元测试：正确样本通过、错误 mask 必须失败。</li>
+<li>每次结束前留下“下次打开后首先运行的命令”。</li></ul>
+<p>第二周：</p>
+<ul><li>再完成 4 次有效启动。</li>
+<li>用 50～100 条数据完成一次 50-step QLoRA SFT 冒烟。</li>
+<li>保存并重新加载 Checkpoint，对比 5 条固定样本的 Base/SFT 输出。</li>
+<li>写一页以内的结果记录，只回答“跑通了什么、哪里失败、下一步是什么”。</li></ul>
+<p>两周通过线：累计 8 次有效启动、5 个可见产出和一次训练冒烟。未达到时把重启期延长一周，只缩小任务，不把欠下的内容叠加到正式第 1 周。</p>
+<h3 id="4-2-week-0-原理启蒙">4.2 Week 0：原理启蒙</h3>
+<ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1qow52v" aria-label="完成任务"> 用 8～10 小时完成 MiniMind-Lite 核心结构、预训练、SFT mask、Checkpoint 和 DPO loss；允许跨 1～2 个日历周。</li>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1yynjhg" aria-label="完成任务"> 12 小时绝对停止，不把 MiniMind-Lite 扩展成项目。</li>
 <li class="task-item"><input type="checkbox" data-task-id="半年学习计划-kgddfo" aria-label="完成任务"> 写出原生 PyTorch 实现与 Qwen + PEFT/TRL 的概念映射。</li></ul>
-<h3 id="4-2-六周技术学习出口">4.2 六周技术学习出口</h3>
+<h3 id="4-3-六周技术学习出口">4.3 六周技术学习出口</h3>
 <p>使用 <code>tau2-bench Retail + AReaL-tau2-data</code> 现成环境和数据完成：</p>
 <ul><li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1x7qjb" aria-label="完成任务"> Qwen3-1.7B QLoRA SFT。</li>
 <li class="task-item"><input type="checkbox" data-task-id="半年学习计划-1nsw3jr" aria-label="完成任务"> 50～150 对偏好数据和一次 DPO。</li>
@@ -387,9 +414,9 @@
 <li class="task-item"><input type="checkbox" data-task-id="半年学习计划-njpzun" aria-label="完成任务"> Checkpoint 保存恢复和主动故障实验。</li>
 <li class="task-item"><input type="checkbox" data-task-id="半年学习计划-nmxfge" aria-label="完成任务"> Docker 干净云环境复现。</li>
 <li class="task-item"><input type="checkbox" data-task-id="半年学习计划-hqj6af" aria-label="完成任务"> 一次失败发现—补数据—增量训练—回归闭环。</li>
-<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-era8hb" aria-label="完成任务"> 一次 60 分钟无 AI 技术验收。</li></ul>
+<li class="task-item"><input type="checkbox" data-task-id="半年学习计划-12wafev" aria-label="完成任务"> 一次 30 分钟无 AI 技术验收；状态较好时延长到 60 分钟作为强结果。</li></ul>
 <p>六周实验是训练场，不是最终作品。达到退出标准后立即进入 VitaAgent，不继续投入时间提高 τ² 分数。</p>
-<h3 id="4-3-六周不做">4.3 六周不做</h3>
+<h3 id="4-4-六周不做">4.4 六周不做</h3>
 <ul><li>不训练 8B 及以上模型。</li>
 <li>不处理全部 AReaL 数据。</li>
 <li>不做正式 VitaBench 数据生产。</li>
@@ -576,29 +603,47 @@ parse_and_validate_tool_call(...)
 evaluate_trajectory(...)
 mine_failure_cases(...)</code></pre>
 <p>项目代码允许 AI 提速，但必须自己定义输入输出、状态、测试、指标和停止条件。</p>
-<h2 id="十一-每周时间模板">十一、每周时间模板</h2>
-<h3 id="第1-6周-技术学习">第1～6周：技术学习</h3>
-<div class="table-wrap"><table><thead><tr><th>内容</th><th style="text-align:right">每周时间</th></tr></thead><tbody><tr><td>SFT/DPO/GRPO和Agent实验</td><td style="text-align:right">7～8小时</td></tr>
-<tr><td>原理与核心代码</td><td style="text-align:right">2～3小时</td></tr>
-<tr><td>评测、故障实验和复盘</td><td style="text-align:right">2～3小时</td></tr>
-<tr><td>Docker或云端工程</td><td style="text-align:right">1～2小时</td></tr></tbody></table></div>
-<h3 id="第7-14周-正式项目和alpha">第7～14周：正式项目和Alpha</h3>
-<div class="table-wrap"><table><thead><tr><th>内容</th><th style="text-align:right">每周时间</th></tr></thead><tbody><tr><td>数据、训练和评测</td><td style="text-align:right">8～9小时</td></tr>
-<tr><td>理论和独立编码</td><td style="text-align:right">2小时</td></tr>
-<tr><td>工程、文档和复盘</td><td style="text-align:right">2～3小时</td></tr>
-<tr><td>工作案例整理</td><td style="text-align:right">1小时</td></tr></tbody></table></div>
-<h3 id="第15-18周-项目深化与面试启动">第15～18周：项目深化与面试启动</h3>
-<div class="table-wrap"><table><thead><tr><th>内容</th><th style="text-align:right">每周时间</th></tr></thead><tbody><tr><td>项目实验和发布</td><td style="text-align:right">6～7小时</td></tr>
-<tr><td>后训练与Agent理论</td><td style="text-align:right">2小时</td></tr>
-<tr><td>LeetCode与无AI实现</td><td style="text-align:right">2～3小时</td></tr>
-<tr><td>简历、口述和模拟面试</td><td style="text-align:right">2～3小时</td></tr></tbody></table></div>
-<h3 id="第19-26周-投递和面试">第19～26周：投递和面试</h3>
-<div class="table-wrap"><table><thead><tr><th>内容</th><th style="text-align:right">每周时间</th></tr></thead><tbody><tr><td>项目维护和反馈修复</td><td style="text-align:right">3小时</td></tr>
-<tr><td>LeetCode与核心实现</td><td style="text-align:right">4小时</td></tr>
-<tr><td>模拟面试与项目深挖</td><td style="text-align:right">3小时</td></tr>
-<tr><td>投递和真实面试</td><td style="text-align:right">2～4小时</td></tr></tbody></table></div>
+<h2 id="十一-可持续执行机制">十一、可持续执行机制</h2>
+<h3 id="11-1-每次学习的固定流程">11.1 每次学习的固定流程</h3>
+<ol><li>打开上次的结果记录。</li>
+<li>先运行上次留下的成功命令，确认环境仍然可用。</li>
+<li>只选择一个能在 25～50 分钟内完成的可见产出。</li>
+<li>完成这个产出后立即停止扩展。</li>
+<li>保存代码或记录结果，并留下“下次打开后首先运行的命令”。</li></ol>
+<p>有效产出包括：一个通过的测试、一张结果表、一次可复现运行、一个已解释的错误、一段自己能讲清的核心代码或一页以内的实验结论。只看视频、读论文、收藏资料或让 AI 生成大段代码，不单独计为有效产出。</p>
+<h3 id="11-2-三级完成标准">11.2 三级完成标准</h3>
+<div class="table-wrap"><table><thead><tr><th>等级</th><th>当天动作</th><th>是否算有效启动</th></tr></thead><tbody><tr><td>A</td><td>25～50 分钟，完成一个可验证产出</td><td>是</td></tr>
+<tr><td>B</td><td>运行或阅读一个关键函数，并写 10～20 分钟短记录</td><td>是</td></tr>
+<tr><td>C</td><td>打开项目、检查状态、写下次命令，约 5 分钟</td><td>是，但每周最多记 2 次</td></tr></tbody></table></div>
+<p>连续 3 天没有启动时，下一次只做 C 级任务，不用补课。C 级的作用是恢复接触，不能长期替代 A/B 级产出。</p>
+<h3 id="11-3-ai-使用边界">11.3 AI 使用边界</h3>
+<p>AI 可以负责环境命令、脚手架、重复代码、文档检索和错误初步排查；本人必须定义输入输出、测试、实验变量、指标和停止条件，并能解释 mask、loss、reward、状态变化和失败原因。</p>
+<p>一段代码只有同时满足以下条件才算学会：能用自己的话解释，能修改一个关键逻辑，能在 AI 不直接给答案时定位一次故障。无需为证明能力而手写所有样板代码。</p>
+<h3 id="11-4-每周时间模板">11.4 每周时间模板</h3>
+<p>正常周投入 5～7 小时，关键训练或发布周最多 8～10 小时。某周未完成时缩小范围，不在下一周加倍补偿。</p>
+<h4 id="第1-6周-技术学习">第1～6周：技术学习</h4>
+<div class="table-wrap"><table><thead><tr><th>内容</th><th style="text-align:right">每周时间</th></tr></thead><tbody><tr><td>SFT/DPO/GRPO和Agent实验</td><td style="text-align:right">3～4小时</td></tr>
+<tr><td>原理与核心代码</td><td style="text-align:right">1小时</td></tr>
+<tr><td>评测、故障实验和复盘</td><td style="text-align:right">1～1.5小时</td></tr>
+<tr><td>Docker或云端工程</td><td style="text-align:right">0.5～1小时</td></tr></tbody></table></div>
+<h4 id="第7-14周-正式项目和alpha">第7～14周：正式项目和Alpha</h4>
+<div class="table-wrap"><table><thead><tr><th>内容</th><th style="text-align:right">每周时间</th></tr></thead><tbody><tr><td>数据、训练和评测</td><td style="text-align:right">4～5小时</td></tr>
+<tr><td>理论和独立编码</td><td style="text-align:right">1小时</td></tr>
+<tr><td>工程、文档和复盘</td><td style="text-align:right">1小时</td></tr>
+<tr><td>工作案例整理</td><td style="text-align:right">0.5小时</td></tr></tbody></table></div>
+<h4 id="第15-18周-项目深化与面试启动">第15～18周：项目深化与面试启动</h4>
+<div class="table-wrap"><table><thead><tr><th>内容</th><th style="text-align:right">每周时间</th></tr></thead><tbody><tr><td>项目实验和发布</td><td style="text-align:right">3～4小时</td></tr>
+<tr><td>后训练与Agent理论</td><td style="text-align:right">1小时</td></tr>
+<tr><td>LeetCode与无AI实现</td><td style="text-align:right">1小时</td></tr>
+<tr><td>简历、口述和模拟面试</td><td style="text-align:right">1～1.5小时</td></tr></tbody></table></div>
+<h4 id="第19-26周-投递和面试">第19～26周：投递和面试</h4>
+<div class="table-wrap"><table><thead><tr><th>内容</th><th style="text-align:right">每周时间</th></tr></thead><tbody><tr><td>项目维护和反馈修复</td><td style="text-align:right">1～2小时</td></tr>
+<tr><td>LeetCode与核心实现</td><td style="text-align:right">1～2小时</td></tr>
+<tr><td>模拟面试与项目深挖</td><td style="text-align:right">1～2小时</td></tr>
+<tr><td>投递和真实面试</td><td style="text-align:right">1～2小时</td></tr></tbody></table></div>
 <h2 id="十二-阶段检查点">十二、阶段检查点</h2>
-<div class="table-wrap"><table><thead><tr><th>检查点</th><th>必须回答的问题</th><th>不通过时处理</th></tr></thead><tbody><tr><td>Week 0</td><td>能否实现并解释模型、SFT mask、Checkpoint和DPO loss</td><td>20小时停止，进入正式框架迁移</td></tr>
+<div class="table-wrap"><table><thead><tr><th>检查点</th><th>必须回答的问题</th><th>不通过时处理</th></tr></thead><tbody><tr><td>重启期</td><td>两周是否完成 8 次启动、5 个产出和一次训练冒烟</td><td>延长一周，只缩小任务，不叠加进度</td></tr>
+<tr><td>Week 0</td><td>能否实现并解释模型、SFT mask、Checkpoint和DPO loss</td><td>12小时停止，进入正式框架迁移</td></tr>
 <tr><td>第6周</td><td>是否能运行和诊断SFT、DPO、GRPO冒烟与Agent评测</td><td>只补最低分模块，不继续刷τ²分数</td></tr>
 <tr><td>第8周</td><td>VitaAgent数据pilot是否稳定、可验证、可发布、成本可控</td><td>不扩大生成，先修环境和验证</td></tr>
 <tr><td>第10周</td><td>项目目标、切分、数据方案和预算是否冻结</td><td>缩小模型或数据规模</td></tr>
@@ -627,13 +672,15 @@ mine_failure_cases(...)</code></pre>
 <pre><code class="language-markdown">### Week N
 
 - 本周阶段目标：
-- 实际投入时间：
+- 有效启动次数（A/B/C）：
+- 实际投入时间（只作参考）：
 - 完成的可验证产出：
 - 本周最重要的实验结论：
 - 失败与原因：
 - 新发现的能力缺口：
 - 是否偏离主投岗位：
 - 下周唯一最高优先级：
+- 下次打开后首先运行的命令：
 - 需要停止或延期的事项：</code></pre>
 <h2 id="十五-最终主线">十五、最终主线</h2>
 <pre><code class="language-text">教育大模型数据、评测、多模态与业务落地经验
