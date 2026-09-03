@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>场控决策流程图</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --paper: #f5f5f5;
+      --paper-2: #ececec;
+      --ink: #2d3142;
+      --muted: #4f5d75;
+      --soft: #7a8399;
+      --rule: rgba(45, 49, 66, 0.12);
+      --accent: #eb6c36;
+      --accent-tint: rgba(235, 108, 54, 0.08);
+      --link: #2e5aa8;
+      --sans: 'Geist', 'Noto Sans SC', system-ui, sans-serif;
+      --serif: 'Instrument Serif', 'Noto Serif SC', serif;
+      --mono: 'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 48px 32px;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+    }
+
+    .frame {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      max-width: 840px;
+      margin-bottom: 40px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .diagram-section + .diagram-section {
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid var(--rule);
+    }
+
+    h2 {
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .section-intro {
+      max-width: 920px;
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .diagram-wrap {
+      overflow-x: auto;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      margin: 0 6px 6px 0;
+      padding: 3px 7px;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .status-known { color: var(--link); border-color: rgba(46, 90, 168, 0.32); background: rgba(46, 90, 168, 0.06); }
+    .status-check { color: #9a4b29; border-color: rgba(235, 108, 54, 0.38); background: var(--accent-tint); }
+    .status-exp { color: var(--muted); border-style: dashed; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.48);
+    }
+
+    .detail-table {
+      width: 100%;
+      min-width: 1040px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .detail-table th,
+    .detail-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--rule);
+      text-align: left;
+      vertical-align: top;
+      font-size: 13px;
+      line-height: 1.58;
+    }
+
+    .detail-table th {
+      color: var(--soft);
+      background: rgba(45, 49, 66, 0.025);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .detail-table td { color: var(--muted); }
+    .detail-table td:first-child { color: var(--ink); font-weight: 600; }
+    .detail-table tr:last-child td { border-bottom: 0; }
+    .detail-table code { color: var(--ink); font-family: var(--mono); font-size: 0.92em; overflow-wrap: anywhere; }
+
+    .rule-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .rule-card {
+      padding: 20px;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.48);
+    }
+
+    .rule-card-wide {
+      grid-column: 1 / -1;
+    }
+
+    .rule-card h3 {
+      margin-bottom: 6px;
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .rule-card .kind {
+      margin-bottom: 12px;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+
+    .rule-card ol,
+    .rule-card ul {
+      margin-left: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .rule-card code {
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.92em;
+    }
+
+    .callout {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-tint);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      min-width: 1120px;
+      height: auto;
+    }
+
+    .node-name {
+      fill: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      font-weight: 600;
+      text-anchor: middle;
+    }
+
+    .node-note {
+      fill: var(--muted);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 400;
+      text-anchor: middle;
+    }
+
+    .tech {
+      fill: var(--soft);
+      font-family: var(--mono);
+      font-size: 12px;
+      text-anchor: middle;
+    }
+
+    .branch-label {
+      fill: var(--muted);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      text-anchor: middle;
+    }
+
+    .branch-label-accent {
+      fill: var(--accent);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      text-anchor: middle;
+    }
+
+    .tag {
+      fill: var(--muted);
+      font-family: var(--mono);
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-anchor: middle;
+    }
+
+    .action-code {
+      fill: var(--ink);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-anchor: middle;
+    }
+
+    .action-code-accent {
+      fill: var(--accent);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-anchor: middle;
+    }
+
+    .action-note {
+      fill: var(--muted);
+      font-family: var(--sans);
+      font-size: 12px;
+      text-anchor: middle;
+    }
+
+    .legend-label {
+      fill: var(--muted);
+      font-family: var(--mono);
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+    }
+
+    .legend-text {
+      fill: var(--muted);
+      font-family: var(--sans);
+      font-size: 12px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      color: var(--soft);
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 760px) {
+      body { padding: 32px 20px; }
+      .rule-grid { grid-template-columns: 1fr; }
+      .rule-card-wide { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <p class="eyebrow">FIELD CONTROL · SYSTEM & DECISION</p>
+    <h1>场控系统：大模型、小模型与控制流程</h1>
+    <p class="subtitle">先分清两套不同的场控路径：线上已确认的大模型入口服务链路，以及流式小模型 Controller 的研发/服务化方案；再逐项列出已知模型、版本、业务定义与确定性执行规则。</p>
+
+    <section class="diagram-section">
+      <h2>01 · 系统全景：已确认链路与研发方案</h2>
+      <p class="section-intro">上半部分是文档能够确认的线上大模型调用关系：<code>apeman-cn-voice-input-intra</code> 调用 <code>apeman-qwen3-omni-conductor</code>，再由入口服务执行 Teacher LLM / TTS 动作。中间部分是流式/双工 Controller 的设计与实现语义，不代表已证明接入生产；底部 VAD、ASR 是看板中的独立能力，现有材料未证明它们与上方两条路径存在图中所示的直接调用关系，因此不画连线。</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="field-control-architecture-title field-control-architecture-desc">
+          <title id="field-control-architecture-title">场控已确认链路与流式研发方案</title>
+          <desc id="field-control-architecture-desc">图中区分三类信息：已确认的大模型入口服务调用链、尚未证明生产接入的流式 Controller 方案，以及与两条路径直接关系尚未确认的独立 VAD 和多说话人 ASR 能力。</desc>
+          <defs>
+            <marker id="arch-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+            <marker id="arch-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#eb6c36"/></marker>
+            <marker id="arch-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+          </defs>
+          <rect width="1200" height="760" fill="#f5f5f5"/>
+
+          <!-- Three evidence zones -->
+          <rect x="216" y="64" width="952" height="240" rx="8" fill="rgba(46,90,168,0.025)" stroke="rgba(46,90,168,0.22)" stroke-width="1"/>
+          <rect x="232" y="68" width="136" height="16" rx="4" fill="#f5f5f5"/>
+          <text x="300" y="80" class="tag">CONFIRMED ONLINE ROUTE</text>
+
+          <rect x="216" y="328" width="952" height="240" rx="8" fill="rgba(45,49,66,0.018)" stroke="rgba(45,49,66,0.24)" stroke-width="1" stroke-dasharray="5,4"/>
+          <rect x="232" y="332" width="160" height="16" rx="4" fill="#f5f5f5"/>
+          <text x="312" y="344" class="tag">STREAMING / DUPLEX DESIGN</text>
+
+          <rect x="216" y="584" width="952" height="112" rx="8" fill="rgba(45,49,66,0.012)" stroke="rgba(45,49,66,0.18)" stroke-width="1" stroke-dasharray="2,4"/>
+          <rect x="232" y="588" width="152" height="16" rx="4" fill="#f5f5f5"/>
+          <text x="308" y="600" class="tag">ADJACENT MODEL CAPABILITIES</text>
+
+          <!-- Shared input -->
+          <rect x="56" y="160" width="128" height="320" rx="8" fill="rgba(79,93,117,0.08)" stroke="#7a8399" stroke-width="1.2"/>
+          <text x="120" y="264" class="node-name">课堂输入</text>
+          <text x="120" y="294" class="node-note">学生音频</text>
+          <text x="120" y="318" class="node-note">教师状态</text>
+          <text x="120" y="342" class="node-note">题目与历史</text>
+          <text x="120" y="430" class="tech">SHARED CONTEXT</text>
+
+          <!-- Confirmed large-model route connectors -->
+          <path d="M184 176 H304" fill="none" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#arch-arrow-link)"/>
+          <text x="244" y="164" class="branch-label">当前轮输入</text>
+
+          <path d="M544 140 H648" fill="none" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#arch-arrow-link)"/>
+          <text x="596" y="128" class="branch-label">推理请求</text>
+
+          <path d="M648 180 H544" fill="none" stroke="#eb6c36" stroke-width="1.4" marker-end="url(#arch-arrow-accent)"/>
+          <text x="596" y="198" class="branch-label-accent">五分类结果</text>
+
+          <path d="M424 208 V256 Q424 264 432 264 H1028 Q1036 264 1036 256 V208" fill="none" stroke="#eb6c36" stroke-width="1.4" marker-end="url(#arch-arrow-accent)"/>
+          <rect x="674" y="250" width="176" height="20" rx="4" fill="#f5f5f5"/>
+          <text x="762" y="264" class="branch-label-accent">入口服务校验并执行动作</text>
+
+          <!-- Streaming design connectors -->
+          <path d="M184 448 H304" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arch-arrow)"/>
+          <text x="244" y="436" class="branch-label">音频 chunk</text>
+
+          <path d="M576 448 H648" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arch-arrow)"/>
+          <text x="612" y="436" class="branch-label">事件 / token</text>
+
+          <path d="M888 448 H944" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arch-arrow)"/>
+          <text x="916" y="436" class="branch-label">控制调用</text>
+
+          <!-- Confirmed route nodes -->
+          <rect x="304" y="112" width="240" height="96" rx="8" fill="#ffffff" stroke="#2e5aa8" stroke-width="1.2"/>
+          <rect x="320" y="124" width="104" height="16" rx="4" fill="transparent" stroke="rgba(46,90,168,0.42)" stroke-width="0.8"/>
+          <text x="372" y="136" class="tag">ENTRY SERVICE</text>
+          <text x="424" y="160" class="node-name">大模型入口服务</text>
+          <text x="424" y="182" class="node-note">组织 Prompt / 上下文 / 输出格式</text>
+          <text x="424" y="200" class="tech">apeman-cn-voice-input-intra</text>
+
+          <rect x="648" y="112" width="240" height="96" rx="8" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1.2"/>
+          <rect x="664" y="124" width="112" height="16" rx="4" fill="transparent" stroke="rgba(235,108,54,0.50)" stroke-width="0.8"/>
+          <text x="720" y="136" class="tag">MODEL SERVICE</text>
+          <text x="768" y="160" class="node-name">大模型 Turn Taking</text>
+          <text x="768" y="182" class="node-note">Qwen3-Omni 30B-A3B</text>
+          <text x="768" y="200" class="tech">apeman-qwen3-omni-conductor</text>
+
+          <rect x="944" y="112" width="184" height="96" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+          <rect x="960" y="124" width="56" height="16" rx="4" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
+          <text x="988" y="136" class="tag">ACTION</text>
+          <text x="1036" y="160" class="node-name">Teacher LLM / TTS</text>
+          <text x="1036" y="184" class="node-note">启动、继续、停止或取消</text>
+
+          <text x="768" y="292" class="node-note">当前文档：v0.4 在线 · v0.6 已回滚</text>
+
+          <!-- Streaming design nodes -->
+          <rect x="304" y="384" width="272" height="128" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.34)" stroke-width="1.1" stroke-dasharray="5,4"/>
+          <rect x="320" y="396" width="112" height="16" rx="4" fill="transparent" stroke="rgba(45,49,66,0.30)" stroke-width="0.8"/>
+          <text x="376" y="408" class="tag">STREAMING TT RUNTIME</text>
+          <text x="440" y="436" class="node-name">流式 Turn Taking</text>
+          <text x="440" y="462" class="node-note">声学头：speech / silence / noise</text>
+          <text x="440" y="484" class="node-note">决策头：complete / incomplete</text>
+          <text x="440" y="502" class="node-note">wait / backchannel</text>
+
+          <rect x="648" y="392" width="240" height="112" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.34)" stroke-width="1.1" stroke-dasharray="5,4"/>
+          <rect x="664" y="404" width="104" height="16" rx="4" fill="transparent" stroke="rgba(45,49,66,0.30)" stroke-width="0.8"/>
+          <text x="716" y="416" class="tag">CODE CONTROLLER</text>
+          <text x="768" y="448" class="node-name">SemanticVadController</text>
+          <text x="768" y="474" class="node-note">listen / think / speak 状态机</text>
+          <text x="768" y="494" class="node-note">研发实现；生产接入未证实</text>
+
+          <rect x="944" y="392" width="184" height="112" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.34)" stroke-width="1.1" stroke-dasharray="5,4"/>
+          <rect x="960" y="404" width="88" height="16" rx="4" fill="transparent" stroke="rgba(45,49,66,0.30)" stroke-width="0.8"/>
+          <text x="1004" y="416" class="tag">EXTERNAL IO</text>
+          <text x="1036" y="448" class="node-name">外部 LLM / TTS</text>
+          <text x="1036" y="474" class="node-note">由 Controller 编排</text>
+          <text x="1036" y="494" class="node-note">生产接入未证实</text>
+
+          <!-- Adjacent, deliberately unconnected -->
+          <rect x="304" y="620" width="272" height="64" rx="8" fill="#ffffff" stroke="rgba(45,49,66,0.24)" stroke-width="1" stroke-dasharray="2,4"/>
+          <text x="440" y="646" class="node-name">独立 VAD 能力</text>
+          <text x="440" y="668" class="node-note">FireRed / tiny-v0.2 谱系；直接接线未证实</text>
+
+          <rect x="648" y="620" width="272" height="64" rx="8" fill="#ffffff" stroke="rgba(45,49,66,0.24)" stroke-width="1" stroke-dasharray="2,4"/>
+          <text x="784" y="646" class="node-name">多说话人 ASR</text>
+          <text x="784" y="668" class="node-note">v1.2 / Speaker ID；直连 conductor 未证实</text>
+
+          <text x="1036" y="646" class="node-note">看板独立条目</text>
+          <text x="1036" y="668" class="node-note">不凭推测补画数据流</text>
+
+          <!-- Legend -->
+          <line x1="40" y1="716" x2="1160" y2="716" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+          <text x="40" y="744" class="legend-label">LEGEND</text>
+          <line x1="144" y1="740" x2="188" y2="740" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#arch-arrow-link)"/>
+          <text x="204" y="744" class="legend-text">文档已确认调用关系</text>
+          <line x1="424" y1="740" x2="468" y2="740" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arch-arrow)"/>
+          <text x="484" y="744" class="legend-text">流式研发/设计关系</text>
+          <rect x="704" y="732" width="28" height="16" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.24)" stroke-width="1" stroke-dasharray="2,4"/>
+          <text x="748" y="744" class="legend-text">独立能力；与主链直连未证实</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="diagram-section">
+      <h2>02 · 已知模型清单</h2>
+      <p class="section-intro">以下只写文档中能够确认的名称、版本和指标。没有明确记录的基座或生产状态不作推测；同一信息在不同页面冲突时保留冲突。</p>
+
+      <div class="table-wrap">
+        <table class="detail-table">
+          <thead>
+            <tr>
+              <th style="width:16%">模块</th>
+              <th style="width:25%">已知模型 / 版本</th>
+              <th style="width:25%">输入与输出</th>
+              <th style="width:18%">指标 / 状态</th>
+              <th style="width:16%">必须核实</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>大模型 Turn Taking</td>
+              <td><span class="status status-known">模型</span><br><strong>v0.4</strong>：版本名 <code>0717-label-only</code>；tag <code>conductor-20260717-label-only</code>。<br><strong>v0.6</strong>：Qwen3-Omni 30B-A3B Instruct MCore，全参数微调；tag <code>conductor-v-0-6</code>，最新页面记为已回滚。</td>
+              <td>输入：系统提示与标签定义、题目/标准答案/知识点、教师状态、教师最近一句、当前学生音频、多轮历史。<br>输出：<code>[IGNORE]</code>、<code>[C.LISTEN]</code>、<code>[S.SPEAK]</code>、<code>[C.SPEAK]</code>、<code>[S.LISTEN]</code>。</td>
+              <td>v0.6 看板准确率 84.14%；v0.4 约 83.0%。服务名 <code>apeman-qwen3-omni-conductor</code>，由 <code>MODEL_TAG</code> 切换。<br><strong>当前文档口径：</strong>v0.4 在线，v0.6 已回滚。</td>
+              <td><span class="status status-check">状态冲突</span><br>看板记 v0.6 于 2026-08-24 上线；2026-09-03 页面又记“已回滚 v0.4”。当前生产 tag、回滚原因和恢复条件待查。</td>
+            </tr>
+            <tr>
+              <td>流式小模型 Turn Taking</td>
+              <td><span class="status status-exp">流式路径</span><br>已知为 <strong>v2</strong>；另有 <code>0804_data</code> 变体。文档未明确写出基座模型、参数量、checkpoint/tag。</td>
+              <td>约每 200 ms PCM chunk 经 <code>encode_audio_chunk</code>；声学头输出 speech/silence/noise；决策头按状态输出 <code>&lt;complete&gt;</code>、<code>&lt;incomplete&gt;</code>、<code>&lt;wait&gt;</code>、<code>&lt;backchannel&gt;</code>。</td>
+              <td>固定盲测共 1900 次决策，但只对 889 次计分：v2 为 735/889（82.68%），<code>0804_data</code> 为 736/889（82.79%），两者仅差 1 个样本；<code>wait</code> 支持数仅 2。该结果是稀疏 teacher-force 评测，不是生产端到端指标。看板标 2026-07-31 online，但体验记录仍指向测试 Demo。</td>
+              <td><span class="status status-check">待生产核实</span><br>生产是否实际承载流量、基座架构、模型 tag 与服务名均未从现有文档确认。</td>
+            </tr>
+            <tr>
+              <td>VAD 小模型</td>
+              <td><span class="status status-known">模型 + 规则</span><br>详细方案写 <strong>FireRed Stream-VAD</strong>，约 0.6M 参数、10 ms 输出分辨率；看板写 <strong>tiny-v0.2</strong>；另见映射名 <code>frame10ms_v1_raw100</code>。</td>
+              <td>FireRed 原生输出单 logit 的 voice / non-voice 二分类，状态机再生成 segment / start / end 事件。<strong>speech / silence / noise</strong> 属于流式 Turn Taking 的声学头接口，不是 FireRed VAD 的三分类输出。</td>
+              <td>看板帧准确率 97.26%，标记 2026-08-07 online；onset / offset 延迟约 80 / 30 ms。</td>
+              <td><span class="status status-check">命名待映射</span><br>三者属于同一模型谱系/别名线索，但现有文档不足以证明 <code>tiny-v0.2</code>、FireRed Stream-VAD 与 <code>frame10ms_v1_raw100</code> 是完全相同的 checkpoint、版本和后处理配置。</td>
+            </tr>
+            <tr>
+              <td>VAD 实验模型</td>
+              <td><span class="status status-exp">实验</span><br>AuT encoder（冻结）→ adapter → chunk mean pooling → GRU(512) → Linear(2)。</td>
+              <td>用于 Encoder Adapter VAD Head 方案实验，输出二分类 VAD 结果。</td>
+              <td>未找到可证明其已替代线上 FireRed/tiny 路径的记录。</td>
+              <td>不要把该实验结构当作当前生产 VAD。</td>
+            </tr>
+            <tr>
+              <td>多说话人 ASR</td>
+              <td><span class="status status-known">模型</span><br>v1.2：<code>model_v8_cache_v2_target_spk_only</code>；tag <code>260807-wka-multispeaker-nospeech</code>。</td>
+              <td>输出语音转写与 Speaker ID，是一项独立模型能力，可供业务或研究使用；现有材料<strong>未证明</strong>它直接向 <code>apeman-qwen3-omni-conductor</code> 提供输入。</td>
+              <td>speakerWER 9.25%；文档标记 2026-08-07 online。cache v3 曾因重复创建新 speaker 回滚到稳定 v2。</td>
+              <td>需确认线上评测脚本已包含历史 bug 修复，并持续监控 speaker 漂移。</td>
+            </tr>
+            <tr>
+              <td>Caption / 场景理解</td>
+              <td><span class="status status-exp">初步接入</span><br>文档只确认模型包含 caption / scene-understanding 相关任务；未见独立线上型号、版本或 tag。</td>
+              <td>可能补充非语音场景信息，或作为训练辅助任务；与 Turn Taking 是否共享模型尚不清楚。</td>
+              <td>没有足够证据判断已正式进入场控主链路。</td>
+              <td>产品需求、上下文组织、推理成本、服务归属与生产状态均待确认。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><strong>大模型 v0.6 训练记录：</strong>learning rate 2e-5、min LR 1e-6、warmup 0.05、global batch 256、micro batch 1、max length 32768、最多 3 epochs、8 个 GPU process、EP=8、TP=4，并启用 sequence parallel、Flash Attention、full recompute、CPU optimizer offload；超长样本删除。以上是训练配置，不是线上控制规则。</div>
+    </section>
+
+    <section class="diagram-section">
+      <h2>03 · 规则分层：业务定义与代码执行</h2>
+      <p class="section-intro">“五标签应该如何理解”属于 Prompt、标注规范和业务定义；“收到标签或流式 token 后做什么”才是入口服务或 Controller 的确定性代码。两类规则必须分开，否则很容易把可解释判断框架误读成模型内部推理或代码分支。</p>
+
+      <div class="rule-grid">
+        <article class="rule-card">
+          <h3>FireRed VAD 后处理配置</h3>
+          <p class="kind">CONFIGURED POST-PROCESS · SCOPE MUST BE VERIFIED</p>
+          <ul>
+            <li><code>smooth = 5</code>：以 5 帧窗口平滑模型分数。</li>
+            <li><code>threshold = 0.5</code>：超过阈值判作语音候选。</li>
+            <li><code>pad_start = 5</code>：语音开始向前补 5 帧。</li>
+            <li><code>min_speech = 4</code>、<code>max_speech = 2000</code>、<code>min_silence = 1</code>：控制成段与收尾。</li>
+            <li>这是文档中的状态调优实现，不足以证明就是线上 <code>tiny-v0.2</code> 的默认配置。</li>
+          </ul>
+        </article>
+
+        <article class="rule-card">
+          <h3>BoundaryDetector 规则</h3>
+          <p class="kind">STREAMING ROUTE · DETERMINISTIC CODE</p>
+          <ol>
+            <li>检测到 speech → non-speech 转换，发出 <code>&lt;boundary&gt;</code>。</li>
+            <li>Controller 不在 listen 且连续语音约 5 秒，发出 <code>&lt;long_speech&gt;</code>。</li>
+            <li>VAD 迟滞尾巴可能误触发 long_speech，边界参数需要联调。</li>
+            <li>Controller v2 的 hysteresis / Debounce 是可选模块，文档默认关闭；不能与 FireRed 后处理视为同一段代码。</li>
+          </ol>
+        </article>
+
+        <article class="rule-card">
+          <h3>Streaming Controller 状态机</h3>
+          <p class="kind">STREAMING ROUTE · LISTEN / THINK / SPEAK</p>
+          <ol>
+            <li>listen + <code>&lt;complete&gt;</code> → think，并启动外部 LLM；<code>&lt;incomplete&gt;</code> 保持 listen、无副作用。</li>
+            <li>think 中首个非空 LLM token 到达 → speak；句子完成时 flush / 启动 TTS。若 EOS 前没有 token，则回 listen。</li>
+            <li>think + <code>&lt;wait&gt;</code> → 取消 LLM、停止 TTS、清空残余并回 listen；<code>&lt;backchannel&gt;</code> 保持 think、无副作用。</li>
+            <li>speak + <code>&lt;wait&gt;</code> → 取消/停止/清空并回 listen；<code>&lt;backchannel&gt;</code> 保持 speak、继续当前流程。</li>
+            <li>TTS 播放完成 → listen。这里的四个 token 与大模型五标签不是同一套输出协议。</li>
+          </ol>
+        </article>
+
+        <article class="rule-card">
+          <h3>大模型标签定义 / 标注规则</h3>
+          <p class="kind">PROMPT / ANNOTATION · NOT DETERMINISTIC CODE</p>
+          <ol>
+            <li>旧版/当前模型标签空间文档写法：教师 SPEAKING 时只允许 <code>[C.SPEAK]</code>、<code>[S.LISTEN]</code>；LISTENING 时允许 <code>[IGNORE]</code>、<code>[C.LISTEN]</code>、<code>[S.SPEAK]</code>。</li>
+            <li>2026-09-01 新标注规范改为先对所有音频判断 <code>[IGNORE]</code>，并允许教师 SPEAKING 时把无关音频标成 <code>[IGNORE]</code>。</li>
+            <li>两份定义存在冲突；流程图只能声明采用哪份口径，不能把其中一份包装成唯一线上真相。</li>
+          </ol>
+        </article>
+
+        <article class="rule-card rule-card-wide">
+          <h3>大模型入口服务动作映射</h3>
+          <p class="kind">CONFIRMED ROUTE · MODEL LABEL → DETERMINISTIC ACTION</p>
+          <ol>
+            <li><code>[IGNORE]</code>：忽略本次输入，不触发回复动作；<code>[C.LISTEN]</code>：保持收听，不提交新回复。</li>
+            <li><code>[S.SPEAK]</code>：提交/生成教师回复，启动 Teacher LLM / TTS。</li>
+            <li><code>[C.SPEAK]</code>：保留当前教师回复与播报，不切换到学生。</li>
+            <li><code>[S.LISTEN]</code>：停止 TTS、取消旧回复、清理残余并转为听学生。</li>
+            <li>动作由 <code>apeman-cn-voice-input-intra</code> 执行；不要把它命名为 <code>SemanticVadController</code>。</li>
+          </ol>
+        </article>
+      </div>
+      <div class="callout"><strong>尚未进入主协议的标注项：</strong><code>[无法判断]</code> 用于“确有近场学生说话，但内容因方言/不清楚等无法分类”。现有材料不足以证明线上五分类模型和入口服务已经支持该标签，因此不并入下面的五标签流程。</div>
+    </section>
+
+    <section class="diagram-section">
+      <h2>04 · 大模型 Turn Taking：五标签业务语义展开</h2>
+      <p class="section-intro">下面按 2026-09-01 新标注规范，把一次性五分类结果整理成人能阅读的业务判断框架。它用于理解标签、检查标注和排查误判，不代表 Qwen3-Omni 内部按这些节点串行计算。</p>
+      <div class="callout"><strong>与第一张图的关系：</strong>这张图只展开第一张图中的“大模型 Turn Taking”业务语义；输出的五个标签由<strong>大模型入口服务</strong>执行。VAD 是相邻能力，ASR 直连 conductor 也未被现有材料证明，因此都不画成此图内部步骤。</div>
+      <div class="callout"><strong>标签口径冲突：</strong>本图采用 2026-09-01“先判断 IGNORE”的新标注规则。旧版/当前模型标签空间文档则规定教师 SPEAKING 时只有 <code>[C.SPEAK]</code> / <code>[S.LISTEN]</code>，把 <code>[IGNORE]</code> 放在 LISTENING 分支。上线排障时必须核对实际 Prompt、训练标签和模型版本。</div>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 1200 980" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="field-control-flow-title field-control-flow-desc">
+          <title id="field-control-flow-title">大模型 Turn Taking 五标签业务语义展开</title>
+          <desc id="field-control-flow-desc">按照 2026 年 9 月 1 日新标注规范，先判断输入是否应忽略，再根据教师说话状态、学生表达完整性或打断有效性选择五个模型标签；每个标签由大模型入口服务映射为实际动作。</desc>
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+            <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#eb6c36"/></marker>
+          </defs>
+          <rect width="1200" height="980" fill="#f5f5f5"/>
+
+          <rect x="240" y="8" width="720" height="24" rx="4" fill="rgba(235,108,54,0.08)" stroke="rgba(235,108,54,0.40)" stroke-width="0.8"/>
+          <text x="600" y="24" class="node-note">按 2026-09-01 标注语义绘制 · 不是模型内部计算图</text>
+
+          <!-- Connectors before nodes -->
+          <path d="M600 104 V160" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+          <!-- IGNORE: yes branch -->
+          <path d="M480 220 H208 Q200 220 200 228 V736" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+          <rect x="304" y="196" width="104" height="16" rx="4" fill="#f5f5f5"/>
+          <text x="356" y="208" class="branch-label">是 · 应忽略</text>
+
+          <!-- Continue to teacher state -->
+          <path d="M600 280 V328" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+          <rect x="616" y="292" width="80" height="16" rx="4" fill="#f5f5f5"/>
+          <text x="656" y="304" class="branch-label">否 · 继续</text>
+
+          <!-- Listening / speaking branches -->
+          <path d="M490 388 H308 Q300 388 300 396 V504" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+          <rect x="344" y="364" width="112" height="16" rx="4" fill="#f5f5f5"/>
+          <text x="400" y="376" class="branch-label">否 · LISTENING</text>
+
+          <path d="M710 388 H892 Q900 388 900 396 V504" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+          <rect x="744" y="364" width="112" height="16" rx="4" fill="#f5f5f5"/>
+          <text x="800" y="376" class="branch-label">是 · SPEAKING</text>
+
+          <!-- Student complete branches -->
+          <path d="M300 624 V680 Q300 688 308 688 H376 Q384 688 384 696 V736" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+          <rect x="304" y="648" width="88" height="16" rx="4" fill="#f5f5f5"/>
+          <text x="348" y="660" class="branch-label">否 · 未说完</text>
+
+          <path d="M410 564 H560 Q568 564 568 572 V736" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+          <rect x="468" y="540" width="88" height="16" rx="4" fill="#f5f5f5"/>
+          <text x="512" y="552" class="branch-label">是 · 已说完</text>
+
+          <!-- Interruption branches -->
+          <path d="M790 564 H760 Q752 564 752 572 V736" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+          <rect x="680" y="540" width="96" height="16" rx="4" fill="#f5f5f5"/>
+          <text x="728" y="552" class="branch-label">否 · 附和/无效</text>
+
+          <path d="M1010 564 H1032 Q1040 564 1040 572 V688 Q1040 696 1032 696 H944 Q936 696 936 704 V736" fill="none" stroke="#eb6c36" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+          <rect x="1016" y="540" width="72" height="16" rx="4" fill="#f5f5f5"/>
+          <text x="1052" y="552" class="branch-label-accent">是 · 有效</text>
+
+          <!-- Input -->
+          <rect x="432" y="48" width="336" height="56" rx="28" fill="rgba(79,93,117,0.10)" stroke="#7a8399" stroke-width="1.2"/>
+          <text x="600" y="72" class="node-name">大模型场控获得当前轮输入</text>
+          <text x="600" y="92" class="tech">AUDIO · TEACHER STATE · TASK CONTEXT · HISTORY</text>
+
+          <!-- Decisions -->
+          <polygon points="600,160 720,220 600,280 480,220" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+          <text x="600" y="212" class="node-name">是否应忽略此输入？</text>
+          <text x="600" y="236" class="node-note">噪声 / 远场 / 回声 / 非目标或无关人声</text>
+
+          <polygon points="600,328 710,388 600,448 490,388" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+          <text x="600" y="380" class="node-name">教师正在说话吗？</text>
+          <text x="600" y="404" class="node-note">SPEAKING / LISTENING</text>
+
+          <polygon points="300,504 410,564 300,624 190,564" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+          <text x="300" y="556" class="node-name">学生已经说完吗？</text>
+          <text x="300" y="580" class="node-note">语义与教学任务是否完整</text>
+
+          <polygon points="900,504 1010,564 900,624 790,564" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+          <text x="900" y="556" class="node-name">构成有效打断吗？</text>
+          <text x="900" y="580" class="node-note">当前教师回复是否仍适用</text>
+
+          <text x="600" y="714" class="legend-label" text-anchor="middle">MODEL LABEL → ENTRY SERVICE ACTION</text>
+
+          <!-- Five distinct outcomes; every connector lands on its own card -->
+          <rect x="120" y="736" width="160" height="96" rx="8" fill="#ffffff" stroke="rgba(45,49,66,0.28)" stroke-width="1"/>
+          <text x="200" y="766" class="action-code">[IGNORE]</text>
+          <text x="200" y="792" class="action-note">忽略本次输入</text>
+          <text x="200" y="812" class="action-note">不触发回复动作</text>
+
+          <rect x="304" y="736" width="160" height="96" rx="8" fill="#ffffff" stroke="rgba(45,49,66,0.28)" stroke-width="1"/>
+          <text x="384" y="766" class="action-code">[C.LISTEN]</text>
+          <text x="384" y="792" class="action-note">保持收听</text>
+          <text x="384" y="812" class="action-note">不提交新回复</text>
+
+          <rect x="488" y="736" width="160" height="96" rx="8" fill="#ffffff" stroke="rgba(45,49,66,0.28)" stroke-width="1"/>
+          <text x="568" y="766" class="action-code">[S.SPEAK]</text>
+          <text x="568" y="792" class="action-note">提交教师回复</text>
+          <text x="568" y="812" class="action-note">启动 LLM / TTS</text>
+
+          <rect x="672" y="736" width="160" height="96" rx="8" fill="#ffffff" stroke="rgba(45,49,66,0.28)" stroke-width="1"/>
+          <text x="752" y="766" class="action-code">[C.SPEAK]</text>
+          <text x="752" y="792" class="action-note">保留当前回复</text>
+          <text x="752" y="812" class="action-note">继续当前播报</text>
+
+          <rect x="856" y="736" width="160" height="96" rx="8" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1.2"/>
+          <text x="936" y="766" class="action-code-accent">[S.LISTEN]</text>
+          <text x="936" y="792" class="action-note">停 TTS / 取消旧回复</text>
+          <text x="936" y="812" class="action-note">清理残余并转听</text>
+
+          <rect x="232" y="852" width="736" height="32" rx="4" fill="rgba(45,49,66,0.025)" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+          <text x="600" y="872" class="node-note">入口服务执行后等待下一次大模型判断；listen / think / speak 只属于流式 Controller 状态机</text>
+
+          <!-- Legend -->
+          <line x1="40" y1="908" x2="1160" y2="908" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+          <text x="40" y="936" class="legend-label">LEGEND</text>
+          <rect x="144" y="924" width="24" height="16" rx="8" fill="rgba(79,93,117,0.10)" stroke="#7a8399" stroke-width="0.8"/>
+          <text x="180" y="936" class="legend-text">当前轮输入</text>
+          <polygon points="360,924 376,932 360,940 344,932" fill="#ffffff" stroke="#2d3142" stroke-width="0.8"/>
+          <text x="388" y="936" class="legend-text">业务语义判断</text>
+          <rect x="568" y="924" width="24" height="16" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)" stroke-width="0.8"/>
+          <text x="604" y="936" class="legend-text">标签 / 入口服务动作</text>
+          <line x1="832" y1="932" x2="872" y2="932" stroke="#eb6c36" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+          <text x="888" y="936" class="legend-text">有效打断路径</text>
+        </svg>
+      </div>
+    </section>
+
+    <footer>
+      场控只决定“何时听、何时说”；教学内容仍由 Teacher / LLM 生成。本页只用实线表达文档已确认的线上调用关系；研发方案、独立能力、标签口径冲突和生产状态未知项均明确标注，不凭推测补齐。
+    </footer>
+  </main>
+</body>
+</html>
