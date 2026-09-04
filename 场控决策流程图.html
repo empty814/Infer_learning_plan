@@ -318,135 +318,154 @@
   <main class="frame">
     <p class="eyebrow">FIELD CONTROL · SYSTEM & DECISION</p>
     <h1>场控系统：大模型、小模型与控制流程</h1>
-    <p class="subtitle">先分清两套不同的场控路径：线上已确认的大模型入口服务链路，以及流式小模型 Controller 的研发/服务化方案；再逐项列出已知模型、版本、业务定义与确定性执行规则。</p>
+    <p class="subtitle">线上入口已经把 VAD、ASR、多人声识别和大模型 Turn Taking 组织在同一套双工协议中；大模型异常时回退到旧 Turn Taking 服务。SemanticVadController 是另一套流式编排研发代码，不属于这条已确认生产链。</p>
 
     <section class="diagram-section">
       <h2>01 · 系统全景：已确认链路与研发方案</h2>
-      <p class="section-intro">上半部分是文档能够确认的线上大模型调用关系：<code>apeman-cn-voice-input-intra</code> 调用 <code>apeman-qwen3-omni-conductor</code>，再由入口服务执行 Teacher LLM / TTS 动作。中间部分是流式/双工 Controller 的设计与实现语义，不代表已证明接入生产；底部 VAD、ASR 是看板中的独立能力，现有材料未证明它们与上方两条路径存在图中所示的直接调用关系，因此不画连线。</p>
+      <p class="section-intro">上半部分是接口文档、上线文档和服务代码共同确认的线上链路：<code>AITutorCnDuplex</code> 在 <code>apeman-cn-voice-input-intra</code> 内维护双工状态，可配置使用 FireRed VAD 和多人声 ASR；开启 <code>enableLlmTurnTaking</code> 后由入口调用 <code>apeman-qwen3-omni-conductor</code>，再把判断映射成 <code>msgType</code> 返回给业务客户端执行提交、继续或停止。LLM 场控异常时回退到旧 <code>apeman-turn-take-v2</code>。下半部分是 <code>SemanticVadController</code> 流式编排研发代码，现有资料未证明它接入当前线上链。</p>
 
       <div class="diagram-wrap">
-        <svg viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="field-control-architecture-title field-control-architecture-desc">
+        <svg viewBox="0 0 1200 780" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="field-control-architecture-title field-control-architecture-desc">
           <title id="field-control-architecture-title">场控已确认链路与流式研发方案</title>
-          <desc id="field-control-architecture-desc">图中区分三类信息：已确认的大模型入口服务调用链、尚未证明生产接入的流式 Controller 方案，以及与两条路径直接关系尚未确认的独立 VAD 和多说话人 ASR 能力。</desc>
+          <desc id="field-control-architecture-desc">图中区分当前线上入口编排链、旧 Turn Taking 回退服务和未证实接入生产的 SemanticVadController 研发路线。VAD 与多人声 ASR 是入口可配置能力。</desc>
           <defs>
             <marker id="arch-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
             <marker id="arch-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#eb6c36"/></marker>
             <marker id="arch-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
           </defs>
-          <rect width="1200" height="760" fill="#f5f5f5"/>
+          <rect width="1200" height="780" fill="#f5f5f5"/>
 
-          <!-- Three evidence zones -->
-          <rect x="216" y="64" width="952" height="240" rx="8" fill="rgba(46,90,168,0.025)" stroke="rgba(46,90,168,0.22)" stroke-width="1"/>
+          <!-- Two evidence zones -->
+          <rect x="216" y="64" width="952" height="288" rx="8" fill="rgba(46,90,168,0.025)" stroke="rgba(46,90,168,0.22)" stroke-width="1"/>
           <rect x="232" y="68" width="136" height="16" rx="4" fill="#f5f5f5"/>
           <text x="300" y="80" class="tag">CONFIRMED ONLINE ROUTE</text>
 
-          <rect x="216" y="328" width="952" height="240" rx="8" fill="rgba(45,49,66,0.018)" stroke="rgba(45,49,66,0.24)" stroke-width="1" stroke-dasharray="5,4"/>
-          <rect x="232" y="332" width="160" height="16" rx="4" fill="#f5f5f5"/>
-          <text x="312" y="344" class="tag">STREAMING / DUPLEX DESIGN</text>
+          <rect x="216" y="440" width="952" height="208" rx="8" fill="rgba(45,49,66,0.018)" stroke="rgba(45,49,66,0.24)" stroke-width="1" stroke-dasharray="5,4"/>
+          <rect x="232" y="444" width="232" height="16" rx="4" fill="#f5f5f5"/>
+          <text x="348" y="456" class="tag">R&amp;D CODE PATH · NOT ONLINE WIRING</text>
 
-          <rect x="216" y="584" width="952" height="112" rx="8" fill="rgba(45,49,66,0.012)" stroke="rgba(45,49,66,0.18)" stroke-width="1" stroke-dasharray="2,4"/>
-          <rect x="232" y="588" width="152" height="16" rx="4" fill="#f5f5f5"/>
-          <text x="308" y="600" class="tag">ADJACENT MODEL CAPABILITIES</text>
+          <!-- Confirmed online route connectors -->
+          <path d="M184 176 H248" fill="none" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#arch-arrow-link)"/>
+          <rect x="192" y="148" width="40" height="16" rx="4" fill="#f5f5f5"/>
+          <text x="212" y="160" class="branch-label">WS 音频</text>
 
-          <!-- Shared input -->
-          <rect x="56" y="160" width="128" height="320" rx="8" fill="rgba(79,93,117,0.08)" stroke="#7a8399" stroke-width="1.2"/>
-          <text x="120" y="264" class="node-name">课堂输入</text>
-          <text x="120" y="294" class="node-note">学生音频</text>
-          <text x="120" y="318" class="node-note">教师状态</text>
-          <text x="120" y="342" class="node-note">题目与历史</text>
-          <text x="120" y="430" class="tech">SHARED CONTEXT</text>
+          <path d="M432 164 H448" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arch-arrow-link)"/>
+          <path d="M432 240 H448" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arch-arrow-link)"/>
 
-          <!-- Confirmed large-model route connectors -->
-          <path d="M184 176 H304" fill="none" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#arch-arrow-link)"/>
-          <text x="244" y="164" class="branch-label">当前轮输入</text>
+          <path d="M656 144 H696" fill="none" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#arch-arrow-link)"/>
+          <path d="M696 184 H656" fill="none" stroke="#eb6c36" stroke-width="1.4" marker-end="url(#arch-arrow-accent)"/>
 
-          <path d="M544 140 H648" fill="none" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#arch-arrow-link)"/>
-          <text x="596" y="128" class="branch-label">推理请求</text>
+          <path d="M656 256 H696" fill="none" stroke="#eb6c36" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arch-arrow-accent)"/>
 
-          <path d="M648 180 H544" fill="none" stroke="#eb6c36" stroke-width="1.4" marker-end="url(#arch-arrow-accent)"/>
-          <text x="596" y="198" class="branch-label-accent">五分类结果</text>
+          <path d="M656 304 H1028 Q1036 304 1036 296 V288" fill="none" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#arch-arrow-link)"/>
+          <rect x="728" y="292" width="184" height="16" rx="4" fill="#f5f5f5"/>
+          <text x="820" y="304" class="branch-label">返回 ASR + msgType 控制事件</text>
 
-          <path d="M424 208 V256 Q424 264 432 264 H1028 Q1036 264 1036 256 V208" fill="none" stroke="#eb6c36" stroke-width="1.4" marker-end="url(#arch-arrow-accent)"/>
-          <rect x="674" y="250" width="176" height="20" rx="4" fill="#f5f5f5"/>
-          <text x="762" y="264" class="branch-label-accent">入口服务校验并执行动作</text>
+          <!-- Relationship between production route and R&D implementation -->
+          <line x1="600" y1="352" x2="600" y2="368" stroke="rgba(45,49,66,0.30)" stroke-width="1" stroke-dasharray="2,4"/>
+          <line x1="600" y1="420" x2="600" y2="440" stroke="rgba(45,49,66,0.30)" stroke-width="1" stroke-dasharray="2,4"/>
 
-          <!-- Streaming design connectors -->
-          <path d="M184 448 H304" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arch-arrow)"/>
-          <text x="244" y="436" class="branch-label">音频 chunk</text>
+          <!-- Streaming R&D connectors -->
+          <path d="M184 548 H304" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arch-arrow)"/>
+          <rect x="188" y="520" width="88" height="16" rx="4" fill="#f5f5f5"/>
+          <text x="232" y="532" class="branch-label">200 ms chunk</text>
 
-          <path d="M576 448 H648" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arch-arrow)"/>
-          <text x="612" y="436" class="branch-label">事件 / token</text>
+          <path d="M576 548 H648" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arch-arrow)"/>
+          <rect x="580" y="520" width="64" height="16" rx="4" fill="#f5f5f5"/>
+          <text x="612" y="532" class="branch-label">事件 / token</text>
 
-          <path d="M888 448 H944" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arch-arrow)"/>
-          <text x="916" y="436" class="branch-label">控制调用</text>
+          <path d="M888 548 H944" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arch-arrow)"/>
+          <rect x="892" y="520" width="48" height="16" rx="4" fill="#f5f5f5"/>
+          <text x="916" y="532" class="branch-label">控制调用</text>
 
-          <!-- Confirmed route nodes -->
-          <rect x="304" y="112" width="240" height="96" rx="8" fill="#ffffff" stroke="#2e5aa8" stroke-width="1.2"/>
-          <rect x="320" y="124" width="104" height="16" rx="4" fill="transparent" stroke="rgba(46,90,168,0.42)" stroke-width="0.8"/>
-          <text x="372" y="136" class="tag">ENTRY SERVICE</text>
-          <text x="424" y="160" class="node-name">大模型入口服务</text>
-          <text x="424" y="182" class="node-note">组织 Prompt / 上下文 / 输出格式</text>
-          <text x="424" y="200" class="tech">apeman-cn-voice-input-intra</text>
+          <!-- Shared input and cross-route relationship annotation -->
+          <rect x="56" y="144" width="128" height="428" rx="8" fill="rgba(79,93,117,0.08)" stroke="#7a8399" stroke-width="1.2"/>
+          <text x="120" y="280" class="node-name">课堂连续输入</text>
+          <text x="120" y="312" class="node-note">学生音频流</text>
+          <text x="120" y="336" class="node-note">教师状态变化</text>
+          <text x="120" y="360" class="node-note">题目与历史</text>
+          <text x="120" y="524" class="tech">SHARED CONTEXT</text>
 
-          <rect x="648" y="112" width="240" height="96" rx="8" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1.2"/>
-          <rect x="664" y="124" width="112" height="16" rx="4" fill="transparent" stroke="rgba(235,108,54,0.50)" stroke-width="0.8"/>
-          <text x="720" y="136" class="tag">MODEL SERVICE</text>
-          <text x="768" y="160" class="node-name">大模型 Turn Taking</text>
-          <text x="768" y="182" class="node-note">Qwen3-Omni 30B-A3B</text>
-          <text x="768" y="200" class="tech">apeman-qwen3-omni-conductor</text>
+          <rect x="304" y="368" width="824" height="52" rx="8" fill="#f5f5f5" stroke="rgba(45,49,66,0.24)" stroke-width="1" stroke-dasharray="2,4"/>
+          <text x="716" y="388" class="node-name">线上回退服务 ≠ SemanticVadController</text>
+          <text x="716" y="408" class="node-note">前者是 apeman-turn-take-v2｜后者是另一路流式编排研发代码｜未发现生产串联证据</text>
 
-          <rect x="944" y="112" width="184" height="96" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+          <!-- Confirmed online route nodes -->
+          <rect x="232" y="104" width="424" height="216" rx="8" fill="#ffffff" stroke="#2e5aa8" stroke-width="1.2"/>
+          <rect x="248" y="96" width="216" height="16" rx="4" fill="#f5f5f5"/>
+          <text x="356" y="108" class="tag">ENTRY · apeman-cn-voice-input-intra</text>
+
+          <rect x="248" y="136" width="184" height="136" rx="8" fill="rgba(46,90,168,0.04)" stroke="rgba(46,90,168,0.42)" stroke-width="1"/>
+          <text x="340" y="160" class="node-name">AITutorCnDuplex</text>
+          <text x="340" y="184" class="node-note">AssistantState / 上下文</text>
+          <text x="340" y="204" class="node-note">当前轮片段累计与判停</text>
+          <text x="340" y="224" class="node-note">组装大模型 messages</text>
+          <text x="340" y="252" class="tech">WebSocket 双工长连接</text>
+
+          <rect x="448" y="136" width="192" height="56" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+          <text x="544" y="156" class="node-name">VAD 边界</text>
+          <text x="544" y="176" class="node-note">默认 KVad｜可选 FireRed</text>
+          <text x="544" y="188" class="tech">enableFireRedVad</text>
+
+          <rect x="448" y="208" width="192" height="64" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+          <text x="544" y="228" class="node-name">ASR / 多人声</text>
+          <text x="544" y="248" class="node-note">Spike｜可选 multispeaker</text>
+          <text x="544" y="264" class="tech">useMultiSpeaker</text>
+
+          <rect x="696" y="104" width="200" height="104" rx="8" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1.2"/>
+          <rect x="712" y="116" width="112" height="16" rx="4" fill="transparent" stroke="rgba(235,108,54,0.50)" stroke-width="0.8"/>
+          <text x="768" y="128" class="tag">MODEL SERVICE</text>
+          <text x="796" y="152" class="node-name">大模型 Turn Taking</text>
+          <text x="796" y="174" class="node-note">由 enableLlmTurnTaking 开启</text>
+          <text x="796" y="194" class="tech">qwen3-omni-conductor</text>
+
+          <rect x="696" y="224" width="200" height="64" rx="8" fill="#ffffff" stroke="#eb6c36" stroke-width="1" stroke-dasharray="5,4"/>
+          <text x="796" y="248" class="node-name">旧 Turn Taking</text>
+          <text x="796" y="268" class="node-note">LLM 关闭、超时或异常时回退</text>
+          <text x="796" y="284" class="tech">apeman-turn-take-v2</text>
+
+          <rect x="944" y="112" width="184" height="176" rx="8" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
           <rect x="960" y="124" width="56" height="16" rx="4" fill="transparent" stroke="rgba(45,49,66,0.40)" stroke-width="0.8"/>
-          <text x="988" y="136" class="tag">ACTION</text>
-          <text x="1036" y="160" class="node-name">Teacher LLM / TTS</text>
-          <text x="1036" y="184" class="node-note">启动、继续、停止或取消</text>
-
-          <text x="768" y="292" class="node-note">当前文档：v0.4 在线 · v0.6 已回滚</text>
+          <text x="988" y="136" class="tag">CLIENT</text>
+          <text x="1036" y="160" class="node-name">业务客户端 / Teacher</text>
+          <text x="1036" y="188" class="node-note">msgType 11：停止 TTS</text>
+          <text x="1036" y="210" class="node-note">msgType 12：继续播放</text>
+          <text x="1036" y="232" class="node-note">msgType 13：提交 Teacher LLM</text>
+          <text x="1036" y="254" class="node-note">msgType 14：继续等待</text>
+          <text x="1036" y="276" class="tech">ACTION OWNER</text>
 
           <!-- Streaming design nodes -->
-          <rect x="304" y="384" width="272" height="128" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.34)" stroke-width="1.1" stroke-dasharray="5,4"/>
-          <rect x="320" y="396" width="112" height="16" rx="4" fill="transparent" stroke="rgba(45,49,66,0.30)" stroke-width="0.8"/>
-          <text x="376" y="408" class="tag">STREAMING TT RUNTIME</text>
-          <text x="440" y="436" class="node-name">流式 Turn Taking</text>
-          <text x="440" y="462" class="node-note">声学头：speech / silence / noise</text>
-          <text x="440" y="484" class="node-note">决策头：complete / incomplete</text>
-          <text x="440" y="502" class="node-note">wait / backchannel</text>
+          <rect x="304" y="484" width="272" height="128" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.34)" stroke-width="1.1" stroke-dasharray="5,4"/>
+          <rect x="320" y="496" width="112" height="16" rx="4" fill="transparent" stroke="rgba(45,49,66,0.30)" stroke-width="0.8"/>
+          <text x="376" y="508" class="tag">SEMANTIC VAD RUNTIME</text>
+          <text x="440" y="536" class="node-name">流式语义模型</text>
+          <text x="440" y="562" class="node-note">声学：speech / silence / noise</text>
+          <text x="440" y="584" class="node-note">决策：complete / incomplete</text>
+          <text x="440" y="602" class="node-note">wait / backchannel</text>
 
-          <rect x="648" y="392" width="240" height="112" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.34)" stroke-width="1.1" stroke-dasharray="5,4"/>
-          <rect x="664" y="404" width="104" height="16" rx="4" fill="transparent" stroke="rgba(45,49,66,0.30)" stroke-width="0.8"/>
-          <text x="716" y="416" class="tag">CODE CONTROLLER</text>
-          <text x="768" y="448" class="node-name">SemanticVadController</text>
-          <text x="768" y="474" class="node-note">listen / think / speak 状态机</text>
-          <text x="768" y="494" class="node-note">研发实现；生产接入未证实</text>
+          <rect x="648" y="492" width="240" height="112" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.34)" stroke-width="1.1" stroke-dasharray="5,4"/>
+          <rect x="664" y="504" width="104" height="16" rx="4" fill="transparent" stroke="rgba(45,49,66,0.30)" stroke-width="0.8"/>
+          <text x="716" y="516" class="tag">CODE CONTROLLER</text>
+          <text x="768" y="548" class="node-name">SemanticVadController</text>
+          <text x="768" y="574" class="node-note">listen / think / speak 状态机</text>
+          <text x="768" y="594" class="node-note">28/28 单测；生产接入未证实</text>
 
-          <rect x="944" y="392" width="184" height="112" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.34)" stroke-width="1.1" stroke-dasharray="5,4"/>
-          <rect x="960" y="404" width="88" height="16" rx="4" fill="transparent" stroke="rgba(45,49,66,0.30)" stroke-width="0.8"/>
-          <text x="1004" y="416" class="tag">EXTERNAL IO</text>
-          <text x="1036" y="448" class="node-name">外部 LLM / TTS</text>
-          <text x="1036" y="474" class="node-note">由 Controller 编排</text>
-          <text x="1036" y="494" class="node-note">生产接入未证实</text>
-
-          <!-- Adjacent, deliberately unconnected -->
-          <rect x="304" y="620" width="272" height="64" rx="8" fill="#ffffff" stroke="rgba(45,49,66,0.24)" stroke-width="1" stroke-dasharray="2,4"/>
-          <text x="440" y="646" class="node-name">独立 VAD 能力</text>
-          <text x="440" y="668" class="node-note">FireRed / tiny-v0.2 谱系；直接接线未证实</text>
-
-          <rect x="648" y="620" width="272" height="64" rx="8" fill="#ffffff" stroke="rgba(45,49,66,0.24)" stroke-width="1" stroke-dasharray="2,4"/>
-          <text x="784" y="646" class="node-name">多说话人 ASR</text>
-          <text x="784" y="668" class="node-note">v1.2 / Speaker ID；直连 conductor 未证实</text>
-
-          <text x="1036" y="646" class="node-note">看板独立条目</text>
-          <text x="1036" y="668" class="node-note">不凭推测补画数据流</text>
+          <rect x="944" y="492" width="184" height="112" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.34)" stroke-width="1.1" stroke-dasharray="5,4"/>
+          <rect x="960" y="504" width="88" height="16" rx="4" fill="transparent" stroke="rgba(45,49,66,0.30)" stroke-width="0.8"/>
+          <text x="1004" y="516" class="tag">EXTERNAL IO</text>
+          <text x="1036" y="548" class="node-name">外部 LLM / TTS</text>
+          <text x="1036" y="574" class="node-note">由 Controller 直接编排</text>
+          <text x="1036" y="594" class="node-note">生产 adapter 未证实</text>
 
           <!-- Legend -->
-          <line x1="40" y1="716" x2="1160" y2="716" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
-          <text x="40" y="744" class="legend-label">LEGEND</text>
-          <line x1="144" y1="740" x2="188" y2="740" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#arch-arrow-link)"/>
-          <text x="204" y="744" class="legend-text">文档已确认调用关系</text>
-          <line x1="424" y1="740" x2="468" y2="740" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arch-arrow)"/>
-          <text x="484" y="744" class="legend-text">流式研发/设计关系</text>
-          <rect x="704" y="732" width="28" height="16" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.24)" stroke-width="1" stroke-dasharray="2,4"/>
-          <text x="748" y="744" class="legend-text">独立能力；与主链直连未证实</text>
+          <line x1="40" y1="692" x2="1160" y2="692" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+          <text x="40" y="724" class="legend-label">LEGEND</text>
+          <line x1="144" y1="720" x2="188" y2="720" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#arch-arrow-link)"/>
+          <text x="204" y="724" class="legend-text">已确认线上调用 / 协议</text>
+          <line x1="424" y1="720" x2="468" y2="720" stroke="#eb6c36" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arch-arrow-accent)"/>
+          <text x="484" y="724" class="legend-text">已确认 fallback</text>
+          <line x1="680" y1="720" x2="724" y2="720" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arch-arrow)"/>
+          <text x="740" y="724" class="legend-text">研发代码关系；未证实生产接入</text>
         </svg>
       </div>
     </section>
@@ -470,16 +489,23 @@
             <tr>
               <td>大模型 Turn Taking</td>
               <td><span class="status status-known">模型</span><br><strong>v0.4</strong>：版本名 <code>0717-label-only</code>；tag <code>conductor-20260717-label-only</code>。<br><strong>v0.6</strong>：Qwen3-Omni 30B-A3B Instruct MCore，全参数微调；tag <code>conductor-v-0-6</code>，最新页面记为已回滚。</td>
-              <td>输入：系统提示与标签定义、题目/标准答案/知识点、教师状态、教师最近一句、当前学生音频、多轮历史。<br>输出：<code>[IGNORE]</code>、<code>[C.LISTEN]</code>、<code>[S.SPEAK]</code>、<code>[C.SPEAK]</code>、<code>[S.LISTEN]</code>。</td>
-              <td>v0.6 看板准确率 84.14%；v0.4 约 83.0%。服务名 <code>apeman-qwen3-omni-conductor</code>，由 <code>MODEL_TAG</code> 切换。<br><strong>当前文档口径：</strong>v0.4 在线，v0.6 已回滚。</td>
+              <td>入口服务把系统提示、教学上下文、教师状态、当前音频和历史组织进 OpenAI <code>messages</code>。Conductor 返回原始文本，期望内容为 <code>[IGNORE]</code>、<code>[C.LISTEN]</code>、<code>[S.SPEAK]</code>、<code>[C.SPEAK]</code> 或 <code>[S.LISTEN]</code>；服务层不校验标签。</td>
+              <td>v0.6 看板准确率 84.14%；v0.4 约 83.0%。服务通过 <code>POST /v1/chat/completions</code> 推理，由 <code>MODEL_TAG</code> 切换 checkpoint。<br><strong>当前文档口径：</strong>v0.4 在线，v0.6 已回滚。</td>
               <td><span class="status status-check">状态冲突</span><br>看板记 v0.6 于 2026-08-24 上线；2026-09-03 页面又记“已回滚 v0.4”。当前生产 tag、回滚原因和恢复条件待查。</td>
             </tr>
             <tr>
-              <td>流式小模型 Turn Taking</td>
-              <td><span class="status status-exp">流式路径</span><br>已知为 <strong>v2</strong>；另有 <code>0804_data</code> 变体。文档未明确写出基座模型、参数量、checkpoint/tag。</td>
-              <td>约每 200 ms PCM chunk 经 <code>encode_audio_chunk</code>；声学头输出 speech/silence/noise；决策头按状态输出 <code>&lt;complete&gt;</code>、<code>&lt;incomplete&gt;</code>、<code>&lt;wait&gt;</code>、<code>&lt;backchannel&gt;</code>。</td>
-              <td>固定盲测共 1900 次决策，但只对 889 次计分：v2 为 735/889（82.68%），<code>0804_data</code> 为 736/889（82.79%），两者仅差 1 个样本；<code>wait</code> 支持数仅 2。该结果是稀疏 teacher-force 评测，不是生产端到端指标。看板标 2026-07-31 online，但体验记录仍指向测试 Demo。</td>
-              <td><span class="status status-check">待生产核实</span><br>生产是否实际承载流量、基座架构、模型 tag 与服务名均未从现有文档确认。</td>
+              <td>旧版 Turn Taking fallback</td>
+              <td><span class="status status-known">线上回退</span><br>服务名 <code>apeman-turn-take-v2</code>；看板记录当前版本为 <strong>v2</strong>。</td>
+              <td>入口未开启大模型 Turn Taking，或大模型服务无返回、超时、调用异常时，使用原 Turn Taking 服务。它不是 <code>SemanticVadController</code>。</td>
+              <td>看板标记 2026-07-31 online；2026-09-04 交接清单把该服务列为“已经上线并且在用”的旧版中文 Turn Taking。</td>
+              <td><span class="status status-check">配置待核实</span><br>线上各 app 是否默认开启大模型、fallback 超时阈值、旧服务模型 tag 和实际流量占比。</td>
+            </tr>
+            <tr>
+              <td>流式语义模型 + Controller</td>
+              <td><span class="status status-exp">研发代码</span><br>另有 <code>0804_data</code> 变体；文档未明确写出基座模型、参数量、checkpoint/tag。</td>
+              <td>约每 200 ms PCM chunk 经 <code>encode_audio_chunk</code>；声学头输出 speech/silence/noise；决策头按状态输出 <code>&lt;complete&gt;</code>、<code>&lt;incomplete&gt;</code>、<code>&lt;wait&gt;</code>、<code>&lt;backchannel&gt;</code>，再由 <code>SemanticVadController</code> 直接编排外部 LLM/TTS。</td>
+              <td>固定盲测共 1900 次决策，只对 889 次计分：一组记录为 735/889（82.68%），<code>0804_data</code> 为 736/889（82.79%）；Controller 单元测试 28/28 通过。以上不是生产端到端验证。</td>
+              <td><span class="status status-check">未证实接入</span><br>没有生产调用、部署配置或 adapter 证据证明它已进入 <code>AITutorCnDuplex</code>。</td>
             </tr>
             <tr>
               <td>VAD 小模型</td>
@@ -498,7 +524,7 @@
             <tr>
               <td>多说话人 ASR</td>
               <td><span class="status status-known">模型</span><br>v1.2：<code>model_v8_cache_v2_target_spk_only</code>；tag <code>260807-wka-multispeaker-nospeech</code>。</td>
-              <td>输出语音转写与 Speaker ID，是一项独立模型能力，可供业务或研究使用；现有材料<strong>未证明</strong>它直接向 <code>apeman-qwen3-omni-conductor</code> 提供输入。</td>
+              <td>输出语音转写与 Speaker ID。<code>AITutorCnDuplex</code> 可通过 <code>useMultiSpeaker=true</code> 启用，并通过 <code>multiSpeakerCacheList</code> 预热参考音频；该 ASR 结果不会作为已证实的 Conductor 文本输入来理解。</td>
               <td>speakerWER 9.25%；文档标记 2026-08-07 online。cache v3 曾因重复创建新 speaker 回滚到稳定 v2。</td>
               <td>需确认线上评测脚本已包含历史 bug 修复，并持续监控 speaker 漂移。</td>
             </tr>
@@ -517,7 +543,7 @@
 
     <section class="diagram-section">
       <h2>03 · 规则分层：业务定义与代码执行</h2>
-      <p class="section-intro">“五标签应该如何理解”属于 Prompt、标注规范和业务定义；“收到标签或流式 token 后做什么”才是入口服务或 Controller 的确定性代码。两类规则必须分开，否则很容易把可解释判断框架误读成模型内部推理或代码分支。</p>
+      <p class="section-intro">“五标签应该如何理解”属于 Prompt、标注规范和业务定义；“收到大模型文本或流式 Turn Taking token 后做什么”才是入口服务或 Controller 的确定性代码。两类规则必须分开，否则很容易把可解释判断框架误读成模型内部推理或代码分支。</p>
 
       <div class="rule-grid">
         <article class="rule-card">
@@ -566,14 +592,15 @@
         </article>
 
         <article class="rule-card rule-card-wide">
-          <h3>大模型入口服务动作映射</h3>
-          <p class="kind">CONFIRMED ROUTE · MODEL LABEL → DETERMINISTIC ACTION</p>
+          <h3>入口协议映射与客户端动作</h3>
+          <p class="kind">CONFIRMED ROUTE · MODEL LABEL → MSGTYPE → CLIENT ACTION</p>
           <ol>
             <li><code>[IGNORE]</code>：忽略本次输入，不触发回复动作；<code>[C.LISTEN]</code>：保持收听，不提交新回复。</li>
             <li><code>[S.SPEAK]</code>：提交/生成教师回复，启动 Teacher LLM / TTS。</li>
             <li><code>[C.SPEAK]</code>：保留当前教师回复与播报，不切换到学生。</li>
             <li><code>[S.LISTEN]</code>：停止 TTS、取消旧回复、清理残余并转为听学生。</li>
-            <li>动作由 <code>apeman-cn-voice-input-intra</code> 执行；不要把它命名为 <code>SemanticVadController</code>。</li>
+            <li>入口服务负责解析并把判断映射成 <code>msgType</code>；是否存在严格的标签格式校验仍需查看入口服务代码。</li>
+            <li>停止/继续 TTS、提交 Teacher LLM 等动作由业务客户端或其上层编排执行，不应归到 <code>SemanticVadController</code>。</li>
           </ol>
         </article>
       </div>
@@ -583,13 +610,13 @@
     <section class="diagram-section">
       <h2>04 · 大模型 Turn Taking：五标签业务语义展开</h2>
       <p class="section-intro">下面按 2026-09-01 新标注规范，把一次性五分类结果整理成人能阅读的业务判断框架。它用于理解标签、检查标注和排查误判，不代表 Qwen3-Omni 内部按这些节点串行计算。</p>
-      <div class="callout"><strong>与第一张图的关系：</strong>这张图只展开第一张图中的“大模型 Turn Taking”业务语义；输出的五个标签由<strong>大模型入口服务</strong>执行。VAD 是相邻能力，ASR 直连 conductor 也未被现有材料证明，因此都不画成此图内部步骤。</div>
+      <div class="callout"><strong>与第一张图的关系：</strong>这张图只展开第一张图中的“大模型 Turn Taking”业务语义；Conductor 生成原始模型文本，入口服务解析并映射为 <code>msgType</code>，业务客户端再执行动作。VAD 和 ASR 已确认位于入口双工链路，但不是这张“五标签语义图”的内部推理步骤。</div>
       <div class="callout"><strong>标签口径冲突：</strong>本图采用 2026-09-01“先判断 IGNORE”的新标注规则。旧版/当前模型标签空间文档则规定教师 SPEAKING 时只有 <code>[C.SPEAK]</code> / <code>[S.LISTEN]</code>，把 <code>[IGNORE]</code> 放在 LISTENING 分支。上线排障时必须核对实际 Prompt、训练标签和模型版本。</div>
 
       <div class="diagram-wrap">
         <svg viewBox="0 0 1200 980" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="field-control-flow-title field-control-flow-desc">
           <title id="field-control-flow-title">大模型 Turn Taking 五标签业务语义展开</title>
-          <desc id="field-control-flow-desc">按照 2026 年 9 月 1 日新标注规范，先判断输入是否应忽略，再根据教师说话状态、学生表达完整性或打断有效性选择五个模型标签；每个标签由大模型入口服务映射为实际动作。</desc>
+          <desc id="field-control-flow-desc">按照 2026 年 9 月 1 日新标注规范，入口服务先提交当前音频和上下文，再由模型按业务语义生成期望的五标签文本，入口服务负责解析和映射，业务客户端负责执行实际动作。</desc>
           <defs>
             <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
             <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#eb6c36"/></marker>
@@ -641,8 +668,8 @@
 
           <!-- Input -->
           <rect x="432" y="48" width="336" height="56" rx="28" fill="rgba(79,93,117,0.10)" stroke="#7a8399" stroke-width="1.2"/>
-          <text x="600" y="72" class="node-name">大模型场控获得当前轮输入</text>
-          <text x="600" y="92" class="tech">AUDIO · TEACHER STATE · TASK CONTEXT · HISTORY</text>
+          <text x="600" y="72" class="node-name">入口服务提交当前音频与上下文</text>
+          <text x="600" y="92" class="tech">OPENAI MESSAGES · AUDIO_URL · STATE · CONTEXT · HISTORY</text>
 
           <!-- Decisions -->
           <polygon points="600,160 720,220 600,280 480,220" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
@@ -661,7 +688,7 @@
           <text x="900" y="556" class="node-name">构成有效打断吗？</text>
           <text x="900" y="580" class="node-note">当前教师回复是否仍适用</text>
 
-          <text x="600" y="714" class="legend-label" text-anchor="middle">MODEL LABEL → ENTRY SERVICE ACTION</text>
+          <text x="600" y="714" class="legend-label" text-anchor="middle">MODEL LABEL → ENTRY MSGTYPE → CLIENT ACTION</text>
 
           <!-- Five distinct outcomes; every connector lands on its own card -->
           <rect x="120" y="736" width="160" height="96" rx="8" fill="#ffffff" stroke="rgba(45,49,66,0.28)" stroke-width="1"/>
@@ -690,7 +717,7 @@
           <text x="936" y="812" class="action-note">清理残余并转听</text>
 
           <rect x="232" y="852" width="736" height="32" rx="4" fill="rgba(45,49,66,0.025)" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
-          <text x="600" y="872" class="node-note">入口服务执行后等待下一次大模型判断；listen / think / speak 只属于流式 Controller 状态机</text>
+          <text x="600" y="872" class="node-note">Conductor 不切轮；入口服务映射 msgType，业务客户端执行动作 · listen / think / speak 只属于研发 Controller</text>
 
           <!-- Legend -->
           <line x1="40" y1="908" x2="1160" y2="908" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
@@ -708,7 +735,7 @@
     </section>
 
     <footer>
-      场控只决定“何时听、何时说”；教学内容仍由 Teacher / LLM 生成。本页只用实线表达文档已确认的线上调用关系；研发方案、独立能力、标签口径冲突和生产状态未知项均明确标注，不凭推测补齐。
+      场控只决定“何时听、何时说”；教学内容仍由 Teacher / LLM 生成。Conductor 是 OpenAI-compatible vLLM 推理服务；入口服务负责双工编排与 msgType 映射，业务客户端负责动作执行。SemanticVadController 是另一套研发实现，未当作线上组件。
     </footer>
   </main>
 </body>
