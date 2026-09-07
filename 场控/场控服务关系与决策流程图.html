@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>场控服务关系与决策流程图</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box}body,h1,h2,p{margin:0}
+    :root{--paper:#f5f5f5;--ink:#2d3142;--muted:#4f5d75;--soft:#7a8399;--rule:rgba(45,49,66,.12);--accent:#eb6c36;--accent-tint:rgba(235,108,54,.08);--link:#2e5aa8;--sans:'Geist','Noto Sans SC','PingFang SC',system-ui,sans-serif;--serif:'Instrument Serif','Noto Serif SC','Songti SC',serif;--mono:'Geist Mono',ui-monospace,monospace}
+    body{padding:48px 32px;background:var(--paper);color:var(--ink);font-family:var(--sans)}main{max-width:1280px;margin:auto}.eyebrow{font:500 12px var(--mono);letter-spacing:.16em;color:var(--muted);margin-bottom:12px}h1{font:400 32px/1.3 var(--serif);margin-bottom:12px}.subtitle,.intro{font-size:16px;line-height:1.8;color:var(--muted);max-width:1060px}.meta{font-size:12px;color:var(--soft);margin-top:12px;line-height:1.8}section{margin-top:40px}section+section{border-top:1px solid var(--rule);padding-top:40px}h2{font:400 28px/1.4 var(--serif);margin-bottom:8px}.diagram-wrap{overflow-x:auto;margin-top:16px}svg{display:block;width:100%;min-width:1120px;height:auto}.name{font:600 20px var(--sans);fill:var(--ink);text-anchor:middle}.note{font:400 16px var(--sans);fill:var(--muted);text-anchor:middle}.tech{font:400 12px var(--mono);fill:var(--muted);text-anchor:middle}.tag{font:500 12px var(--mono);fill:var(--soft);letter-spacing:.08em}.label{font:500 12px var(--sans);fill:var(--muted);text-anchor:middle}.legend{font:400 12px var(--sans);fill:var(--muted)}.node{fill:#fff;stroke:var(--ink);stroke-width:1.2}.focal{fill:var(--accent-tint);stroke:var(--accent);stroke-width:1.2}.input{fill:rgba(79,93,117,.08);stroke:var(--soft);stroke-width:1.2}.optional{fill:rgba(45,49,66,.02);stroke:var(--soft);stroke-dasharray:4 4}.decision{fill:#fff;stroke:var(--ink);stroke-width:1.2}.call{fill:none;stroke:var(--link);stroke-width:1.2}.ret{fill:none;stroke:var(--muted);stroke-width:1.2}.fallback{stroke-dasharray:5 4}.mask{fill:var(--paper)}.callout{margin-top:16px;padding:16px 20px;border-left:3px solid var(--accent);background:var(--accent-tint);font-size:14px;line-height:1.8;color:var(--muted)}.notes{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;margin-top:24px}.notes h3{font-size:16px;margin:0 0 8px}.notes p{font-size:14px;line-height:1.8;color:var(--muted)}code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}a{color:var(--link);text-underline-offset:3px}footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);font-size:12px;line-height:1.9;color:var(--soft)}footer p+p{margin-top:8px}@media(max-width:760px){body{padding:32px 20px}.notes{grid-template-columns:1fr;gap:20px}h1{font-size:28px}.diagram-wrap{border-bottom:1px solid var(--rule)}}@media print{body{padding:12px}.diagram-wrap{overflow:visible}svg{min-width:0}section{break-inside:avoid}a{color:inherit}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">FIELD CONTROL · SERVICES &amp; DECISIONS</p>
+    <h1>场控服务：谁来判断，谁来执行？</h1>
+    <p class="subtitle">入口组织识别与场控调用，模型返回判断；业务客户端／上层编排把判断变成回答、等待与停播。场控模型不直接调用 Teacher LLM 或 TTS。</p>
+    <p class="meta">整理日期：2026-09-07 · 依据交接与接口资料，不代表实时生产配置审计 · 沿用《场控决策流程图》的浅灰与橙色样式</p>
+  </header>
+
+  <section aria-labelledby="overview-heading">
+    <h2 id="overview-heading">01 · 服务关系：入口编排，业务侧执行</h2>
+    <p class="intro">箭头表示逻辑请求与返回。ASR、Conductor 和旧版场控都由入口侧组织调用；Teacher LLM、语音合成与播放由业务侧组织。图中的客户端／上层编排合并展示，不推定它们位于同一进程。</p>
+    <div class="diagram-wrap" tabindex="0" aria-label="服务关系图，窄屏可横向滚动">
+    <svg viewBox="0 0 1200 864" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="service-map-title service-map-desc">
+      <title id="service-map-title">场控服务调用与执行关系</title>
+      <desc id="service-map-desc">语音入口调用普通或多说话人 ASR、大模型场控，必要时回退旧版场控；识别文本及控制事件返回业务侧，由业务侧调用教学模型和 TTS 并执行播放控制。</desc>
+      <defs>
+        <marker id="map-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#4f5d75"/></marker>
+        <marker id="map-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#eb6c36"/></marker>
+        <marker id="map-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#2e5aa8"/></marker>
+      </defs>
+      <rect width="1200" height="864" fill="#f5f5f5"/>
+      <!-- Requests and returns use separate ports. All connectors precede nodes. -->
+      <path d="M288 328 H432" class="call" marker-end="url(#map-arrow-link)"/>
+      <path d="M432 440 H288" class="ret" marker-end="url(#map-arrow)"/>
+      <path d="M536 264 V192" class="call" marker-end="url(#map-arrow-link)"/>
+      <path d="M648 192 V264" class="ret" marker-end="url(#map-arrow)"/>
+      <path d="M752 312 H880" class="call" marker-end="url(#map-arrow-link)"/>
+      <path d="M880 352 H752" class="ret" marker-end="url(#map-arrow)"/>
+      <path d="M752 464 H808 Q816 464 816 472 V512 Q816 520 824 520 H880" class="call fallback" marker-end="url(#map-arrow-link)"/>
+      <path d="M880 552 H808 Q800 552 800 544 V496 Q800 488 792 488 H752" class="ret" marker-end="url(#map-arrow)"/>
+      <path d="M104 496 V664" class="call" marker-end="url(#map-arrow-link)"/>
+      <path d="M216 664 V496" class="ret" marker-end="url(#map-arrow)"/>
+      <path d="M272 496 V592 Q272 600 280 600 H576 Q584 600 584 608 V664" class="call" marker-end="url(#map-arrow-link)"/>
+      <!-- Return audio hops over the synthesis request at y=600. -->
+      <path d="M432 720 H376 Q368 720 368 712 V608 a8 8 0 0 1 0 -16 V488 Q368 480 360 480 H288" class="ret" marker-end="url(#map-arrow)"/>
+      <!-- Label masks sit clear of both their paths and node edges. -->
+      <rect x="300" y="288" width="120" height="32" rx="4" class="mask"/><text x="360" y="300" class="label">音频流＋教师状态</text><text x="360" y="316" class="tech">WebSocket</text>
+      <rect x="300" y="400" width="120" height="32" rx="4" class="mask"/><text x="360" y="412" class="label">识别文本＋控制事件</text><text x="360" y="428" class="tech">ASR + msgType</text>
+      <rect x="480" y="212" width="48" height="24" rx="4" class="mask"/><text x="504" y="228" class="label">音频</text>
+      <rect x="656" y="208" width="88" height="40" rx="4" class="mask"/><text x="700" y="224" class="label">文本／说话人</text><text x="700" y="240" class="label">相关结果</text>
+      <rect x="764" y="280" width="104" height="24" rx="4" class="mask"/><text x="816" y="296" class="label">音频＋上下文</text>
+      <rect x="776" y="320" width="80" height="24" rx="4" class="mask"/><text x="816" y="336" class="label">判断标签</text>
+      <rect x="772" y="400" width="96" height="48" rx="4" class="mask"/><text x="820" y="416" class="label">入口决定回退</text><text x="820" y="436" class="label">关闭／异常等</text>
+      <rect x="112" y="552" width="88" height="24" rx="4" class="mask"/><text x="156" y="568" class="label">待回答文本</text>
+      <rect x="128" y="616" width="80" height="24" rx="4" class="mask"/><text x="168" y="632" class="label">教学回复</text>
+      <rect x="400" y="568" width="136" height="24" rx="4" class="mask"/><text x="468" y="584" class="label">回复文本 → 请求合成</text>
+      <rect x="376" y="624" width="56" height="24" rx="4" class="mask"/><text x="404" y="640" class="label">音频流</text>
+      <!-- Seven nodes: two ASR service alternatives are grouped into one node. -->
+      <rect x="32" y="264" width="256" height="232" rx="8" class="input"/>
+      <text x="160" y="304" class="name">业务客户端／上层编排</text><text x="160" y="344" class="note">上传音频与教师播放状态</text><text x="160" y="372" class="note">汇总尚未提交的学生文本</text><text x="160" y="400" class="note">按控制事件发起教学回复</text><text x="160" y="440" class="name">实际播放、停播在这里</text><text x="160" y="472" class="tech">msgType → action</text>
+      <rect x="432" y="264" width="320" height="232" rx="8" class="focal"/>
+      <text x="592" y="304" class="name">语音入口：场控编排中心</text><text x="592" y="332" class="tech">apeman-cn-voice-input-intra</text><text x="592" y="368" class="note">VAD 边界、当前轮片段与上下文</text><text x="592" y="396" class="note">选择识别路径、组织模型调用</text><text x="592" y="424" class="note">新旧场控回退、解析结果</text><text x="592" y="464" class="name">模型判断 → msgType</text>
+      <rect x="432" y="64" width="320" height="128" rx="8" class="node"/>
+      <text x="592" y="96" class="name">语音识别：按配置选择</text><text x="592" y="128" class="tech">apeman-spike</text><text x="592" y="152" class="tech">apeman-spike-multispeaker</text><text x="592" y="176" class="note">普通识别 ／ 多人声识别</text>
+      <rect x="880" y="264" width="288" height="120" rx="8" class="focal"/>
+      <text x="1024" y="300" class="name">大模型场控 Conductor</text><text x="1024" y="328" class="tech">apeman-qwen3-omni-conductor</text><text x="1024" y="360" class="note">判断话轮与打断，不执行停播</text>
+      <rect x="880" y="464" width="288" height="112" rx="8" class="optional"/>
+      <text x="1024" y="500" class="name">旧版 Turn Taking</text><text x="1024" y="528" class="tech">apeman-turn-take-v2</text><text x="1024" y="556" class="note">回退路径，不是大模型的下游</text>
+      <rect x="32" y="664" width="256" height="112" rx="8" class="node"/>
+      <text x="160" y="700" class="name">Teacher LLM</text><text x="160" y="732" class="note">决定老师“回答什么”</text><text x="160" y="756" class="tech">serviceName: 待核实</text>
+      <rect x="432" y="664" width="320" height="112" rx="8" class="node"/>
+      <text x="592" y="700" class="name">TTS 语音合成</text><text x="592" y="728" class="tech">apeman-tts-hub</text><text x="592" y="756" class="note">回复文本 → 声音，不负责决定何时停</text>
+      <text x="880" y="680" class="tag">READ THE BOUNDARY</text><text x="880" y="712" class="legend">VAD 是入口可配置能力，未单列部署服务。</text><text x="880" y="740" class="legend">播放期间仍可收音，才能处理学生打断。</text><text x="880" y="768" class="legend">调用顺序与并发时序需以入口代码核实。</text>
+      <line x1="32" y1="816" x2="1168" y2="816" stroke="#bfc0c0" stroke-width=".8"/>
+      <path d="M32 844 H72" class="call" marker-end="url(#map-arrow-link)"/><text x="88" y="848" class="legend">请求／输入</text><path d="M240 844 H280" class="ret" marker-end="url(#map-arrow)"/><text x="296" y="848" class="legend">结果／控制事件返回</text><path d="M512 844 H552" class="call fallback" marker-end="url(#map-arrow-link)"/><text x="568" y="848" class="legend">条件回退，由入口发起</text><text x="880" y="848" class="legend">编排关系 ≠ 进程部署边界</text>
+    </svg>
+    </div>
+    <div class="callout"><strong>两个容易读错的地方：</strong>普通 ASR 与多人声 ASR 是按配置选择的识别路径，不是必经的两级串联；大模型场控与旧版场控是主路径／回退关系，不是 Conductor 调用旧模型。</div>
+  </section>
+
+  <section aria-labelledby="decision-heading">
+    <h2 id="decision-heading">02 · 决策落地：一个判断，经过两次转换</h2>
+    <p class="intro">下面是五标签主行为的解释图，不是入口源码逐行流程：Conductor 结合声音与教师状态给出判断，入口映射控制协议，业务侧执行动作。“需要打断”和“学生是否说完整”是不同问题。</p>
+    <div class="diagram-wrap" tabindex="0" aria-label="场控决策图，窄屏可横向滚动">
+    <svg viewBox="0 0 1200 840" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="service-decision-title service-decision-desc">
+      <title id="service-decision-title">场控五标签与客户端动作决策图</title>
+      <desc id="service-decision-desc">无关声音被忽略；教师听时，学生完成则提交回答、未完成则继续等待；教师说时，需要打断则停止播放，否则继续播放，最终动作由业务侧执行。</desc>
+      <defs>
+        <marker id="decision-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#4f5d75"/></marker>
+        <marker id="decision-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#eb6c36"/></marker>
+        <marker id="decision-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#2e5aa8"/></marker>
+      </defs>
+      <rect width="1200" height="840" fill="#f5f5f5"/>
+      <path d="M744 112 H912" class="ret" marker-end="url(#decision-arrow)"/>
+      <path d="M600 184 V240" class="ret" marker-end="url(#decision-arrow)"/>
+      <path d="M456 312 H304 Q296 312 296 320 V416" class="ret" marker-end="url(#decision-arrow)"/>
+      <path d="M744 312 H896 Q904 312 904 320 V416" class="ret" marker-end="url(#decision-arrow)"/>
+      <path d="M168 488 H128 Q120 488 120 496 V656" class="ret" marker-end="url(#decision-arrow)"/>
+      <path d="M424 488 H456 Q464 488 464 496 V656" class="ret" marker-end="url(#decision-arrow)"/>
+      <path d="M776 488 H744 Q736 488 736 496 V656" class="ret" marker-end="url(#decision-arrow)"/>
+      <path d="M1032 488 H1088 Q1096 488 1096 496 V656" class="ret" marker-end="url(#decision-arrow)"/>
+      <rect x="804" y="80" width="48" height="24" rx="4" class="mask"/><text x="828" y="96" class="label">否</text>
+      <rect x="608" y="196" width="32" height="24" rx="4" class="mask"/><text x="624" y="212" class="label">是</text>
+      <rect x="320" y="280" width="96" height="24" rx="4" class="mask"/><text x="368" y="296" class="label">老师正在听</text>
+      <rect x="784" y="280" width="96" height="24" rx="4" class="mask"/><text x="832" y="296" class="label">老师正在说</text>
+      <rect x="128" y="584" width="72" height="24" rx="4" class="mask"/><text x="164" y="600" class="label">是，已完成</text>
+      <rect x="472" y="584" width="80" height="24" rx="4" class="mask"/><text x="512" y="600" class="label">否，继续听</text>
+      <rect x="744" y="584" width="80" height="24" rx="4" class="mask"/><text x="784" y="600" class="label">否，继续说</text>
+      <rect x="1104" y="584" width="48" height="24" rx="4" class="mask"/><text x="1128" y="600" class="label">是</text>
+      <polygon points="600,40 744,112 600,184 456,112" class="decision"/><text x="600" y="108" class="name">这段声音</text><text x="600" y="136" class="note">需要处理吗？</text>
+      <rect x="912" y="64" width="256" height="96" rx="8" class="optional"/><text x="1040" y="96" class="name">忽略无关声音</text><text x="1040" y="124" class="tech">[IGNORE]</text><text x="1040" y="148" class="label">不因这段声音发起新教学回复</text>
+      <polygon points="600,240 744,312 600,384 456,312" class="decision"/><text x="600" y="308" class="name">教师当前状态</text><text x="600" y="336" class="tech">assistantState</text>
+      <polygon points="296,416 424,488 296,560 168,488" class="decision"/><text x="296" y="484" class="name">学生这一轮</text><text x="296" y="512" class="note">已经说完了吗？</text>
+      <polygon points="904,416 1032,488 904,560 776,488" class="decision"/><text x="904" y="484" class="name">学生这次插话</text><text x="904" y="512" class="note">需要打断老师吗？</text>
+      <rect x="32" y="656" width="256" height="120" rx="8" class="node"/><text x="160" y="688" class="name">提交回答</text><text x="160" y="720" class="tech">[S.SPEAK] → msgType 13</text><text x="160" y="752" class="note">业务侧提交累计文本给老师</text>
+      <rect x="336" y="656" width="256" height="120" rx="8" class="node"/><text x="464" y="688" class="name">继续等待学生</text><text x="464" y="720" class="tech">[C.LISTEN] → msgType 14</text><text x="464" y="752" class="note">不发起 Teacher LLM 回答</text>
+      <rect x="624" y="656" width="256" height="120" rx="8" class="node"/><text x="752" y="688" class="name">继续老师当前播放</text><text x="752" y="720" class="tech">[C.SPEAK] → msgType 12</text><text x="752" y="752" class="note">不是再生成一条新回复</text>
+      <rect x="912" y="656" width="256" height="120" rx="8" class="focal"/><text x="1040" y="688" class="name">停止老师当前播放</text><text x="1040" y="720" class="tech">[S.LISTEN] → msgType 11</text><text x="1040" y="752" class="note">先让出话轮，不等于立刻回答</text>
+      <line x1="32" y1="808" x2="1168" y2="808" stroke="#bfc0c0" stroke-width=".8"/><text x="32" y="832" class="legend">菱形：逻辑判断　　矩形：结果与动作　　底部每格按“模型标签 → 入口事件 → 业务动作”阅读</text>
+    </svg>
+    </div>
+    <div class="notes">
+      <div><h3>语音片段结束 ≠ 学生这一轮结束</h3><p>VAD 发现停顿，可以形成一个片段；学生可能还在思考或接着说。是否提交累计文本给 Teacher LLM，要结合场控判断及入口协议处理。</p></div>
+      <div><h3>模型判对 ≠ 客户端已停播</h3><p>打断需要逐层检查：模型是否输出 S.LISTEN、入口是否返回 11、客户端是否真正停止。旧音频队列、生成取消及打断后上下文需要另查业务实现。</p></div>
+    </div>
+    <div class="callout">本图只解释已有五标签的主要行为，未展开旧模型协议、无法判断、超时结束与其他兜底分支。<code>SemanticVadController</code> 属于另一套研发实现，没有足够证据把它接到这条生产链路中。</div>
+  </section>
+  <footer>
+    <p>依据：服务交接清单（1139836272）、Conductor 接口（1139836919）、AITutor 双工入口协议。原始来源链接收录于<a href="./场控系统接手入门指南.md">本地链路梳理</a>；另见<a href="./场控决策流程图.html">原版全景图</a>。</p>
+    <p>范围：服务逻辑与五标签动作，不新增部署事实。未核验实时生产 tag、开关、超时配置或真实请求时序；Teacher LLM 的 serviceName 待核实。Google Fonts 不可用时使用系统中文字体回退。</p>
+  </footer>
+</main>
+</body>
+</html>
