@@ -191,15 +191,15 @@
   <section>
     <h2>03 · 放回场控系统：哪些职责不能归给这个仓库？</h2>
     <table>
-      <thead><tr><th>问题</th><th>代码能确认</th><th>仍需查看</th></tr></thead>
+      <thead><tr><th>问题</th><th>本推理仓库能确认</th><th>入口证据／剩余边界</th></tr></thead>
       <tbody>
-        <tr><td>当前轮音频怎么形成？</td><td>Demo 提交已有 URL 或完整 WAV</td><td>上游 VAD、缓存、切轮与触发规则</td></tr>
-        <tr><td>模型输出如何变成动作？</td><td>Demo 读取模型原始文本</td><td>五标签解析、msgType 映射、TTS / LLM 控制</td></tr>
+        <tr><td>当前轮音频怎么形成？</td><td>Demo 提交已有 URL 或完整 WAV</td><td>已在 streaming-speech 确认 VAD 接入、片段累计与 userMsgId 管理</td></tr>
+        <tr><td>模型输出如何变成动作？</td><td>Demo 读取模型原始文本</td><td>入口解析标签并结合状态/规则生成事件；客户端 TTS / LLM 执行仍需核实</td></tr>
         <tr><td>上线的是哪个场控模型？</td><td>启动时使用外部 MODEL_TAG</td><td>生产环境变量、checkpoint 与训练 run 映射</td></tr>
-        <tr><td>模型不返回如何兜底？</td><td>未发现业务 fallback 实现</td><td>入口超时、重试与旧场控服务调用</td></tr>
+        <tr><td>模型不返回如何兜底？</td><td>未发现业务 fallback 实现</td><td>入口默认 1 秒可配置超时；空返回/解析失败/异常等回退旧 TT，生产值仍待查</td></tr>
       </tbody>
     </table>
-    <p class="intro">优先风险：硬编码模型仓库凭据与 <code>set -x</code>、完整请求/输出日志、指标代理缺超时和进程监督。风险已记录，凭据值未复制；本次没有修改服务代码。</p>
+    <p class="intro">2026-09-08 补充：上游依据 apeman-streaming-speech / ae2b00bf，详见<a href="./apeman-streaming-speech入口服务代码梳理.md">入口代码梳理</a>和<a href="./场控服务关系与决策流程图.html#runtime-heading">入口执行图</a>；不把这些业务逻辑画进本推理服务。优先风险仍为硬编码凭据与 <code>set -x</code>、完整请求/输出日志、指标代理缺超时和进程监督。凭据值未复制，服务代码未修改。</p>
   </section>
   <footer>验证：Shell / Python 语法检查通过；指标代理的两条成功路径与一条异常路径通过 mock 检查。未启动 GPU 服务或请求生产接口，不代表端到端验收。图只展开启动和运行路径，依赖、发布与风险细节见配套文档。字体沿用现有场控资料，离线时使用系统中文字体回退。</footer>
 </main>

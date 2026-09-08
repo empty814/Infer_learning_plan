@@ -110,6 +110,8 @@ Demo 调用 `raise_for_status()` 检查 HTTP 错误，但没有配置请求 time
 
 此前场控文档中的 `apeman-qwen3-omni-conductor` 可以与这类推理包装联系起来理解，但当前仓库没有以该服务名定义调用拓扑，也没有证明“唯一调用者”。不要把外部文档的业务关系写成本仓库直接确认的事实。
 
+**2026-09-08 补充上游证据：** 在 `apeman-streaming-speech` 的 `ae2b00bf` 快照中，已确认 `DuplexTask` 的音频累计、规则判断与新旧预测选择，以及 `LlmTurnTakingServiceImpl` 的 messages 构造、标签解析和可配置的默认 1 秒超时。因此上表的“本仓库不能证明”仍成立，但不再是整个交接资料的未知项。默认入口 Prompt 为理由＋标签，不能据历史 label-only 模型名推定实际输出约束。详见 [入口代码梳理](./apeman-streaming-speech入口服务代码梳理.md)；生产配置与客户端 TTS/LLM 执行仍待核实，这些逻辑不属于本推理服务。
+
 同理，训练仓库的 `qwen3-omni-sft-*` 档案与此处通用模型名有关联线索，但还需要 `run_id → checkpoint → MODEL_TAG → 部署实例` 的准确映射才能做线上溯源。
 
 ## 6. 接手时最值得先确认什么？

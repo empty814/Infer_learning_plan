@@ -322,7 +322,7 @@
 
     <section class="diagram-section">
       <h2>01 · 系统全景：已确认链路与研发方案</h2>
-      <p class="section-intro">上半部分保留接口文档、上线文档和服务代码已确认的调用关系：入口累计当前轮音频，开启 <code>enableLlmTurnTaking</code> 后调用 Conductor，并返回 <code>msgType</code> 交给业务客户端执行动作；关闭或异常时回退旧 Turn Taking。VAD、ASR 是入口可配置能力，部署位置仍待核实。下半部分依据 Controller 文档，不是本次训练快照已核实的实现。线上配置未在本次更新中重新验证。</p>
+      <p class="section-intro">2026-09-08 补充入口代码 ae2b00bf：AITutorCnDuplex 路由到 DuplexTask，负责片段与话轮累计、教师状态、规则判断、模型调用及事件生成。VAD 通过依赖组件接入，多人声 ASR 通过外部 RPC 调用。LLM 关闭或不可用时走旧 Turn Taking。下半部分依据 Controller 文档，未补出生产串联证据；线上配置未重新验证。<a href="./场控服务关系与决策流程图.html#runtime-heading">入口实际执行流程</a> · <a href="./apeman-streaming-speech入口服务代码梳理.md">方法与配置证据</a>。</p>
 
       <div class="diagram-wrap">
         <svg viewBox="0 0 1200 780" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="field-control-architecture-title field-control-architecture-desc">
@@ -397,30 +397,30 @@
 
           <!-- Confirmed online route nodes -->
           <text x="444" y="292" class="node-note">入口双工编排范围（非进程部署边界）</text>
-          <text x="444" y="312" class="node-note">VAD / ASR：入口可配置，部署位置待核实</text>
+          <text x="444" y="312" class="node-note">VAD：依赖接入｜多人声：外部 RPC</text>
 
           <rect x="248" y="136" width="184" height="136" rx="8" fill="rgba(46,90,168,0.04)" stroke="rgba(46,90,168,0.42)" stroke-width="1"/>
-          <text x="340" y="160" class="node-name">AITutorCnDuplex</text>
-          <text x="340" y="184" class="node-note">AssistantState / 上下文</text>
+          <text x="340" y="160" class="node-name">DuplexTask</text>
+          <text x="340" y="184" class="node-note">路由：AITutorCnDuplex</text>
           <text x="340" y="204" class="node-note">当前轮片段累计与判停</text>
-          <text x="340" y="224" class="node-note">组装大模型 messages</text>
+          <text x="340" y="224" class="node-note">状态＋规则＋预测 → 事件</text>
           <text x="340" y="252" class="tech">WebSocket 双工长连接</text>
 
           <rect x="448" y="136" width="192" height="56" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
-          <text x="544" y="156" class="node-name">VAD 边界</text>
+          <text x="544" y="156" class="node-name">VAD 接入与边界</text>
           <text x="544" y="176" class="node-note">默认 KVad｜可选 FireRed</text>
           <text x="544" y="188" class="tech">enableFireRedVad</text>
 
           <rect x="448" y="208" width="192" height="64" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
-          <text x="544" y="228" class="node-name">ASR / 多人声</text>
-          <text x="544" y="248" class="node-note">Spike｜可选 multispeaker</text>
-          <text x="544" y="264" class="tech">useMultiSpeaker</text>
+          <text x="544" y="228" class="node-name">ASR 调用 / 缓存</text>
+          <text x="544" y="248" class="node-note">多人声需启用 Spike 路径</text>
+          <text x="544" y="264" class="tech">useMultiSpeaker + RPC</text>
 
           <rect x="696" y="104" width="200" height="104" rx="8" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1.2"/>
           <rect x="712" y="116" width="112" height="16" rx="4" fill="transparent" stroke="rgba(235,108,54,0.50)" stroke-width="0.8"/>
           <text x="768" y="128" class="tag">MODEL SERVICE</text>
           <text x="796" y="152" class="node-name">大模型 Turn Taking</text>
-          <text x="796" y="176" class="node-note">HTTP 推理 · 五标签文本约定</text>
+          <text x="796" y="176" class="node-note">HTTP 原始文本 · 入口提取标签</text>
           <text x="796" y="194" class="tech">qwen3-omni-conductor</text>
           <text x="820" y="344" class="node-note">Conductor checkpoint 与训练 run：尚未对应</text>
 
@@ -559,14 +559,14 @@
             <tr>
               <td>大模型 Turn Taking</td>
               <td><span class="status status-known">模型</span><br><strong>v0.4</strong>：版本名 <code>0717-label-only</code>；tag <code>conductor-20260717-label-only</code>。<br><strong>v0.6</strong>：Qwen3-Omni 30B-A3B Instruct MCore，全参数微调；tag <code>conductor-v-0-6</code>，最新页面记为已回滚。</td>
-              <td>入口服务把系统提示、教学上下文、教师状态、当前音频和历史组织进 OpenAI <code>messages</code>。Conductor 返回原始文本，期望内容为 <code>[IGNORE]</code>、<code>[C.LISTEN]</code>、<code>[S.SPEAK]</code>、<code>[C.SPEAK]</code> 或 <code>[S.LISTEN]</code>；服务层不校验标签。</td>
+              <td>入口组装 Prompt、教学信息、教师状态/文本、WAV 音频和最多 4 条历史交互；未直接拼入 ASR 文本或 speaker 标签。默认 Prompt 要求 <code>&lt;rsn&gt;理由&lt;/rsn&gt;</code>＋五标签，可动态覆盖；入口已实现正则提取，兼容纯标签，Conductor 服务层不校验标签。</td>
               <td>v0.6 看板准确率 84.14%；v0.4 约 83.0%。服务通过 <code>POST /v1/chat/completions</code> 推理，由 <code>MODEL_TAG</code> 切换 checkpoint。<br><strong>当前文档口径：</strong>v0.4 在线，v0.6 已回滚。</td>
               <td><span class="status status-check">状态冲突</span><br>看板记 v0.6 于 2026-08-24 上线；2026-09-03 页面又记“已回滚 v0.4”。当前生产 tag、回滚原因和恢复条件待查。</td>
             </tr>
             <tr>
               <td>旧版 Turn Taking fallback</td>
               <td><span class="status status-known">线上回退</span><br>服务名 <code>apeman-turn-take-v2</code>；看板记录当前版本为 <strong>v2</strong>。</td>
-              <td>入口未开启大模型 Turn Taking，或大模型服务无返回、超时、调用异常时，使用原 Turn Taking 服务。它不是 <code>SemanticVadController</code>。</td>
+              <td>LLM 关闭、URL 缺失、空返回、无法解析标签、超时或异常时走旧 Turn Taking RPC；专用 LLM 客户端默认超时 1 秒，可配置。它不是 <code>SemanticVadController</code>，旧调用也可能失败。</td>
               <td>看板标记 2026-07-31 online；2026-09-04 交接清单把该服务列为“已经上线并且在用”的旧版中文 Turn Taking。</td>
               <td><span class="status status-check">配置待核实</span><br>线上各 app 是否默认开启大模型、fallback 超时阈值、旧服务模型 tag 和实际流量占比。</td>
             </tr>
@@ -594,7 +594,7 @@
             <tr>
               <td>多说话人 ASR</td>
               <td><span class="status status-known">模型</span><br>v1.2：<code>model_v8_cache_v2_target_spk_only</code>；tag <code>260807-wka-multispeaker-nospeech</code>。</td>
-              <td>输出语音转写与 Speaker ID。<code>AITutorCnDuplex</code> 可通过 <code>useMultiSpeaker=true</code> 启用，并通过 <code>multiSpeakerCacheList</code> 预热参考音频；该 ASR 结果不会作为已证实的 Conductor 文本输入来理解。</td>
+              <td>输出转写、speakerInfos 和 speakerLogProbs；要求 <code>useMultiSpeaker=true</code> 且 app 配置走 Spike，并配置多人声 RPC 客户端。入口管理参考音频缓存，外部服务识别；长音频另有 ASR Hub 分支。当前 LLM 请求未直接拼入这些识别结果。</td>
               <td>speakerWER 9.25%；文档标记 2026-08-07 online。cache v3 曾因重复创建新 speaker 回滚到稳定 v2。</td>
               <td>需确认线上评测脚本已包含历史 bug 修复，并持续监控 speaker 漂移。</td>
             </tr>
@@ -669,7 +669,7 @@
             <li><code>[S.SPEAK]</code>：提交/生成教师回复，启动 Teacher LLM / TTS。</li>
             <li><code>[C.SPEAK]</code>：保留当前教师回复与播报，不切换到学生。</li>
             <li><code>[S.LISTEN]</code>：停止 TTS、取消旧回复、清理残余并转为听学生。</li>
-            <li>入口服务负责解析并把判断映射成 <code>msgType</code>；是否存在严格的标签格式校验仍需查看入口服务代码。</li>
+            <li>入口正则提取首个合法五标签，不是严格全文校验；结合状态和规则生成 <code>msgType</code>。老师已结束时，IGNORE 还需 <code>enableSpeechIgnore=true</code> 才发 15；片段结束确认打断后会再次预测。</li>
             <li>停止/继续 TTS、提交 Teacher LLM 等动作由业务客户端或其上层编排执行，不应归到 <code>SemanticVadController</code>。</li>
           </ol>
         </article>
@@ -680,7 +680,7 @@
     <section class="diagram-section">
       <h2>05 · 大模型 Turn Taking：五标签业务语义展开</h2>
       <p class="section-intro">下面按 2026-09-01 新标注规范，把一次性五分类结果整理成人能阅读的业务判断框架。它用于理解标签、检查标注和排查误判，不代表 Qwen3-Omni 内部按这些节点串行计算。</p>
-      <div class="callout"><strong>与第一张图的关系：</strong>这张图只展开第一张图中的“大模型 Turn Taking”业务语义；Conductor 生成原始模型文本，入口服务解析并映射为 <code>msgType</code>，业务客户端再执行动作。VAD 和 ASR 已确认位于入口双工链路，但不是这张“五标签语义图”的内部推理步骤。</div>
+      <div class="callout"><strong>语义不等于执行：</strong>本图解释五标签含义，不是入口代码流程。DuplexTask 会结合教师状态、打断规则和 enableSpeechIgnore 生成事件；片段结束时可能先发 11，再预测并发 13/14/15。VAD 与 ASR 不是本图的模型内部推理步骤。实际分支见<a href="./场控服务关系与决策流程图.html#runtime-heading">入口执行图</a>。</div>
       <div class="callout"><strong>标签口径冲突：</strong>本图采用 2026-09-01“先判断 IGNORE”的新标注规则。旧版/当前模型标签空间文档则规定教师 SPEAKING 时只有 <code>[C.SPEAK]</code> / <code>[S.LISTEN]</code>，把 <code>[IGNORE]</code> 放在 LISTENING 分支。上线排障时必须核对实际 Prompt、训练标签和模型版本。</div>
 
       <div class="diagram-wrap">
@@ -805,7 +805,7 @@
     </section>
 
     <footer>
-      更新于 2026-09-07：补充训练快照核查，未重新验证生产配置。运行时由入口编排感知与决策、客户端执行动作；训练图独立展示离线数据与模型产物。SemanticVadController 依据研发文档保留，不把缺失的部署映射画成调用关系。
+      更新于 2026-09-08：补充入口 ae2b00bf 代码证据，保留 9/7 训练快照结论，未重新验证生产配置。入口结合状态、规则和预测生成事件，客户端执行动作；详细执行流程单独展示。SemanticVadController 仍依据研发文档保留，不把缺失的部署映射画成调用关系。
     </footer>
   </main>
 </body>
